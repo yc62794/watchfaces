@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dot Matrix Face — YC Watchfaces</title>
+<meta name="description" content="Dot Matrix Face: the first YC Pebble watchface, where the dot-matrix font started.">
+<meta property="og:title" content="Dot Matrix Face — YC Watchfaces">
+<meta property="og:description" content="Dot Matrix Face: the first YC Pebble watchface, where the dot-matrix font started.">
+<meta property="og:image" content="assets/banner-t2.png">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="site.css">
+<script>try{var l=localStorage.getItem("yc-wf-lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");document.documentElement.dataset.lang=l;}catch(e){document.documentElement.dataset.lang="en";}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">YC <b>Watchfaces</b></a>
+  <nav><a href="index.html"><span class="en">Home</span><span class="ko" lang="ko">홈</span></a><a href="time-2.html"><span class="en">Time 2</span><span class="ko" lang="ko">Time 2</span></a><a href="round-2.html"><span class="en">Round 2</span><span class="ko" lang="ko">Round 2</span></a><a href="dot-matrix.html" class="on"><span class="en">Dot Matrix</span><span class="ko" lang="ko">도트 매트릭스</span></a><a href="how-it-works.html"><span class="en">How it works</span><span class="ko" lang="ko">만든 방법</span></a><a href="changelog.html"><span class="en">Changelog</span><span class="ko" lang="ko">변경 내역</span></a></nav>
+  <button class="lang" type="button" aria-label="Language / 언어"><span class="en">한국어</span><span class="ko" lang="ko">English</span></button>
+</header>
+<main>
+
+<section class="facehead">
+  <img src="assets/dm/default.png" alt="Dot Matrix Face" style="max-width:300px">
+  <div>
+    <p class="meta"><span class="en">Where it started</span><span class="ko" lang="ko">시작점</span></p>
+    <h1>Dot Matrix Face</h1>
+    <p class="meta">Pebble Time 2 · 200 × 228 · v1.3.0</p>
+    <p><span class="en">The first of the three faces, and where the dot-matrix font was made. Hours stacked over minutes in big outlined dots, a dotted battery meter, and up to three complications on the right.</span><span class="ko" lang="ko">세 페이스 중 첫 번째이자 도트 매트릭스 글꼴을 만든 곳. 큰 테두리 점으로 시 위에 분을 쌓고, 점으로 된 배터리 게이지, 오른쪽에 최대 세 개의 컴플리케이션.</span></p>
+    <p class="links"><a class="btn" href="https://apps.repebble.com/dot-matrix-face_2d85bc1e6d8b4e2fbb55435d" target="_blank" rel="noopener"><span class="en">Get it on the Pebble app store ↗</span><span class="ko" lang="ko">페블 앱 스토어에서 받기 ↗</span></a></p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="en">From layout to watch</span><span class="ko" lang="ko">레이아웃에서 시계로</span></h2>
+  <div class="origin">
+    <figure><img src="assets/dm/layout.png" alt=""><figcaption><span class="en">The original layout, made in InDesign (200 × 228)</span><span class="ko" lang="ko">처음 레이아웃, InDesign으로 제작 (200 × 228)</span></figcaption></figure>
+    <figure><img src="assets/dm/default.png" alt=""><figcaption><span class="en">The face on the watch</span><span class="ko" lang="ko">시계에 올린 페이스</span></figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2><span class="en">The face</span><span class="ko" lang="ko">페이스 구성</span></h2>
+  <ul>
+    <li><span class="en"><b>Time</b> — hours over minutes in the outlined bold dot font. A dotted dash between them, or a dot-matrix AM / PM in 12-hour mode.</span><span class="ko" lang="ko"><b>시간</b> — 테두리 볼드 도트 글꼴로 시 위에 분. 사이에는 점선, 12시간 모드에서는 도트 매트릭스 AM / PM.</span></li>
+    <li><span class="en"><b>Battery meter</b> — two columns of dots: green from the bottom for the charge left, red above for what is used.</span><span class="ko" lang="ko"><b>배터리 게이지</b> — 두 줄의 점. 아래부터 초록은 남은 양, 위의 빨강은 쓴 양.</span></li>
+    <li><span class="en"><b>Up to three complications</b> on the right: date, steps, heart rate, battery %, temperature, weather with an icon, sleep last night, or none. Empty slots are skipped and the rest re-centred.</span><span class="ko" lang="ko"><b>오른쪽 최대 세 개의 컴플리케이션</b>: 날짜, 걸음 수, 심박수, 배터리 %, 기온, 아이콘이 있는 날씨, 지난밤 수면, 또는 없음. 빈칸은 건너뛰고 나머지를 가운데로 맞춥니다.</span></li>
+    <li><span class="en"><b>Change animation</b> — only what changes animates: digits scroll up a dot row at a time, or dissolve dot by dot.</span><span class="ko" lang="ko"><b>바뀔 때 애니메이션</b> — 바뀌는 부분만 움직입니다. 숫자가 한 점 줄씩 위로 스크롤되거나, 점마다 따로 디졸브됩니다.</span></li>
+    <li><span class="en"><b>Panels</b> — the left and right panels can each be black or white.</span><span class="ko" lang="ko"><b>패널</b> — 왼쪽, 오른쪽 패널을 각각 검정 또는 흰색으로.</span></li>
+  </ul>
+  <div class="dmfaces">
+    <figure class="shot"><img src="assets/dm/default.png" alt="" loading="lazy"><figcaption><span class="en">Black left, white right (the layout)</span><span class="ko" lang="ko">왼쪽 검정, 오른쪽 흰색 (레이아웃)</span></figcaption></figure>
+    <figure class="shot"><img src="assets/dm/black.png" alt="" loading="lazy"><figcaption><span class="en">All black, 12-hour, weather icon</span><span class="ko" lang="ko">모두 검정, 12시간, 날씨 아이콘</span></figcaption></figure>
+    <figure class="shot"><img src="assets/dm/white.png" alt="" loading="lazy"><figcaption><span class="en">All white</span><span class="ko" lang="ko">모두 흰색</span></figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2><span class="en">What came next</span><span class="ko" lang="ko">그다음</span></h2>
+  <p><span class="en">The same dot font went into the <a href="round-2.html">YC Round 2 Watchface</a> and the <a href="time-2.html">YC Time 2 Watchface</a>, where it gained scanline and bold looks.</span><span class="ko" lang="ko">같은 도트 글꼴이 <a href="round-2.html">YC Round 2 Watchface</a>와 <a href="time-2.html">YC Time 2 Watchface</a>로 이어졌고, 거기서 스캔라인과 볼드 모양이 더해졌습니다.</span></p>
+</section>
+
+</main>
+<footer>
+  <p><span class="en">Designed by Ye-Chan Jeoung. Code written with an AI coding assistant (Claude) from his designs and specs.</span><span class="ko" lang="ko">디자인 정예찬. 코드는 그의 디자인과 사양을 바탕으로 AI 코딩 도우미(Claude)가 작성했습니다.</span></p>
+  <p><span class="en">Fonts: PixelFonts by mcer12 (MIT), NanumSquareRound by Naver, Galmuri by quiple (SIL OFL, also used on this site). Weather, sunrise / sunset and tide: Open-Meteo.</span><span class="ko" lang="ko">글꼴: PixelFonts (mcer12, MIT), 나눔스퀘어라운드 (네이버), 갈무리 (quiple, SIL OFL, 이 사이트에도 사용). 날씨, 일출·일몰, 조석: Open-Meteo.</span></p>
+  <p><a href="https://yc62794.github.io/"><span class="en">Ye-Chan Jeoung — portfolio ↗</span><span class="ko" lang="ko">정예찬 포트폴리오 ↗</span></a></p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

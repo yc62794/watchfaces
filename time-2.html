@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YC Time 2 Watchface — YC Watchfaces</title>
+<meta name="description" content="YC Time 2 Watchface: features, complications and settings.">
+<meta property="og:title" content="YC Time 2 Watchface — YC Watchfaces">
+<meta property="og:description" content="YC Time 2 Watchface: features, complications and settings.">
+<meta property="og:image" content="assets/banner-t2.png">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="site.css">
+<script>try{var l=localStorage.getItem("yc-wf-lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");document.documentElement.dataset.lang=l;}catch(e){document.documentElement.dataset.lang="en";}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">YC <b>Watchfaces</b></a>
+  <nav><a href="index.html"><span class="en">Home</span><span class="ko" lang="ko">홈</span></a><a href="time-2.html" class="on"><span class="en">Time 2</span><span class="ko" lang="ko">Time 2</span></a><a href="round-2.html"><span class="en">Round 2</span><span class="ko" lang="ko">Round 2</span></a><a href="dot-matrix.html"><span class="en">Dot Matrix</span><span class="ko" lang="ko">도트 매트릭스</span></a><a href="how-it-works.html"><span class="en">How it works</span><span class="ko" lang="ko">만든 방법</span></a><a href="changelog.html"><span class="en">Changelog</span><span class="ko" lang="ko">변경 내역</span></a></nav>
+  <button class="lang" type="button" aria-label="Language / 언어"><span class="en">한국어</span><span class="ko" lang="ko">English</span></button>
+</header>
+<main>
+
+<section class="facehead">
+  <img class="bannerimg" src="assets/banner-t2.png" alt="YC Time 2 Watchface">
+  <div>
+    <h1>YC Time 2 Watchface</h1>
+    <p class="meta">v1.13.0</p>
+    <p><span class="en">Made for the Pebble Time 2 (200 × 228, colour). The round design with its ring, sun and seconds comet following the screen's rounded corners.</span><span class="ko" lang="ko">Pebble Time 2 (200 × 228, 컬러)용. 링, 해, 초침 코멧이 화면의 둥근 모서리를 따라가도록 원형 디자인을 옮겼습니다.</span></p>
+    <p class="links"><a class="btn" href="https://apps.repebble.com/yc-time-2-watchface_bf26cab696034ffaa2dc831f" target="_blank" rel="noopener"><span class="en">Get it on the Pebble app store ↗</span><span class="ko" lang="ko">페블 앱 스토어에서 받기 ↗</span></a></p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="en">The face</span><span class="ko" lang="ko">페이스 구성</span></h2>
+  <div class="anatomy">
+    <img src="assets/t2/hero.png" alt="" class="screen">
+    <ul>
+      <li><span class="en"><b>Time</b> — big dot-matrix hour over minutes.</span><span class="ko" lang="ko"><b>시간</b> — 위에는 시, 아래에는 분을 큰 도트 매트릭스로.</span></li>
+      <li><span class="en"><b>Outer ring</b> — the battery (or the day, see below).</span><span class="ko" lang="ko"><b>바깥 링</b> — 배터리 (또는 하루 전체, 아래 참고).</span></li>
+      <li><span class="en"><b>Sun / moon</b> — rides the ring as the hour hand; the moon shows tonight's phase, sunrise and sunset get their own icons.</span><span class="ko" lang="ko"><b>해 / 달</b> — 시침처럼 링을 따라 움직입니다. 달은 오늘 밤의 위상으로, 일출·일몰 무렵에는 전용 아이콘으로.</span></li>
+      <li><span class="en"><b>Minute dot</b> and a fading <b>seconds comet</b> (gliding, ticking or off).</span><span class="ko" lang="ko"><b>분 점</b>과 꼬리가 흐려지는 <b>초침 코멧</b> (부드럽게, 1초마다, 또는 끄기).</span></li>
+      <li><span class="en"><b>Centre dot</b> — battery colour; a ring when the phone is disconnected. In 12-hour mode it becomes AM / PM.</span><span class="ko" lang="ko"><b>가운데 점</b> — 배터리 색. 휴대폰 연결이 끊기면 고리 모양. 12시간 모드에서는 AM / PM.</span></li>
+      <li><span class="en"><b>Four complication slots</b> and <b>rows above and below the time</b>.</span><span class="ko" lang="ko"><b>컴플리케이션 네 칸</b>과 <b>시간 위아래의 줄</b>.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="en">Looks</span><span class="ko" lang="ko">스타일</span></h2>
+  <p><span class="en">Dot matrix (default) or Rounded. In the dot matrix style the clock digits and the small text can each be Dots, Scanline (default) or Bold. Dark or light background.</span><span class="ko" lang="ko">도트 매트릭스(기본) 또는 라운드. 도트 매트릭스에서는 시계 숫자와 작은 글씨를 각각 점, 스캔라인(기본), 볼드로 고를 수 있습니다. 어두운 배경 또는 밝은 배경.</span></p>
+  <div class="shots">
+    <figure class="shot"><img src="assets/t2/hero.png" alt="" loading="lazy"><figcaption><span class="en">Scanline</span><span class="ko" lang="ko">스캔라인</span></figcaption></figure>
+    <figure class="shot"><img src="assets/t2/look_dots.png" alt="" loading="lazy"><figcaption><span class="en">Dots</span><span class="ko" lang="ko">점</span></figcaption></figure>
+    <figure class="shot"><img src="assets/t2/look_bold.png" alt="" loading="lazy"><figcaption><span class="en">Bold</span><span class="ko" lang="ko">볼드</span></figcaption></figure>
+    <figure class="shot"><img src="assets/t2/look_rounded.png" alt="" loading="lazy"><figcaption><span class="en">Rounded</span><span class="ko" lang="ko">라운드</span></figcaption></figure>
+    <figure class="shot"><img src="assets/t2/look_light.png" alt="" loading="lazy"><figcaption><span class="en">Light background</span><span class="ko" lang="ko">밝은 배경</span></figcaption></figure>
+    <figure class="shot"><img src="assets/t2/colours.png" alt="" loading="lazy"><figcaption><span class="en">Your colours</span><span class="ko" lang="ko">원하는 색상</span></figcaption></figure>
+  </div>
+  <p class="note"><span class="en">Colours: Hour, Minute and each slot can be Auto (white on dark, black on light) or any of the 64 Pebble colours. Icons such as the runner, heart and arrows keep their own colours.</span><span class="ko" lang="ko">색상: 시, 분, 각 칸을 자동(어두운 배경엔 흰색, 밝은 배경엔 검정) 또는 페블의 64가지 색 중 하나로. 달리는 사람, 하트, 화살표 같은 아이콘은 고유 색을 유지합니다.</span></p>
+</section>
+
+<section>
+  <h2><span class="en">Complications</span><span class="ko" lang="ko">컴플리케이션</span></h2>
+  <p><span class="en">Each of the four slots (left and right, upper and lower) can show any of these, or nothing. The same one can go in more than one slot.</span><span class="ko" lang="ko">네 칸(왼쪽·오른쪽, 위·아래)마다 아래 중 하나를 고르거나 비워 둘 수 있습니다. 같은 것을 여러 칸에 넣어도 됩니다.</span></p>
+  <div class="comps"><figure class="comp"><img src="assets/t2/comp_0.png" alt="" loading="lazy"><figcaption><b><span class="en">Second clock</span><span class="ko" lang="ko">세계 시계</span></b><span class="en">A city code over its hour and minutes. Pick the city, or write your own 4-letter label.</span><span class="ko" lang="ko">도시 코드와 그 도시의 시, 분. 도시를 고르거나 4글자 라벨을 직접 쓸 수 있습니다.</span></figcaption></figure><figure class="comp"><img src="assets/t2/comp_1.png" alt="" loading="lazy"><figcaption><b><span class="en">Steps</span><span class="ko" lang="ko">걸음 수</span></b><span class="en">Steps today: 8.4K, 12K …</span><span class="ko" lang="ko">오늘 걸음 수: 8.4K, 12K …</span></figcaption></figure><figure class="comp"><img src="assets/t2/comp_2.png" alt="" loading="lazy"><figcaption><b><span class="en">Heart rate</span><span class="ko" lang="ko">심박수</span></b><span class="en">The latest reading from the Time 2's sensor. While shown, the face asks for a reading every 5 minutes.</span><span class="ko" lang="ko">Time 2 센서의 최근 측정값. 표시 중에는 5분마다 측정을 요청합니다.</span></figcaption></figure><figure class="comp"><img src="assets/t2/comp_3.png" alt="" loading="lazy"><figcaption><b><span class="en">Weather</span><span class="ko" lang="ko">날씨</span></b><span class="en">Icon and temperature where you are, from Open-Meteo every 30 minutes.</span><span class="ko" lang="ko">현재 위치의 날씨 아이콘과 기온. 30분마다 Open-Meteo에서 받아옵니다.</span></figcaption></figure><figure class="comp"><img src="assets/t2/comp_4.png" alt="" loading="lazy"><figcaption><b><span class="en">Date</span><span class="ko" lang="ko">날짜</span></b><span class="en">Month, a calendar with the day, weekday.</span><span class="ko" lang="ko">월, 날짜가 적힌 달력, 요일.</span></figcaption></figure><figure class="comp"><img src="assets/t2/comp_5.png" alt="" loading="lazy"><figcaption><b><span class="en">High / low</span><span class="ko" lang="ko">최고 / 최저</span></b><span class="en">Today's high under a red arrow, low over a blue one.</span><span class="ko" lang="ko">오늘의 최고 기온은 빨간 화살표, 최저 기온은 파란 화살표와 함께.</span></figcaption></figure><figure class="comp"><img src="assets/t2/comp_6.png" alt="" loading="lazy"><figcaption><b><span class="en">Sunrise / sunset</span><span class="ko" lang="ko">일출 / 일몰</span></b><span class="en">Today's sunrise and sunset times.</span><span class="ko" lang="ko">오늘의 일출, 일몰 시각.</span></figcaption></figure><figure class="comp"><img src="assets/t2/comp_7.png" alt="" loading="lazy"><figcaption><b><span class="en">Time to sunrise / sunset</span><span class="ko" lang="ko">일출·일몰까지</span></b><span class="en">Whichever comes next, and how long until it (h:mm).</span><span class="ko" lang="ko">다음에 올 일출 또는 일몰과 남은 시간 (시:분).</span></figcaption></figure><figure class="comp"><img src="assets/t2/comp_8.png" alt="" loading="lazy"><figcaption><b><span class="en">Moon phase</span><span class="ko" lang="ko">달의 위상</span></b><span class="en">The moon as it looks tonight, with % lit or the phase name (Wax Gib, Full Moon …).</span><span class="ko" lang="ko">오늘 밤의 달 모양과 밝은 부분의 %, 또는 위상 이름 (Wax Gib, Full Moon …).</span></figcaption></figure><figure class="comp"><img src="assets/t2/comp_9.png" alt="" loading="lazy"><figcaption><b><span class="en">Tide</span><span class="ko" lang="ko">조석</span></b><span class="en">By the sea: water level low / mid / high and an arrow for rising or falling. Inland it shows --.</span><span class="ko" lang="ko">바닷가에서: 물 높이 낮음 / 중간 / 높음과 들물·날물 화살표. 내륙에서는 --로 표시됩니다.</span></figcaption></figure></div>
+  
+</section>
+
+<section>
+  <h2><span class="en">Outer ring: battery or daylight</span><span class="ko" lang="ko">바깥 링: 배터리 또는 일광</span></h2>
+  <p><span class="en"><b>Battery</b> (default): the ring fills with the charge. Green down to 70 %, fading to yellow at 30 % and to red at 10 %. The battery icon, % and centre dot use the same colour.</span><span class="ko" lang="ko"><b>배터리</b>(기본): 충전량만큼 링이 채워집니다. 70 %까지 초록, 30 %에서 노랑, 10 %에서 빨강으로 바뀝니다. 배터리 아이콘, %, 가운데 점도 같은 색입니다.</span></p>
+  <p><span class="en"><b>Daylight</b>: the ring becomes the whole day, noon at the top. Golden from sunrise to sunset, navy at night, peach around sunrise and orange around sunset. The sun or moon marks the time on it.</span><span class="ko" lang="ko"><b>일광</b>: 링이 하루 전체가 되고 정오가 맨 위입니다. 일출부터 일몰까지 금색, 밤은 남색, 일출 무렵은 복숭아색, 일몰 무렵은 주황색. 해나 달이 그 위에서 시각을 표시합니다.</span></p>
+  <div class="shots">
+    <figure class="shot"><img src="assets/t2/daylight_0.png" alt="" loading="lazy"><figcaption><span class="en">07:31, just after sunrise</span><span class="ko" lang="ko">07:31, 일출 직후</span></figcaption></figure>
+    <figure class="shot"><img src="assets/t2/daylight_1.png" alt="" loading="lazy"><figcaption><span class="en">13:05</span><span class="ko" lang="ko">13:05</span></figcaption></figure>
+    <figure class="shot"><img src="assets/t2/daylight_2.png" alt="" loading="lazy"><figcaption><span class="en">22:40, night</span><span class="ko" lang="ko">22:40, 밤</span></figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2><span class="en">Rows above and below the time</span><span class="ko" lang="ko">시간 위아래 줄</span></h2>
+  <p><span class="en">Each row shows the battery icon and %, the weather in words, the date (WED 16 DEC or 16 DEC 2026), your own text, or nothing.</span><span class="ko" lang="ko">각 줄에 배터리 아이콘과 %, 날씨 설명, 날짜 (WED 16 DEC 또는 16 DEC 2026), 나만의 문구를 넣거나 비워 둘 수 있습니다.</span></p>
+  <p><span class="en">Your text can be static (up to 13 characters always fit) or scroll (up to 64): it glides once round and stops where it started, when the backlight turns on, on a wrist flick, all the time, or every 1 / 5 / 10 minutes. Korean, Japanese and emoji work too.</span><span class="ko" lang="ko">문구는 고정(최대 13자까지 항상 들어감) 또는 흐르게(최대 64자) 할 수 있습니다. 백라이트가 켜질 때, 손목을 흔들 때, 항상, 또는 1 / 5 / 10분마다 한 바퀴 흐른 뒤 처음 자리에 멈춥니다. 한글, 일본어, 이모지도 됩니다.</span></p>
+  <div class="shots">
+    <figure class="shot"><img src="assets/t2/rows_date.png" alt="" loading="lazy"><figcaption><span class="en">Date above and below</span><span class="ko" lang="ko">위아래에 날짜</span></figcaption></figure>
+    <figure class="shot"><img src="assets/t2/rows_text.png" alt="" loading="lazy"><figcaption><span class="en">Your text</span><span class="ko" lang="ko">나만의 문구</span></figcaption></figure>
+    <figure class="shot"><img src="assets/t2/rows_korean.png" alt="" loading="lazy"><figcaption><span class="en">Korean and emoji</span><span class="ko" lang="ko">한글과 이모지</span></figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2><span class="en">Settings</span><span class="ko" lang="ko">설정</span></h2>
+  <p><span class="en">Open the face's settings in the Pebble app on your phone.</span><span class="ko" lang="ko">휴대폰의 페블 앱에서 페이스 설정을 엽니다.</span></p>
+  <ul class="cols">
+    <li><span class="en">Style, clock digits, background, outer ring, seconds comet</span><span class="ko" lang="ko">스타일, 시계 숫자, 배경, 바깥 링, 초침 코멧</span></li>
+    <li><span class="en">Four complication slots, their colours, text look, moon text</span><span class="ko" lang="ko">컴플리케이션 네 칸과 색상, 글씨 스타일, 달 표시 방식</span></li>
+    <li><span class="en">Top and bottom rows, your texts, when scrolling text moves</span><span class="ko" lang="ko">위아래 줄, 나만의 문구, 흐르는 문구의 시점</span></li>
+    <li><span class="en">Hour and minute colours, 12 / 24 hour, leading zero</span><span class="ko" lang="ko">시·분 색상, 12 / 24시간, 시 앞의 0</span></li>
+    <li><span class="en">Second clock city and label</span><span class="ko" lang="ko">세계 시계 도시와 라벨</span></li>
+    <li><span class="en">Celsius or Fahrenheit</span><span class="ko" lang="ko">섭씨 또는 화씨</span></li>
+  </ul>
+  <p class="note"><span class="en">The weather, high / low, sun times and tide come from Open-Meteo (free, no account) using your phone's location. The tide is only fetched while a slot shows it, and is not for navigation.</span><span class="ko" lang="ko">날씨, 최고/최저, 일출·일몰, 조석은 휴대폰 위치로 Open-Meteo(무료, 계정 불필요)에서 받아옵니다. 조석은 칸에 표시할 때만 받아오며, 항해용이 아닙니다.</span></p>
+</section>
+
+</main>
+<footer>
+  <p><span class="en">Designed by Ye-Chan Jeoung. Code written with an AI coding assistant (Claude) from his designs and specs.</span><span class="ko" lang="ko">디자인 정예찬. 코드는 그의 디자인과 사양을 바탕으로 AI 코딩 도우미(Claude)가 작성했습니다.</span></p>
+  <p><span class="en">Fonts: PixelFonts by mcer12 (MIT), NanumSquareRound by Naver, Galmuri by quiple (SIL OFL, also used on this site). Weather, sunrise / sunset and tide: Open-Meteo.</span><span class="ko" lang="ko">글꼴: PixelFonts (mcer12, MIT), 나눔스퀘어라운드 (네이버), 갈무리 (quiple, SIL OFL, 이 사이트에도 사용). 날씨, 일출·일몰, 조석: Open-Meteo.</span></p>
+  <p><a href="https://yc62794.github.io/"><span class="en">Ye-Chan Jeoung — portfolio ↗</span><span class="ko" lang="ko">정예찬 포트폴리오 ↗</span></a></p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
