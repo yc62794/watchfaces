@@ -39,6 +39,7 @@ def page(fname, title, body, desc):
 <meta property="og:image" content="assets/banner-t2.png">
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preload" href="assets/fonts/YCDot-Scanline.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script>try{{var l=localStorage.getItem("yc-wf-lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");document.documentElement.dataset.lang=l;}}catch(e){{document.documentElement.dataset.lang="en";}}</script>
 </head>
@@ -54,8 +55,8 @@ def page(fname, title, body, desc):
 <footer>
   <p>{T("Designed by Ye-Chan Jeoung. Code written with an AI coding assistant (Claude) from his designs and specs.",
         "디자인 정예찬. 코드는 그의 디자인과 사양을 바탕으로 AI 코딩 도우미(Claude)가 작성했습니다.")}</p>
-  <p>{T("Fonts: PixelFonts by mcer12 (MIT), NanumSquareRound by Naver, Galmuri by quiple (SIL OFL, also used on this site). Weather, sunrise / sunset and tide: Open-Meteo.",
-        "글꼴: PixelFonts (mcer12, MIT), 나눔스퀘어라운드 (네이버), 갈무리 (quiple, SIL OFL, 이 사이트에도 사용). 날씨, 일출·일몰, 조석: Open-Meteo.")}</p>
+  <p>{T("Fonts: PixelFonts by mcer12 (MIT; the clock font, also the titles on this site), NanumSquareRound by Naver, Galmuri by quiple (SIL OFL). Weather, sunrise / sunset and tide: Open-Meteo.",
+        "글꼴: PixelFonts (mcer12, MIT, 시계 숫자이자 이 사이트의 제목), 나눔스퀘어라운드 (네이버), 갈무리 (quiple, SIL OFL). 날씨, 일출·일몰, 조석: Open-Meteo.")}</p>
   <p><a href="{PORTFOLIO}">{T("Ye-Chan Jeoung — portfolio ↗", "정예찬 포트폴리오 ↗")}</a></p>
 </footer>
 <script src="site.js"></script>
