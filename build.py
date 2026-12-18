@@ -352,12 +352,25 @@ def dot_matrix():
 
 <section>
   <h2>{T("Looks", "스타일")}</h2>
-  <p>{T("Since 1.4.0 the clock digits, the complications and the battery meter can each be drawn as Dots (as designed: a small core with a soft halo), Scanline (each row of dots joins into a line) or Bold (solid blocks), like the YC faces. In Scanline and Bold the meter's two columns become one bar.",
-        "1.4.0부터 시계 숫자, 컴플리케이션, 배터리 게이지를 각각 점(원래 디자인: 작은 점과 부드러운 테두리), 스캔라인(한 줄의 점이 선으로 이어짐), 볼드(꽉 찬 블록)로 그릴 수 있습니다. YC 페이스와 같은 방식입니다. 스캔라인과 볼드에서는 게이지의 두 줄이 하나의 막대가 됩니다.")}</p>
+  <p>{T("Since 1.4.0 the clock digits, the complications and the meter can each be drawn as Dots (as designed: a small core with a soft halo), Scanline (each row of dots joins into a line) or Bold (solid blocks), like the YC faces. In Scanline and Bold the meter's two columns become one bar.",
+        "1.4.0부터 시계 숫자, 컴플리케이션, 게이지를 각각 점(원래 디자인: 작은 점과 부드러운 테두리), 스캔라인(한 줄의 점이 선으로 이어짐), 볼드(꽉 찬 블록)로 그릴 수 있습니다. YC 페이스와 같은 방식입니다. 스캔라인과 볼드에서는 게이지의 두 줄이 하나의 막대가 됩니다.")}</p>
   <div class="dmfaces">
     {shot("assets/dm/look_dots.png", T("Dots", "점"))}
     {shot("assets/dm/look_scanline.png", T("Scanline", "스캔라인"))}
     {shot("assets/dm/look_bold.png", T("Bold", "볼드"))}
+  </div>
+</section>
+
+<section>
+  <h2>{T("Complications", "컴플리케이션")}</h2>
+  <p>{T("1.4.0 brings over what the YC faces gained: sunrise or sunset time, time left to the next one, today's high and low, moon phase, tide (LOW / MID / HIGH with a rising or falling arrow, near the sea) and a second clock. All complication text is now the same short letters, up to four characters, centred in the column. Choose 2 or 3: the space above, between and below them is always even, and there are never more than three, so it stays calm.",
+        "1.4.0에서는 YC 페이스에 추가된 것들을 가져왔습니다: 일출 또는 일몰 시각, 다음 일출·일몰까지 남은 시간, 오늘의 최고·최저 기온, 달의 위상, 조수 (바다 가까이에서 LOW / MID / HIGH와 들물·날물 화살표), 두 번째 시계. 모든 컴플리케이션 글자를 같은 높이의 짧은 글자(최대 4자)로 통일하고 가운데 정렬했습니다. 2개 또는 3개를 고를 수 있고, 위·사이·아래 간격은 늘 같습니다. 세 개를 넘지 않아 복잡해 보이지 않습니다.")}</p>
+  <p>{T("The meter beside the time can also show the day instead of the battery: 24 hours from midnight at the top, night in navy, day in yellow, sunrise and sunset in peach and orange, and now as one bright row.",
+        "시간 옆 게이지는 배터리 대신 하루를 보여줄 수도 있습니다: 위가 자정인 24시간, 밤은 남색, 낮은 노랑, 일출과 일몰은 살구색과 주황, 지금 시각은 밝은 한 줄.")}</p>
+  <div class="dmfaces">
+    {shot("assets/dm/comp_sun_daylight.png", T("Sunset · time to sunset · high, daylight meter", "일몰 · 일몰까지 · 최고, 일광 게이지"))}
+    {shot("assets/dm/comp_moon_tide.png", T("Low · moon · tide", "최저 · 달 · 조수"))}
+    {shot("assets/dm/comp_city_two.png", T("Two: second clock · heart rate", "두 개: 두 번째 시계 · 심박수"))}
   </div>
 </section>
 
@@ -448,8 +461,8 @@ def changelog():
   <p class="lead">{T("The two YC faces are updated together with the same version numbers.", "두 YC 페이스는 같은 버전 번호로 함께 업데이트됩니다.")}</p>
 </section>
 <section><h2>YC Time 2 &amp; YC Round 2</h2><ol class="log">{li}</ol></section>
-<section><h2>Dot Matrix Face</h2><ol class="log"><li><span class="ver">1.4.0</span><p>{T("Dots, Scanline or Bold for the clock digits, the complications and the battery meter, each on its own.", "시계 숫자, 컴플리케이션, 배터리 게이지를 각각 점, 스캔라인, 볼드로.")}</p></li><li><span class="ver">1.3.0</span><p>{T(" up to three complications (date, steps, heart rate, battery, temperature, weather with icon, sleep), change animation (scroll or dissolve), black or white panels, 12 / 24 hour.",
-  "현재 버전: 최대 세 개의 컴플리케이션 (날짜, 걸음 수, 심박수, 배터리, 기온, 아이콘이 있는 날씨, 수면), 바뀔 때 애니메이션 (스크롤 또는 디졸브), 검정 또는 흰색 패널, 12 / 24시간.")}</p></li></ol></section>
+<section><h2>Dot Matrix Face</h2><ol class="log"><li><span class="ver">1.4.0</span><p>{T("Dots, Scanline or Bold for the clock digits, the complications and the meter, each on its own. New complications: sunrise / sunset, time to sunrise / sunset, high, low, moon phase, tide and a second clock. All complication text short and even, centred; 2 or 3 complications with even spacing. Daylight meter as an option.", "시계 숫자, 컴플리케이션, 게이지를 각각 점, 스캔라인, 볼드로. 새 컴플리케이션: 일출·일몰, 일출·일몰까지 남은 시간, 최고·최저 기온, 달의 위상, 조수, 두 번째 시계. 컴플리케이션 글자를 짧고 고르게, 가운데 정렬. 컴플리케이션 2개 또는 3개, 고른 간격. 일광 게이지 선택 가능.")}</p></li><li><span class="ver">1.3.0</span><p>{T("Up to three complications (date, steps, heart rate, battery, temperature, weather with icon, sleep), change animation (scroll or dissolve), black or white panels, 12 / 24 hour.",
+  "최대 세 개의 컴플리케이션 (날짜, 걸음 수, 심박수, 배터리, 기온, 아이콘이 있는 날씨, 수면), 바뀔 때 애니메이션 (스크롤 또는 디졸브), 검정 또는 흰색 패널, 12 / 24시간.")}</p></li></ol></section>
 '''
     return page("changelog.html", "Changelog — YC Watchfaces", body, "What changed in each version of the YC Pebble watchfaces.")
 
