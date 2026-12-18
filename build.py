@@ -60,6 +60,7 @@ def page(fname, title, body, desc):
   <p><a href="{PORTFOLIO}">{T("Ye-Chan Jeoung — portfolio ↗", "정예찬 포트폴리오 ↗")}</a></p>
 </footer>
 <script src="site.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "4e5f0f21d9114865952fa65a0bcf9203"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 '''
