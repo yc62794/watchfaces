@@ -95,7 +95,7 @@ def home():
     feat_html = "".join(f'<div class="feat"><h3>{h}</h3><p>{p}</p></div>' for h, p in feats)
     body = f'''
 <section class="hero">
-  <h1>{T("Dot-matrix watchfaces for Pebble", "페블용 도트 매트릭스 워치페이스")}</h1>
+  <h1>{T("YC Watchfaces for Pebble Smartwatches", "페블 스마트워치용 YC 워치페이스")}</h1>
   <p class="lead">{T("YC Time 2 Watchface and YC Round 2 Watchface: dot-matrix time with complications you choose. Free on the Pebble app store.",
                     "YC Time 2 Watchface와 YC Round 2 Watchface: 직접 고르는 컴플리케이션과 도트 매트릭스 시계. 페블 앱 스토어에서 무료.")}</p>
   <video class="showcase" src="assets/showcase.mp4" poster="assets/showcase-poster.jpg" autoplay muted loop playsinline></video>
@@ -169,7 +169,7 @@ def home():
   <p><a href="how-it-works.html">{T("How the faces are made →", "만든 방법 보기 →")}</a></p>
 </section>
 '''
-    return page("index.html", "YC Watchfaces — Pebble Time 2 & Round 2", body,
+    return page("index.html", "YC Watchfaces for Pebble Smartwatches", body,
                 "Documentation for YC Time 2 Watchface and YC Round 2 Watchface, dot-matrix Pebble watchfaces by Ye-Chan Jeoung.")
 
 
