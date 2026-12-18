@@ -125,7 +125,7 @@ def home():
     <div>
       <p class="meta">{T("Where it started", "시작점")}</p>
       <h2>Dot Matrix Face</h2>
-      <p class="meta">Pebble Time 2 · 200 × 228 · v1.3.0</p>
+      <p class="meta">Pebble Time 2 · 200 × 228 · v1.4.0</p>
       <p>{T("The first face, drawn from a layout made in InDesign: stacked dot-matrix time on the left, a dotted battery meter, and up to three complications on the right. Its dot-matrix font is the one both newer faces use.",
             "InDesign으로 만든 레이아웃에서 시작한 첫 페이스. 왼쪽에 세로로 쌓은 도트 매트릭스 시간, 점으로 된 배터리 게이지, 오른쪽에 최대 세 개의 컴플리케이션. 여기서 만든 도트 매트릭스 글꼴을 두 새 페이스가 그대로 씁니다.")}</p>
       <p class="links"><a class="btn" href="dot-matrix.html">{T("Details", "자세히")}</a><a class="btn ghost" href="{STORE_DM}" target="_blank" rel="noopener">{T("Pebble app store ↗", "페블 앱 스토어 ↗")}</a></p>
@@ -318,7 +318,7 @@ def dot_matrix():
   <div>
     <p class="meta">{T("Where it started", "시작점")}</p>
     <h1>Dot Matrix Face</h1>
-    <p class="meta">Pebble Time 2 · 200 × 228 · v1.3.0</p>
+    <p class="meta">Pebble Time 2 · 200 × 228 · v1.4.0</p>
     <p>{T("The first of the three faces, and where the dot-matrix font was made. Hours stacked over minutes in big outlined dots, a dotted battery meter, and up to three complications on the right.",
           "세 페이스 중 첫 번째이자 도트 매트릭스 글꼴을 만든 곳. 큰 테두리 점으로 시 위에 분을 쌓고, 점으로 된 배터리 게이지, 오른쪽에 최대 세 개의 컴플리케이션.")}</p>
     <p class="links"><a class="btn" href="{STORE_DM}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a></p>
@@ -347,6 +347,17 @@ def dot_matrix():
     {shot("assets/dm/default.png", T("Black left, white right (the layout)", "왼쪽 검정, 오른쪽 흰색 (레이아웃)"))}
     {shot("assets/dm/black.png", T("All black, 12-hour, weather icon", "모두 검정, 12시간, 날씨 아이콘"))}
     {shot("assets/dm/white.png", T("All white", "모두 흰색"))}
+  </div>
+</section>
+
+<section>
+  <h2>{T("Looks", "스타일")}</h2>
+  <p>{T("Since 1.4.0 the clock digits, the complications and the battery meter can each be drawn as Dots (as designed: a small core with a soft halo), Scanline (each row of dots joins into a line) or Bold (solid blocks), like the YC faces. In Scanline and Bold the meter's two columns become one bar.",
+        "1.4.0부터 시계 숫자, 컴플리케이션, 배터리 게이지를 각각 점(원래 디자인: 작은 점과 부드러운 테두리), 스캔라인(한 줄의 점이 선으로 이어짐), 볼드(꽉 찬 블록)로 그릴 수 있습니다. YC 페이스와 같은 방식입니다. 스캔라인과 볼드에서는 게이지의 두 줄이 하나의 막대가 됩니다.")}</p>
+  <div class="dmfaces">
+    {shot("assets/dm/look_dots.png", T("Dots", "점"))}
+    {shot("assets/dm/look_scanline.png", T("Scanline", "스캔라인"))}
+    {shot("assets/dm/look_bold.png", T("Bold", "볼드"))}
   </div>
 </section>
 
@@ -437,7 +448,7 @@ def changelog():
   <p class="lead">{T("The two YC faces are updated together with the same version numbers.", "두 YC 페이스는 같은 버전 번호로 함께 업데이트됩니다.")}</p>
 </section>
 <section><h2>YC Time 2 &amp; YC Round 2</h2><ol class="log">{li}</ol></section>
-<section><h2>Dot Matrix Face</h2><ol class="log"><li><span class="ver">1.3.0</span><p>{T("Current version: up to three complications (date, steps, heart rate, battery, temperature, weather with icon, sleep), change animation (scroll or dissolve), black or white panels, 12 / 24 hour.",
+<section><h2>Dot Matrix Face</h2><ol class="log"><li><span class="ver">1.4.0</span><p>{T("Dots, Scanline or Bold for the clock digits, the complications and the battery meter, each on its own.", "시계 숫자, 컴플리케이션, 배터리 게이지를 각각 점, 스캔라인, 볼드로.")}</p></li><li><span class="ver">1.3.0</span><p>{T(" up to three complications (date, steps, heart rate, battery, temperature, weather with icon, sleep), change animation (scroll or dissolve), black or white panels, 12 / 24 hour.",
   "현재 버전: 최대 세 개의 컴플리케이션 (날짜, 걸음 수, 심박수, 배터리, 기온, 아이콘이 있는 날씨, 수면), 바뀔 때 애니메이션 (스크롤 또는 디졸브), 검정 또는 흰색 패널, 12 / 24시간.")}</p></li></ol></section>
 '''
     return page("changelog.html", "Changelog — YC Watchfaces", body, "What changed in each version of the YC Pebble watchfaces.")
