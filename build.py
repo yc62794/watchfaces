@@ -126,8 +126,8 @@ def home():
       <p class="meta">{T("Where it started", "시작점")}</p>
       <h2>Dot Matrix Face</h2>
       <p class="meta">Pebble Time 2 · 200 × 228 · v1.4.0</p>
-      <p>{T("The first face, drawn from a layout made in InDesign: stacked dot-matrix time on the left, a dotted battery meter, and up to three complications on the right. Its dot-matrix font is the one both newer faces use.",
-            "InDesign으로 만든 레이아웃에서 시작한 첫 페이스. 왼쪽에 세로로 쌓은 도트 매트릭스 시간, 점으로 된 배터리 게이지, 오른쪽에 최대 세 개의 컴플리케이션. 여기서 만든 도트 매트릭스 글꼴을 두 새 페이스가 그대로 씁니다.")}</p>
+      <p>{T("The first face, drawn from a layout made in InDesign: stacked dot-matrix time on the left, a dotted meter, and two or three complications on the right. Its dot-matrix font is the one both newer faces use.",
+            "InDesign으로 만든 레이아웃에서 시작한 첫 페이스. 왼쪽에 세로로 쌓은 도트 매트릭스 시간, 점으로 된 게이지, 오른쪽에 두세 개의 컴플리케이션. 여기서 만든 도트 매트릭스 글꼴을 두 새 페이스가 그대로 씁니다.")}</p>
       <p class="links"><a class="btn" href="dot-matrix.html">{T("Details", "자세히")}</a><a class="btn ghost" href="{STORE_DM}" target="_blank" rel="noopener">{T("Pebble app store ↗", "페블 앱 스토어 ↗")}</a></p>
     </div>
   </article>
@@ -314,13 +314,13 @@ def face_page(key):
 def dot_matrix():
     body = f'''
 <section class="facehead">
-  <img src="assets/dm/default.png" alt="Dot Matrix Face" style="max-width:300px">
+  <img class="bannerimg" src="assets/banner-dm.png" alt="Dot Matrix Face">
   <div>
     <p class="meta">{T("Where it started", "시작점")}</p>
     <h1>Dot Matrix Face</h1>
     <p class="meta">Pebble Time 2 · 200 × 228 · v1.4.0</p>
-    <p>{T("The first of the three faces, and where the dot-matrix font was made. Hours stacked over minutes in big outlined dots, a dotted battery meter, and up to three complications on the right.",
-          "세 페이스 중 첫 번째이자 도트 매트릭스 글꼴을 만든 곳. 큰 테두리 점으로 시 위에 분을 쌓고, 점으로 된 배터리 게이지, 오른쪽에 최대 세 개의 컴플리케이션.")}</p>
+    <p>{T("The first of the three faces, and where the dot-matrix font was made. Hours stacked over minutes in big outlined dots, a dotted meter for the battery or the day, and two or three complications on the right.",
+          "세 페이스 중 첫 번째이자 도트 매트릭스 글꼴을 만든 곳. 큰 테두리 점으로 시 위에 분을 쌓고, 배터리나 하루를 보여주는 점 게이지, 오른쪽에 두세 개의 컴플리케이션.")}</p>
     <p class="links"><a class="btn" href="{STORE_DM}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a></p>
   </div>
 </section>
@@ -337,15 +337,15 @@ def dot_matrix():
   <h2>{T("The face", "페이스 구성")}</h2>
   <ul>
     <li>{T("<b>Time</b> — hours over minutes in the outlined bold dot font. A dotted dash between them, or a dot-matrix AM / PM in 12-hour mode.", "<b>시간</b> — 테두리 볼드 도트 글꼴로 시 위에 분. 사이에는 점선, 12시간 모드에서는 도트 매트릭스 AM / PM.")}</li>
-    <li>{T("<b>Battery meter</b> — two columns of dots: green from the bottom for the charge left, red above for what is used.", "<b>배터리 게이지</b> — 두 줄의 점. 아래부터 초록은 남은 양, 위의 빨강은 쓴 양.")}</li>
-    <li>{T("<b>Up to three complications</b> on the right: date, steps, heart rate, battery %, temperature, weather with an icon, sleep last night, or none. Empty slots are skipped and the rest re-centred.",
-           "<b>오른쪽 최대 세 개의 컴플리케이션</b>: 날짜, 걸음 수, 심박수, 배터리 %, 기온, 아이콘이 있는 날씨, 지난밤 수면, 또는 없음. 빈칸은 건너뛰고 나머지를 가운데로 맞춥니다.")}</li>
+    <li>{T("<b>Meter</b> — two columns of dots. Battery: green from the bottom for the charge left, red above for what is used. Or daylight (1.4.0): 24 hours, midnight at the top.", "<b>게이지</b> — 두 줄의 점. 배터리: 아래부터 초록은 남은 양, 위의 빨강은 쓴 양. 또는 일광 (1.4.0): 위가 자정인 24시간.")}</li>
+    <li>{T("<b>Two or three complications</b> on the right, in short even letters, centred: date, steps, heart rate, battery %, temperature, weather with an icon, sleep last night, sunrise / sunset, time to sunrise / sunset, high, low, moon phase, tide, second clock, or none. Empty slots are skipped and the space is shared out evenly.",
+           "<b>오른쪽 두세 개의 컴플리케이션</b>, 짧고 고른 글자로 가운데 정렬: 날짜, 걸음 수, 심박수, 배터리 %, 기온, 아이콘이 있는 날씨, 지난밤 수면, 일출·일몰, 일출·일몰까지 남은 시간, 최고, 최저, 달의 위상, 조수, 두 번째 시계, 또는 없음. 빈칸은 건너뛰고 간격을 고르게 나눕니다.")}</li>
     <li>{T("<b>Change animation</b> — only what changes animates: digits scroll up a dot row at a time, or dissolve dot by dot.", "<b>바뀔 때 애니메이션</b> — 바뀌는 부분만 움직입니다. 숫자가 한 점 줄씩 위로 스크롤되거나, 점마다 따로 디졸브됩니다.")}</li>
     <li>{T("<b>Panels</b> — the left and right panels can each be black or white.", "<b>패널</b> — 왼쪽, 오른쪽 패널을 각각 검정 또는 흰색으로.")}</li>
   </ul>
   <div class="dmfaces">
     {shot("assets/dm/default.png", T("Black left, white right (the layout)", "왼쪽 검정, 오른쪽 흰색 (레이아웃)"))}
-    {shot("assets/dm/black.png", T("All black, 12-hour, weather icon", "모두 검정, 12시간, 날씨 아이콘"))}
+    {shot("assets/dm/black.png", T("All black, 12-hour, two complications", "모두 검정, 12시간, 컴플리케이션 두 개"))}
     {shot("assets/dm/white.png", T("All white", "모두 흰색"))}
   </div>
 </section>
