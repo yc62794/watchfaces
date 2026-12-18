@@ -311,7 +311,28 @@ def face_page(key):
 
 # ---------------------------------------------------------------------------------------------
 # Dot Matrix Face
+COMPS_DM = [
+    (("Date", "날짜"), ("Month, day and weekday (only the first Date slot shows the weekday).", "월, 일, 요일 (요일은 첫 번째 날짜 칸에만).")),
+    (("Steps", "걸음 수"), ("Steps today: 842, 8.4K, 12K …", "오늘 걸음 수: 842, 8.4K, 12K …")),
+    (("Heart rate", "심박수"), ("The latest reading from the Time 2's sensor.", "Time 2 센서의 최근 측정값.")),
+    (("Battery", "배터리"), ("Charge left in %.", "남은 배터리 %.")),
+    (("Temperature", "기온"), ("Where you are, every 30 minutes.", "현재 위치의 기온, 30분마다.")),
+    (("Weather", "날씨"), ("A dot-matrix icon (sun, moon, cloud, fog, rain, snow, storm …) with the temperature.", "도트 매트릭스 아이콘(해, 달, 구름, 안개, 비, 눈, 폭풍 …)과 기온.")),
+    (("Sleep", "수면"), ("Hours slept last night.", "지난밤 잔 시간.")),
+    (("Sunrise / sunset", "일출 / 일몰"), ("RISE or SET and the time of the next one.", "다음에 올 일출(RISE) 또는 일몰(SET)과 그 시각.")),
+    (("Time to sunrise / sunset", "일출·일몰까지"), ("The sun on the horizon with an arrow (up: sunrise next) and the time left: 2:14, or 13H from 10 hours on.", "지평선의 해와 화살표(위: 다음은 일출)와 남은 시간: 2:14, 10시간 이상은 13H.")),
+    (("High", "최고"), ("Today's highest temperature.", "오늘의 최고 기온.")),
+    (("Low", "최저"), ("Today's lowest temperature.", "오늘의 최저 기온.")),
+    (("Moon phase", "달의 위상"), ("Tonight's moon (the dark side as a dotted outline) and % lit. Mirrored south of the equator.", "오늘 밤의 달(어두운 쪽은 점선 테두리)과 밝은 부분 %. 남반구에서는 좌우가 바뀝니다.")),
+    (("Tide", "조수"), ("By the sea: the water level in an open box, LOW / MID / HIGH, and an arrow for rising or falling. Inland it shows --.", "바닷가에서: 위가 열린 상자 속 물 높이, LOW / MID / HIGH, 들물·날물 화살표. 내륙에서는 --.")),
+    (("Second clock", "세계 시계"), ("A city's 3-letter code, its time and AM / PM.", "도시 3글자 코드, 그 도시의 시각과 AM / PM.")),
+]
+
+
 def dot_matrix():
+    dm_comp_html = "".join(
+        f'<figure class="comp"><img src="assets/dm/comp_{i}.png" alt="" loading="lazy"><figcaption><b>{T(*n)}</b>{T(*d)}</figcaption></figure>'
+        for i, (n, d) in enumerate(COMPS_DM))
     body = f'''
 <section class="facehead">
   <img class="bannerimg" src="assets/banner-dm.png" alt="Dot Matrix Face">
@@ -335,43 +356,83 @@ def dot_matrix():
 
 <section>
   <h2>{T("The face", "페이스 구성")}</h2>
-  <ul>
-    <li>{T("<b>Time</b> — hours over minutes in the outlined bold dot font. A dotted dash between them, or a dot-matrix AM / PM in 12-hour mode.", "<b>시간</b> — 테두리 볼드 도트 글꼴로 시 위에 분. 사이에는 점선, 12시간 모드에서는 도트 매트릭스 AM / PM.")}</li>
-    <li>{T("<b>Meter</b> — two columns of dots. Battery: green from the bottom for the charge left, red above for what is used. Or daylight (1.4.0): 24 hours, midnight at the top.", "<b>게이지</b> — 두 줄의 점. 배터리: 아래부터 초록은 남은 양, 위의 빨강은 쓴 양. 또는 일광 (1.4.0): 위가 자정인 24시간.")}</li>
-    <li>{T("<b>Two or three complications</b> on the right, in short even letters, centred: date, steps, heart rate, battery %, temperature, weather with an icon, sleep last night, sunrise / sunset, time to sunrise / sunset, high, low, moon phase, tide, second clock, or none. Empty slots are skipped and the space is shared out evenly.",
-           "<b>오른쪽 두세 개의 컴플리케이션</b>, 짧고 고른 글자로 가운데 정렬: 날짜, 걸음 수, 심박수, 배터리 %, 기온, 아이콘이 있는 날씨, 지난밤 수면, 일출·일몰, 일출·일몰까지 남은 시간, 최고, 최저, 달의 위상, 조수, 두 번째 시계, 또는 없음. 빈칸은 건너뛰고 간격을 고르게 나눕니다.")}</li>
-    <li>{T("<b>Change animation</b> — only what changes animates: digits scroll up a dot row at a time, or dissolve dot by dot.", "<b>바뀔 때 애니메이션</b> — 바뀌는 부분만 움직입니다. 숫자가 한 점 줄씩 위로 스크롤되거나, 점마다 따로 디졸브됩니다.")}</li>
-    <li>{T("<b>Panels</b> — the left and right panels can each be black or white.", "<b>패널</b> — 왼쪽, 오른쪽 패널을 각각 검정 또는 흰색으로.")}</li>
-  </ul>
-  <div class="dmfaces">
-    {shot("assets/dm/default.png", T("Black left, white right (the layout)", "왼쪽 검정, 오른쪽 흰색 (레이아웃)"))}
-    {shot("assets/dm/black.png", T("All black, 12-hour, two complications", "모두 검정, 12시간, 컴플리케이션 두 개"))}
-    {shot("assets/dm/white.png", T("All white", "모두 흰색"))}
+  <div class="anatomy">
+    <img src="assets/dm/default.png" alt="" class="screen">
+    <ul>
+      <li>{T("<b>Time</b> — hours over minutes in the big outlined dot font. Leading zero on or off.", "<b>시간</b> — 큰 테두리 도트 글꼴로 시 위에 분. 시 앞의 0은 켜거나 끌 수 있습니다.")}</li>
+      <li>{T("<b>Between them</b> — a short dotted dash on a 24-hour clock, or a small dot-matrix AM / PM on a 12-hour clock.", "<b>시와 분 사이</b> — 24시간제에서는 짧은 점선, 12시간제에서는 작은 도트 매트릭스 AM / PM.")}</li>
+      <li>{T("<b>Meter</b> — two columns of dots beside the time: the battery, or the whole day (see below).", "<b>게이지</b> — 시간 옆 두 줄의 점: 배터리, 또는 하루 전체 (아래 참고).")}</li>
+      <li>{T("<b>Two or three complications</b> on the right, in short even letters, centred, with the same space above, between and below them.", "<b>오른쪽 두세 개의 컴플리케이션</b> — 짧고 고른 글자로 가운데 정렬, 위·사이·아래 간격은 같게.")}</li>
+      <li>{T("<b>Panels</b> — the left (time and meter) and the right (complications) can each be black or white.", "<b>패널</b> — 왼쪽(시간과 게이지)과 오른쪽(컴플리케이션)을 각각 검정 또는 흰색으로.")}</li>
+    </ul>
   </div>
 </section>
 
 <section>
   <h2>{T("Looks", "스타일")}</h2>
-  <p>{T("Since 1.4.0 the clock digits, the complications and the meter can each be drawn as Dots (as designed: a small core with a soft halo), Scanline (each row of dots joins into a line) or Bold (solid blocks), like the YC faces. In Scanline and Bold the meter's two columns become one bar.",
-        "1.4.0부터 시계 숫자, 컴플리케이션, 게이지를 각각 점(원래 디자인: 작은 점과 부드러운 테두리), 스캔라인(한 줄의 점이 선으로 이어짐), 볼드(꽉 찬 블록)로 그릴 수 있습니다. YC 페이스와 같은 방식입니다. 스캔라인과 볼드에서는 게이지의 두 줄이 하나의 막대가 됩니다.")}</p>
-  <div class="dmfaces">
+  <p>{T("Since 1.4.0 the clock digits, the complications and the meter can each be drawn as Dots (default, as designed: a small core with a soft halo), Scanline (each row of dots joins into a line) or Bold (solid blocks), like the YC faces. In Scanline and Bold the meter's two columns become one bar.",
+        "1.4.0부터 시계 숫자, 컴플리케이션, 게이지를 각각 점(기본, 원래 디자인: 작은 점과 부드러운 테두리), 스캔라인(한 줄의 점이 선으로 이어짐), 볼드(꽉 찬 블록)로 그릴 수 있습니다. YC 페이스와 같은 방식입니다. 스캔라인과 볼드에서는 게이지의 두 줄이 하나의 막대가 됩니다.")}</p>
+  <div class="shots">
     {shot("assets/dm/look_dots.png", T("Dots", "점"))}
     {shot("assets/dm/look_scanline.png", T("Scanline", "스캔라인"))}
     {shot("assets/dm/look_bold.png", T("Bold", "볼드"))}
+    {shot("assets/dm/black.png", T("All black, 12-hour", "모두 검정, 12시간"))}
+    {shot("assets/dm/white.png", T("All white", "모두 흰색"))}
   </div>
 </section>
 
 <section>
   <h2>{T("Complications", "컴플리케이션")}</h2>
-  <p>{T("1.4.0 brings over what the YC faces gained: sunrise or sunset time, time left to the next one, today's high and low, moon phase, tide (LOW / MID / HIGH with a rising or falling arrow, near the sea) and a second clock. All complication text is now the same short letters, up to four characters, centred in the column. Choose 2 or 3: the space above, between and below them is always even, and there are never more than three, so it stays calm.",
-        "1.4.0에서는 YC 페이스에 추가된 것들을 가져왔습니다: 일출 또는 일몰 시각, 다음 일출·일몰까지 남은 시간, 오늘의 최고·최저 기온, 달의 위상, 조수 (바다 가까이에서 LOW / MID / HIGH와 들물·날물 화살표), 두 번째 시계. 모든 컴플리케이션 글자를 같은 높이의 짧은 글자(최대 4자)로 통일하고 가운데 정렬했습니다. 2개 또는 3개를 고를 수 있고, 위·사이·아래 간격은 늘 같습니다. 세 개를 넘지 않아 복잡해 보이지 않습니다.")}</p>
-  <p>{T("The meter beside the time can also show the day instead of the battery: 24 hours from midnight at the top, night in navy, day in yellow, sunrise and sunset in peach and orange, and now as one bright row.",
-        "시간 옆 게이지는 배터리 대신 하루를 보여줄 수도 있습니다: 위가 자정인 24시간, 밤은 남색, 낮은 노랑, 일출과 일몰은 살구색과 주황, 지금 시각은 밝은 한 줄.")}</p>
-  <div class="dmfaces">
-    {shot("assets/dm/comp_sun_daylight.png", T("Sunset · time to sunset · high, daylight meter", "일몰 · 일몰까지 · 최고, 일광 게이지"))}
+  <p>{T("Choose 2 or 3 complications, and for each slot any of these, or nothing. All of them use the same short letters, up to four characters, centred. Empty slots are skipped and the space is shared out evenly.",
+        "컴플리케이션을 2개 또는 3개로 고르고, 칸마다 아래 중 하나를 고르거나 비워 둘 수 있습니다. 모두 같은 높이의 짧은 글자(최대 4자)로 가운데 정렬됩니다. 빈칸은 건너뛰고 간격을 고르게 나눕니다.")}</p>
+  <div class="comps">{dm_comp_html}</div>
+  <p class="note">{T("Times in complications are always 12-hour (7:24, and 1039 without the colon from 10 to 12 o'clock): a 24-hour time from 20:00 on would be wider than the 17-dot column. The main clock still follows your 12 / 24-hour setting.",
+                     "컴플리케이션의 시각은 항상 12시간제입니다 (7:24, 10–12시는 콜론 없이 1039). 24시간제로 20:00 이후는 17점 폭의 칸보다 넓어지기 때문입니다. 큰 시계는 12 / 24시간 설정을 그대로 따릅니다.")}</p>
+  <div class="shots">
+    {shot("assets/dm/comp_sun_daylight.png", T("Sunset · time to sunset · high", "일몰 · 일몰까지 · 최고"))}
     {shot("assets/dm/comp_moon_tide.png", T("Low · moon · tide", "최저 · 달 · 조수"))}
-    {shot("assets/dm/comp_city_two.png", T("Two: second clock · heart rate", "두 개: 두 번째 시계 · 심박수"))}
+    {shot("assets/dm/comp_city_two.png", T("Two: second clock · heart rate", "두 개: 세계 시계 · 심박수"))}
   </div>
+</section>
+
+<section>
+  <h2>{T("Meter: battery or daylight", "게이지: 배터리 또는 일광")}</h2>
+  <p>{T("<b>Battery</b> (default): green from the bottom for the charge left, red above for what is used.",
+        "<b>배터리</b>(기본): 아래부터 초록은 남은 양, 위의 빨강은 쓴 양.")}</p>
+  <p>{T("<b>Daylight</b> (1.4.0): the 56 rows become 24 hours, midnight at the top. Yellow from sunrise to sunset, navy at night, peach around sunrise and orange around sunset, the same colours as the YC faces' daylight ring. The time now is one bright row. Until the phone has sent today's sun times, 06:00 and 18:00 are used.",
+        "<b>일광</b>(1.4.0): 56줄이 위가 자정인 24시간이 됩니다. 일출부터 일몰까지 노랑, 밤은 남색, 일출 무렵은 복숭아색, 일몰 무렵은 주황색으로 YC 페이스의 일광 링과 같은 색입니다. 지금 시각은 밝은 한 줄. 휴대폰이 오늘의 일출·일몰을 보내기 전에는 06:00과 18:00을 씁니다.")}</p>
+  <div class="shots">
+    {shot("assets/dm/default.png", T("Battery, 72 %", "배터리, 72 %"))}
+    {shot("assets/dm/meter_15.png", T("Battery, 15 %", "배터리, 15 %"))}
+    {shot("assets/dm/meter_day.png", T("Daylight, 10:09", "일광, 10:09"))}
+  </div>
+</section>
+
+<section>
+  <h2>{T("Change animation", "바뀔 때 애니메이션")}</h2>
+  <p>{T("Only what changes moves, for about half a second: a time digit, AM / PM, a line of text or an icon. <b>Scroll</b> (default) rolls the old dots up a dot row at a time while the new ones come up from below. <b>Dissolve</b> flips each dot from old to new at its own random moment. Or turn it off.",
+        "바뀌는 부분만 약 0.5초 동안 움직입니다: 시간 숫자, AM / PM, 글자 한 줄, 아이콘. <b>스크롤</b>(기본)은 옛 점이 한 줄씩 위로 올라가고 새 점이 아래에서 올라옵니다. <b>디졸브</b>는 점마다 각자 무작위 순간에 바뀝니다. 끌 수도 있습니다.")}</p>
+  <div class="shots">
+    {shot("assets/dm/anim_scroll.png", T("Scroll, halfway: 10:09 → 10:10", "스크롤, 중간: 10:09 → 10:10"))}
+    {shot("assets/dm/anim_dissolve.png", T("Dissolve, halfway", "디졸브, 중간"))}
+  </div>
+</section>
+
+<section>
+  <h2>{T("Settings", "설정")}</h2>
+  <p>{T("Open the face's settings in the Pebble app on your phone.", "휴대폰의 페블 앱에서 페이스 설정을 엽니다.")}</p>
+  <ul class="cols">
+    <li>{T("Number of complications (2 or 3) and what each slot shows", "컴플리케이션 수(2 또는 3)와 각 칸의 내용")}</li>
+    <li>{T("Second clock city (28 cities, daylight saving included)", "세계 시계 도시 (28개 도시, 서머타임 포함)")}</li>
+    <li>{T("Meter: battery or daylight", "게이지: 배터리 또는 일광")}</li>
+    <li>{T("Dots, Scanline or Bold for the clock, complications and meter", "시계, 컴플리케이션, 게이지의 점 / 스캔라인 / 볼드")}</li>
+    <li>{T("Left and right panels: black or white", "왼쪽, 오른쪽 패널: 검정 또는 흰색")}</li>
+    <li>{T("Change animation: scroll, dissolve or off", "바뀔 때 애니메이션: 스크롤, 디졸브, 끄기")}</li>
+    <li>{T("12 / 24 hour, leading zero", "12 / 24시간, 시 앞의 0")}</li>
+    <li>{T("Celsius or Fahrenheit", "섭씨 또는 화씨")}</li>
+  </ul>
+  <p class="note">{T("The weather, high / low, sun times and tide come from Open-Meteo (free, no account) using your phone's location, and are only fetched while a slot (or the daylight meter) shows them. The moon is worked out on the watch. The tide is not for navigation.",
+                     "날씨, 최고/최저, 일출·일몰, 조수는 휴대폰 위치로 Open-Meteo(무료, 계정 불필요)에서 받아오며, 칸(또는 일광 게이지)에 표시할 때만 받아옵니다. 달은 시계에서 직접 계산합니다. 조수는 항해용이 아닙니다.")}</p>
 </section>
 
 <section>
@@ -380,7 +441,7 @@ def dot_matrix():
         "같은 도트 글꼴이 <a href=\"round-2.html\">YC Round 2 Watchface</a>와 <a href=\"time-2.html\">YC Time 2 Watchface</a>로 이어졌고, 거기서 스캔라인과 볼드 모양이 더해졌습니다.")}</p>
 </section>
 '''
-    return page("dot-matrix.html", "Dot Matrix Face — YC Watchfaces", body, "Dot Matrix Face: the first YC Pebble watchface, where the dot-matrix font started.")
+    return page("dot-matrix.html", "Dot Matrix Face — YC Watchfaces", body, "Dot Matrix Face: the first YC Pebble watchface, where the dot-matrix font started. Features, complications and settings.")
 
 
 # ---------------------------------------------------------------------------------------------

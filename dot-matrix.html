@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dot Matrix Face — YC Watchfaces</title>
-<meta name="description" content="Dot Matrix Face: the first YC Pebble watchface, where the dot-matrix font started.">
+<meta name="description" content="Dot Matrix Face: the first YC Pebble watchface, where the dot-matrix font started. Features, complications and settings.">
 <meta property="og:title" content="Dot Matrix Face — YC Watchfaces">
-<meta property="og:description" content="Dot Matrix Face: the first YC Pebble watchface, where the dot-matrix font started.">
+<meta property="og:description" content="Dot Matrix Face: the first YC Pebble watchface, where the dot-matrix font started. Features, complications and settings.">
 <meta property="og:image" content="assets/banner-t2.png">
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -43,39 +43,76 @@
 
 <section>
   <h2><span class="en">The face</span><span class="ko" lang="ko">페이스 구성</span></h2>
-  <ul>
-    <li><span class="en"><b>Time</b> — hours over minutes in the outlined bold dot font. A dotted dash between them, or a dot-matrix AM / PM in 12-hour mode.</span><span class="ko" lang="ko"><b>시간</b> — 테두리 볼드 도트 글꼴로 시 위에 분. 사이에는 점선, 12시간 모드에서는 도트 매트릭스 AM / PM.</span></li>
-    <li><span class="en"><b>Meter</b> — two columns of dots. Battery: green from the bottom for the charge left, red above for what is used. Or daylight (1.4.0): 24 hours, midnight at the top.</span><span class="ko" lang="ko"><b>게이지</b> — 두 줄의 점. 배터리: 아래부터 초록은 남은 양, 위의 빨강은 쓴 양. 또는 일광 (1.4.0): 위가 자정인 24시간.</span></li>
-    <li><span class="en"><b>Two or three complications</b> on the right, in short even letters, centred: date, steps, heart rate, battery %, temperature, weather with an icon, sleep last night, sunrise / sunset, time to sunrise / sunset, high, low, moon phase, tide, second clock, or none. Empty slots are skipped and the space is shared out evenly.</span><span class="ko" lang="ko"><b>오른쪽 두세 개의 컴플리케이션</b>, 짧고 고른 글자로 가운데 정렬: 날짜, 걸음 수, 심박수, 배터리 %, 기온, 아이콘이 있는 날씨, 지난밤 수면, 일출·일몰, 일출·일몰까지 남은 시간, 최고, 최저, 달의 위상, 조수, 두 번째 시계, 또는 없음. 빈칸은 건너뛰고 간격을 고르게 나눕니다.</span></li>
-    <li><span class="en"><b>Change animation</b> — only what changes animates: digits scroll up a dot row at a time, or dissolve dot by dot.</span><span class="ko" lang="ko"><b>바뀔 때 애니메이션</b> — 바뀌는 부분만 움직입니다. 숫자가 한 점 줄씩 위로 스크롤되거나, 점마다 따로 디졸브됩니다.</span></li>
-    <li><span class="en"><b>Panels</b> — the left and right panels can each be black or white.</span><span class="ko" lang="ko"><b>패널</b> — 왼쪽, 오른쪽 패널을 각각 검정 또는 흰색으로.</span></li>
-  </ul>
-  <div class="dmfaces">
-    <figure class="shot"><img src="assets/dm/default.png" alt="" loading="lazy"><figcaption><span class="en">Black left, white right (the layout)</span><span class="ko" lang="ko">왼쪽 검정, 오른쪽 흰색 (레이아웃)</span></figcaption></figure>
-    <figure class="shot"><img src="assets/dm/black.png" alt="" loading="lazy"><figcaption><span class="en">All black, 12-hour, two complications</span><span class="ko" lang="ko">모두 검정, 12시간, 컴플리케이션 두 개</span></figcaption></figure>
-    <figure class="shot"><img src="assets/dm/white.png" alt="" loading="lazy"><figcaption><span class="en">All white</span><span class="ko" lang="ko">모두 흰색</span></figcaption></figure>
+  <div class="anatomy">
+    <img src="assets/dm/default.png" alt="" class="screen">
+    <ul>
+      <li><span class="en"><b>Time</b> — hours over minutes in the big outlined dot font. Leading zero on or off.</span><span class="ko" lang="ko"><b>시간</b> — 큰 테두리 도트 글꼴로 시 위에 분. 시 앞의 0은 켜거나 끌 수 있습니다.</span></li>
+      <li><span class="en"><b>Between them</b> — a short dotted dash on a 24-hour clock, or a small dot-matrix AM / PM on a 12-hour clock.</span><span class="ko" lang="ko"><b>시와 분 사이</b> — 24시간제에서는 짧은 점선, 12시간제에서는 작은 도트 매트릭스 AM / PM.</span></li>
+      <li><span class="en"><b>Meter</b> — two columns of dots beside the time: the battery, or the whole day (see below).</span><span class="ko" lang="ko"><b>게이지</b> — 시간 옆 두 줄의 점: 배터리, 또는 하루 전체 (아래 참고).</span></li>
+      <li><span class="en"><b>Two or three complications</b> on the right, in short even letters, centred, with the same space above, between and below them.</span><span class="ko" lang="ko"><b>오른쪽 두세 개의 컴플리케이션</b> — 짧고 고른 글자로 가운데 정렬, 위·사이·아래 간격은 같게.</span></li>
+      <li><span class="en"><b>Panels</b> — the left (time and meter) and the right (complications) can each be black or white.</span><span class="ko" lang="ko"><b>패널</b> — 왼쪽(시간과 게이지)과 오른쪽(컴플리케이션)을 각각 검정 또는 흰색으로.</span></li>
+    </ul>
   </div>
 </section>
 
 <section>
   <h2><span class="en">Looks</span><span class="ko" lang="ko">스타일</span></h2>
-  <p><span class="en">Since 1.4.0 the clock digits, the complications and the meter can each be drawn as Dots (as designed: a small core with a soft halo), Scanline (each row of dots joins into a line) or Bold (solid blocks), like the YC faces. In Scanline and Bold the meter's two columns become one bar.</span><span class="ko" lang="ko">1.4.0부터 시계 숫자, 컴플리케이션, 게이지를 각각 점(원래 디자인: 작은 점과 부드러운 테두리), 스캔라인(한 줄의 점이 선으로 이어짐), 볼드(꽉 찬 블록)로 그릴 수 있습니다. YC 페이스와 같은 방식입니다. 스캔라인과 볼드에서는 게이지의 두 줄이 하나의 막대가 됩니다.</span></p>
-  <div class="dmfaces">
+  <p><span class="en">Since 1.4.0 the clock digits, the complications and the meter can each be drawn as Dots (default, as designed: a small core with a soft halo), Scanline (each row of dots joins into a line) or Bold (solid blocks), like the YC faces. In Scanline and Bold the meter's two columns become one bar.</span><span class="ko" lang="ko">1.4.0부터 시계 숫자, 컴플리케이션, 게이지를 각각 점(기본, 원래 디자인: 작은 점과 부드러운 테두리), 스캔라인(한 줄의 점이 선으로 이어짐), 볼드(꽉 찬 블록)로 그릴 수 있습니다. YC 페이스와 같은 방식입니다. 스캔라인과 볼드에서는 게이지의 두 줄이 하나의 막대가 됩니다.</span></p>
+  <div class="shots">
     <figure class="shot"><img src="assets/dm/look_dots.png" alt="" loading="lazy"><figcaption><span class="en">Dots</span><span class="ko" lang="ko">점</span></figcaption></figure>
     <figure class="shot"><img src="assets/dm/look_scanline.png" alt="" loading="lazy"><figcaption><span class="en">Scanline</span><span class="ko" lang="ko">스캔라인</span></figcaption></figure>
     <figure class="shot"><img src="assets/dm/look_bold.png" alt="" loading="lazy"><figcaption><span class="en">Bold</span><span class="ko" lang="ko">볼드</span></figcaption></figure>
+    <figure class="shot"><img src="assets/dm/black.png" alt="" loading="lazy"><figcaption><span class="en">All black, 12-hour</span><span class="ko" lang="ko">모두 검정, 12시간</span></figcaption></figure>
+    <figure class="shot"><img src="assets/dm/white.png" alt="" loading="lazy"><figcaption><span class="en">All white</span><span class="ko" lang="ko">모두 흰색</span></figcaption></figure>
   </div>
 </section>
 
 <section>
   <h2><span class="en">Complications</span><span class="ko" lang="ko">컴플리케이션</span></h2>
-  <p><span class="en">1.4.0 brings over what the YC faces gained: sunrise or sunset time, time left to the next one, today's high and low, moon phase, tide (LOW / MID / HIGH with a rising or falling arrow, near the sea) and a second clock. All complication text is now the same short letters, up to four characters, centred in the column. Choose 2 or 3: the space above, between and below them is always even, and there are never more than three, so it stays calm.</span><span class="ko" lang="ko">1.4.0에서는 YC 페이스에 추가된 것들을 가져왔습니다: 일출 또는 일몰 시각, 다음 일출·일몰까지 남은 시간, 오늘의 최고·최저 기온, 달의 위상, 조수 (바다 가까이에서 LOW / MID / HIGH와 들물·날물 화살표), 두 번째 시계. 모든 컴플리케이션 글자를 같은 높이의 짧은 글자(최대 4자)로 통일하고 가운데 정렬했습니다. 2개 또는 3개를 고를 수 있고, 위·사이·아래 간격은 늘 같습니다. 세 개를 넘지 않아 복잡해 보이지 않습니다.</span></p>
-  <p><span class="en">The meter beside the time can also show the day instead of the battery: 24 hours from midnight at the top, night in navy, day in yellow, sunrise and sunset in peach and orange, and now as one bright row.</span><span class="ko" lang="ko">시간 옆 게이지는 배터리 대신 하루를 보여줄 수도 있습니다: 위가 자정인 24시간, 밤은 남색, 낮은 노랑, 일출과 일몰은 살구색과 주황, 지금 시각은 밝은 한 줄.</span></p>
-  <div class="dmfaces">
-    <figure class="shot"><img src="assets/dm/comp_sun_daylight.png" alt="" loading="lazy"><figcaption><span class="en">Sunset · time to sunset · high, daylight meter</span><span class="ko" lang="ko">일몰 · 일몰까지 · 최고, 일광 게이지</span></figcaption></figure>
+  <p><span class="en">Choose 2 or 3 complications, and for each slot any of these, or nothing. All of them use the same short letters, up to four characters, centred. Empty slots are skipped and the space is shared out evenly.</span><span class="ko" lang="ko">컴플리케이션을 2개 또는 3개로 고르고, 칸마다 아래 중 하나를 고르거나 비워 둘 수 있습니다. 모두 같은 높이의 짧은 글자(최대 4자)로 가운데 정렬됩니다. 빈칸은 건너뛰고 간격을 고르게 나눕니다.</span></p>
+  <div class="comps"><figure class="comp"><img src="assets/dm/comp_0.png" alt="" loading="lazy"><figcaption><b><span class="en">Date</span><span class="ko" lang="ko">날짜</span></b><span class="en">Month, day and weekday (only the first Date slot shows the weekday).</span><span class="ko" lang="ko">월, 일, 요일 (요일은 첫 번째 날짜 칸에만).</span></figcaption></figure><figure class="comp"><img src="assets/dm/comp_1.png" alt="" loading="lazy"><figcaption><b><span class="en">Steps</span><span class="ko" lang="ko">걸음 수</span></b><span class="en">Steps today: 842, 8.4K, 12K …</span><span class="ko" lang="ko">오늘 걸음 수: 842, 8.4K, 12K …</span></figcaption></figure><figure class="comp"><img src="assets/dm/comp_2.png" alt="" loading="lazy"><figcaption><b><span class="en">Heart rate</span><span class="ko" lang="ko">심박수</span></b><span class="en">The latest reading from the Time 2's sensor.</span><span class="ko" lang="ko">Time 2 센서의 최근 측정값.</span></figcaption></figure><figure class="comp"><img src="assets/dm/comp_3.png" alt="" loading="lazy"><figcaption><b><span class="en">Battery</span><span class="ko" lang="ko">배터리</span></b><span class="en">Charge left in %.</span><span class="ko" lang="ko">남은 배터리 %.</span></figcaption></figure><figure class="comp"><img src="assets/dm/comp_4.png" alt="" loading="lazy"><figcaption><b><span class="en">Temperature</span><span class="ko" lang="ko">기온</span></b><span class="en">Where you are, every 30 minutes.</span><span class="ko" lang="ko">현재 위치의 기온, 30분마다.</span></figcaption></figure><figure class="comp"><img src="assets/dm/comp_5.png" alt="" loading="lazy"><figcaption><b><span class="en">Weather</span><span class="ko" lang="ko">날씨</span></b><span class="en">A dot-matrix icon (sun, moon, cloud, fog, rain, snow, storm …) with the temperature.</span><span class="ko" lang="ko">도트 매트릭스 아이콘(해, 달, 구름, 안개, 비, 눈, 폭풍 …)과 기온.</span></figcaption></figure><figure class="comp"><img src="assets/dm/comp_6.png" alt="" loading="lazy"><figcaption><b><span class="en">Sleep</span><span class="ko" lang="ko">수면</span></b><span class="en">Hours slept last night.</span><span class="ko" lang="ko">지난밤 잔 시간.</span></figcaption></figure><figure class="comp"><img src="assets/dm/comp_7.png" alt="" loading="lazy"><figcaption><b><span class="en">Sunrise / sunset</span><span class="ko" lang="ko">일출 / 일몰</span></b><span class="en">RISE or SET and the time of the next one.</span><span class="ko" lang="ko">다음에 올 일출(RISE) 또는 일몰(SET)과 그 시각.</span></figcaption></figure><figure class="comp"><img src="assets/dm/comp_8.png" alt="" loading="lazy"><figcaption><b><span class="en">Time to sunrise / sunset</span><span class="ko" lang="ko">일출·일몰까지</span></b><span class="en">The sun on the horizon with an arrow (up: sunrise next) and the time left: 2:14, or 13H from 10 hours on.</span><span class="ko" lang="ko">지평선의 해와 화살표(위: 다음은 일출)와 남은 시간: 2:14, 10시간 이상은 13H.</span></figcaption></figure><figure class="comp"><img src="assets/dm/comp_9.png" alt="" loading="lazy"><figcaption><b><span class="en">High</span><span class="ko" lang="ko">최고</span></b><span class="en">Today's highest temperature.</span><span class="ko" lang="ko">오늘의 최고 기온.</span></figcaption></figure><figure class="comp"><img src="assets/dm/comp_10.png" alt="" loading="lazy"><figcaption><b><span class="en">Low</span><span class="ko" lang="ko">최저</span></b><span class="en">Today's lowest temperature.</span><span class="ko" lang="ko">오늘의 최저 기온.</span></figcaption></figure><figure class="comp"><img src="assets/dm/comp_11.png" alt="" loading="lazy"><figcaption><b><span class="en">Moon phase</span><span class="ko" lang="ko">달의 위상</span></b><span class="en">Tonight's moon (the dark side as a dotted outline) and % lit. Mirrored south of the equator.</span><span class="ko" lang="ko">오늘 밤의 달(어두운 쪽은 점선 테두리)과 밝은 부분 %. 남반구에서는 좌우가 바뀝니다.</span></figcaption></figure><figure class="comp"><img src="assets/dm/comp_12.png" alt="" loading="lazy"><figcaption><b><span class="en">Tide</span><span class="ko" lang="ko">조수</span></b><span class="en">By the sea: the water level in an open box, LOW / MID / HIGH, and an arrow for rising or falling. Inland it shows --.</span><span class="ko" lang="ko">바닷가에서: 위가 열린 상자 속 물 높이, LOW / MID / HIGH, 들물·날물 화살표. 내륙에서는 --.</span></figcaption></figure><figure class="comp"><img src="assets/dm/comp_13.png" alt="" loading="lazy"><figcaption><b><span class="en">Second clock</span><span class="ko" lang="ko">세계 시계</span></b><span class="en">A city's 3-letter code, its time and AM / PM.</span><span class="ko" lang="ko">도시 3글자 코드, 그 도시의 시각과 AM / PM.</span></figcaption></figure></div>
+  <p class="note"><span class="en">Times in complications are always 12-hour (7:24, and 1039 without the colon from 10 to 12 o'clock): a 24-hour time from 20:00 on would be wider than the 17-dot column. The main clock still follows your 12 / 24-hour setting.</span><span class="ko" lang="ko">컴플리케이션의 시각은 항상 12시간제입니다 (7:24, 10–12시는 콜론 없이 1039). 24시간제로 20:00 이후는 17점 폭의 칸보다 넓어지기 때문입니다. 큰 시계는 12 / 24시간 설정을 그대로 따릅니다.</span></p>
+  <div class="shots">
+    <figure class="shot"><img src="assets/dm/comp_sun_daylight.png" alt="" loading="lazy"><figcaption><span class="en">Sunset · time to sunset · high</span><span class="ko" lang="ko">일몰 · 일몰까지 · 최고</span></figcaption></figure>
     <figure class="shot"><img src="assets/dm/comp_moon_tide.png" alt="" loading="lazy"><figcaption><span class="en">Low · moon · tide</span><span class="ko" lang="ko">최저 · 달 · 조수</span></figcaption></figure>
-    <figure class="shot"><img src="assets/dm/comp_city_two.png" alt="" loading="lazy"><figcaption><span class="en">Two: second clock · heart rate</span><span class="ko" lang="ko">두 개: 두 번째 시계 · 심박수</span></figcaption></figure>
+    <figure class="shot"><img src="assets/dm/comp_city_two.png" alt="" loading="lazy"><figcaption><span class="en">Two: second clock · heart rate</span><span class="ko" lang="ko">두 개: 세계 시계 · 심박수</span></figcaption></figure>
   </div>
+</section>
+
+<section>
+  <h2><span class="en">Meter: battery or daylight</span><span class="ko" lang="ko">게이지: 배터리 또는 일광</span></h2>
+  <p><span class="en"><b>Battery</b> (default): green from the bottom for the charge left, red above for what is used.</span><span class="ko" lang="ko"><b>배터리</b>(기본): 아래부터 초록은 남은 양, 위의 빨강은 쓴 양.</span></p>
+  <p><span class="en"><b>Daylight</b> (1.4.0): the 56 rows become 24 hours, midnight at the top. Yellow from sunrise to sunset, navy at night, peach around sunrise and orange around sunset, the same colours as the YC faces' daylight ring. The time now is one bright row. Until the phone has sent today's sun times, 06:00 and 18:00 are used.</span><span class="ko" lang="ko"><b>일광</b>(1.4.0): 56줄이 위가 자정인 24시간이 됩니다. 일출부터 일몰까지 노랑, 밤은 남색, 일출 무렵은 복숭아색, 일몰 무렵은 주황색으로 YC 페이스의 일광 링과 같은 색입니다. 지금 시각은 밝은 한 줄. 휴대폰이 오늘의 일출·일몰을 보내기 전에는 06:00과 18:00을 씁니다.</span></p>
+  <div class="shots">
+    <figure class="shot"><img src="assets/dm/default.png" alt="" loading="lazy"><figcaption><span class="en">Battery, 72 %</span><span class="ko" lang="ko">배터리, 72 %</span></figcaption></figure>
+    <figure class="shot"><img src="assets/dm/meter_15.png" alt="" loading="lazy"><figcaption><span class="en">Battery, 15 %</span><span class="ko" lang="ko">배터리, 15 %</span></figcaption></figure>
+    <figure class="shot"><img src="assets/dm/meter_day.png" alt="" loading="lazy"><figcaption><span class="en">Daylight, 10:09</span><span class="ko" lang="ko">일광, 10:09</span></figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2><span class="en">Change animation</span><span class="ko" lang="ko">바뀔 때 애니메이션</span></h2>
+  <p><span class="en">Only what changes moves, for about half a second: a time digit, AM / PM, a line of text or an icon. <b>Scroll</b> (default) rolls the old dots up a dot row at a time while the new ones come up from below. <b>Dissolve</b> flips each dot from old to new at its own random moment. Or turn it off.</span><span class="ko" lang="ko">바뀌는 부분만 약 0.5초 동안 움직입니다: 시간 숫자, AM / PM, 글자 한 줄, 아이콘. <b>스크롤</b>(기본)은 옛 점이 한 줄씩 위로 올라가고 새 점이 아래에서 올라옵니다. <b>디졸브</b>는 점마다 각자 무작위 순간에 바뀝니다. 끌 수도 있습니다.</span></p>
+  <div class="shots">
+    <figure class="shot"><img src="assets/dm/anim_scroll.png" alt="" loading="lazy"><figcaption><span class="en">Scroll, halfway: 10:09 → 10:10</span><span class="ko" lang="ko">스크롤, 중간: 10:09 → 10:10</span></figcaption></figure>
+    <figure class="shot"><img src="assets/dm/anim_dissolve.png" alt="" loading="lazy"><figcaption><span class="en">Dissolve, halfway</span><span class="ko" lang="ko">디졸브, 중간</span></figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2><span class="en">Settings</span><span class="ko" lang="ko">설정</span></h2>
+  <p><span class="en">Open the face's settings in the Pebble app on your phone.</span><span class="ko" lang="ko">휴대폰의 페블 앱에서 페이스 설정을 엽니다.</span></p>
+  <ul class="cols">
+    <li><span class="en">Number of complications (2 or 3) and what each slot shows</span><span class="ko" lang="ko">컴플리케이션 수(2 또는 3)와 각 칸의 내용</span></li>
+    <li><span class="en">Second clock city (28 cities, daylight saving included)</span><span class="ko" lang="ko">세계 시계 도시 (28개 도시, 서머타임 포함)</span></li>
+    <li><span class="en">Meter: battery or daylight</span><span class="ko" lang="ko">게이지: 배터리 또는 일광</span></li>
+    <li><span class="en">Dots, Scanline or Bold for the clock, complications and meter</span><span class="ko" lang="ko">시계, 컴플리케이션, 게이지의 점 / 스캔라인 / 볼드</span></li>
+    <li><span class="en">Left and right panels: black or white</span><span class="ko" lang="ko">왼쪽, 오른쪽 패널: 검정 또는 흰색</span></li>
+    <li><span class="en">Change animation: scroll, dissolve or off</span><span class="ko" lang="ko">바뀔 때 애니메이션: 스크롤, 디졸브, 끄기</span></li>
+    <li><span class="en">12 / 24 hour, leading zero</span><span class="ko" lang="ko">12 / 24시간, 시 앞의 0</span></li>
+    <li><span class="en">Celsius or Fahrenheit</span><span class="ko" lang="ko">섭씨 또는 화씨</span></li>
+  </ul>
+  <p class="note"><span class="en">The weather, high / low, sun times and tide come from Open-Meteo (free, no account) using your phone's location, and are only fetched while a slot (or the daylight meter) shows them. The moon is worked out on the watch. The tide is not for navigation.</span><span class="ko" lang="ko">날씨, 최고/최저, 일출·일몰, 조수는 휴대폰 위치로 Open-Meteo(무료, 계정 불필요)에서 받아오며, 칸(또는 일광 게이지)에 표시할 때만 받아옵니다. 달은 시계에서 직접 계산합니다. 조수는 항해용이 아닙니다.</span></p>
 </section>
 
 <section>
