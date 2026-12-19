@@ -8,7 +8,7 @@ STORE_T2 = "https://apps.repebble.com/yc-time-2-watchface_bf26cab696034ffaa2dc83
 STORE_DM = "https://apps.repebble.com/dot-matrix-face_2d85bc1e6d8b4e2fbb55435d"
 STORE_R2 = "https://apps.repebble.com/yc-round-2-watchface_e4878fd6a7d349a190c39779"
 PORTFOLIO = "https://yc62794.github.io/"
-VERSION = "1.13.0"
+VERSION = "1.13.1"
 
 
 def T(en, ko):
@@ -126,7 +126,7 @@ def home():
     <div>
       <p class="meta">{T("Where it started", "시작점")}</p>
       <h2>Dot Matrix Face</h2>
-      <p class="meta">Pebble Time 2 · 200 × 228 · v1.4.0</p>
+      <p class="meta">Pebble Time 2 · 200 × 228 · v1.4.1</p>
       <p>{T("The first face, drawn from a layout made in InDesign: stacked dot-matrix time on the left, a dotted meter, and two or three complications on the right. Its dot-matrix font is the one both newer faces use.",
             "InDesign으로 만든 레이아웃에서 시작한 첫 페이스. 왼쪽에 세로로 쌓은 도트 매트릭스 시간, 점으로 된 게이지, 오른쪽에 두세 개의 컴플리케이션. 여기서 만든 도트 매트릭스 글꼴을 두 새 페이스가 그대로 씁니다.")}</p>
       <p class="links"><a class="btn" href="dot-matrix.html">{T("Details", "자세히")}</a><a class="btn ghost" href="{STORE_DM}" target="_blank" rel="noopener">{T("Pebble app store ↗", "페블 앱 스토어 ↗")}</a></p>
@@ -180,8 +180,8 @@ COMPS_T2 = [
     (0, ("Second clock", "세계 시계"), ("A city code over its hour and minutes. Pick the city, or write your own 4-letter label.",
                                      "도시 코드와 그 도시의 시, 분. 도시를 고르거나 4글자 라벨을 직접 쓸 수 있습니다.")),
     (1, ("Steps", "걸음 수"), ("Steps today: 8.4K, 12K …", "오늘 걸음 수: 8.4K, 12K …")),
-    (2, ("Heart rate", "심박수"), ("The latest reading from the Time 2's sensor. While shown, the face asks for a reading every 5 minutes.",
-                                 "Time 2 센서의 최근 측정값. 표시 중에는 5분마다 측정을 요청합니다.")),
+    (2, ("Heart rate", "심박수"), ("The latest reading from the Time 2's sensor. While shown, the face asks for a reading every 10 minutes.",
+                                 "Time 2 센서의 최근 측정값. 표시 중에는 10분마다 측정을 요청합니다.")),
     (3, ("Weather", "날씨"), ("Icon and temperature where you are, from Open-Meteo every 30 minutes.",
                              "현재 위치의 날씨 아이콘과 기온. 30분마다 Open-Meteo에서 받아옵니다.")),
     (4, ("Date", "날짜"), ("Month, a calendar with the day, weekday.", "월, 날짜가 적힌 달력, 요일.")),
@@ -269,8 +269,8 @@ def face_page(key):
   <h2>{T("Outer ring: battery or daylight", "바깥 링: 배터리 또는 일광")}</h2>
   <p>{T("<b>Battery</b> (default): the ring fills with the charge. Green down to 70 %, fading to yellow at 30 % and to red at 10 %. The battery icon, % and centre dot use the same colour.",
         "<b>배터리</b>(기본): 충전량만큼 링이 채워집니다. 70 %까지 초록, 30 %에서 노랑, 10 %에서 빨강으로 바뀝니다. 배터리 아이콘, %, 가운데 점도 같은 색입니다.")}</p>
-  <p>{T("<b>Daylight</b>: the ring becomes the whole day, noon at the top. Golden from sunrise to sunset, navy at night, peach around sunrise and orange around sunset. The sun or moon marks the time on it.",
-        "<b>일광</b>: 링이 하루 전체가 되고 정오가 맨 위입니다. 일출부터 일몰까지 금색, 밤은 남색, 일출 무렵은 복숭아색, 일몰 무렵은 주황색. 해나 달이 그 위에서 시각을 표시합니다.")}</p>
+  <p>{T("<b>Daylight</b>: the ring becomes the whole day, noon at the top. Golden from sunrise to sunset, cobalt blue at night, pink around sunrise and orange around sunset. The sun or moon marks the time on it.",
+        "<b>일광</b>: 링이 하루 전체가 되고 정오가 맨 위입니다. 일출부터 일몰까지 금색, 밤은 코발트 블루, 일출 무렵은 분홍색, 일몰 무렵은 주황색. 해나 달이 그 위에서 시각을 표시합니다.")}</p>
   <div class="{cls}">
     {shot(a + "daylight_0.png", T("07:31, just after sunrise", "07:31, 일출 직후"))}
     {shot(a + "daylight_1.png", T("13:05", "13:05"))}
@@ -315,7 +315,7 @@ def face_page(key):
 COMPS_DM = [
     (("Date", "날짜"), ("Month, day and weekday (only the first Date slot shows the weekday).", "월, 일, 요일 (요일은 첫 번째 날짜 칸에만).")),
     (("Steps", "걸음 수"), ("Steps today: 842, 8.4K, 12K …", "오늘 걸음 수: 842, 8.4K, 12K …")),
-    (("Heart rate", "심박수"), ("The latest reading from the Time 2's sensor.", "Time 2 센서의 최근 측정값.")),
+    (("Heart rate", "심박수"), ("The latest reading from the Time 2's sensor. While shown, the face asks for a reading every 10 minutes.", "Time 2 센서의 최근 측정값. 표시 중에는 10분마다 측정을 요청합니다.")),
     (("Battery", "배터리"), ("Charge left in %.", "남은 배터리 %.")),
     (("Temperature", "기온"), ("Where you are, every 30 minutes.", "현재 위치의 기온, 30분마다.")),
     (("Weather", "날씨"), ("A dot-matrix icon (sun, moon, cloud, fog, rain, snow, storm …) with the temperature.", "도트 매트릭스 아이콘(해, 달, 구름, 안개, 비, 눈, 폭풍 …)과 기온.")),
@@ -340,7 +340,7 @@ def dot_matrix():
   <div>
     <p class="meta">{T("Where it started", "시작점")}</p>
     <h1>Dot Matrix Face</h1>
-    <p class="meta">Pebble Time 2 · 200 × 228 · v1.4.0</p>
+    <p class="meta">Pebble Time 2 · 200 × 228 · v1.4.1</p>
     <p>{T("The first of the three faces, and where the dot-matrix font was made. Hours stacked over minutes in big outlined dots, a dotted meter for the battery or the day, and two or three complications on the right.",
           "세 페이스 중 첫 번째이자 도트 매트릭스 글꼴을 만든 곳. 큰 테두리 점으로 시 위에 분을 쌓고, 배터리나 하루를 보여주는 점 게이지, 오른쪽에 두세 개의 컴플리케이션.")}</p>
     <p class="links"><a class="btn" href="{STORE_DM}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a></p>
@@ -400,8 +400,8 @@ def dot_matrix():
   <h2>{T("Meter: battery or daylight", "게이지: 배터리 또는 일광")}</h2>
   <p>{T("<b>Battery</b> (default): green from the bottom for the charge left, red above for what is used.",
         "<b>배터리</b>(기본): 아래부터 초록은 남은 양, 위의 빨강은 쓴 양.")}</p>
-  <p>{T("<b>Daylight</b> (1.4.0): the 56 rows become 24 hours, midnight at the top. Yellow from sunrise to sunset, navy at night, peach around sunrise and orange around sunset, the same colours as the YC faces' daylight ring. The time now is one bright row. Until the phone has sent today's sun times, 06:00 and 18:00 are used.",
-        "<b>일광</b>(1.4.0): 56줄이 위가 자정인 24시간이 됩니다. 일출부터 일몰까지 노랑, 밤은 남색, 일출 무렵은 복숭아색, 일몰 무렵은 주황색으로 YC 페이스의 일광 링과 같은 색입니다. 지금 시각은 밝은 한 줄. 휴대폰이 오늘의 일출·일몰을 보내기 전에는 06:00과 18:00을 씁니다.")}</p>
+  <p>{T("<b>Daylight</b> (1.4.0): the 56 rows become 24 hours, midnight at the top. Yellow from sunrise to sunset, cobalt blue at night, pink around sunrise and orange around sunset, the same colours as the YC faces' daylight ring. The time now is one bright row. Until the phone has sent today's sun times, 06:00 and 18:00 are used.",
+        "<b>일광</b>(1.4.0): 56줄이 위가 자정인 24시간이 됩니다. 일출부터 일몰까지 노랑, 밤은 코발트 블루, 일출 무렵은 분홍색, 일몰 무렵은 주황색으로 YC 페이스의 일광 링과 같은 색입니다. 지금 시각은 밝은 한 줄. 휴대폰이 오늘의 일출·일몰을 보내기 전에는 06:00과 18:00을 씁니다.")}</p>
   <div class="shots">
     {shot("assets/dm/default.png", T("Battery, 72 %", "배터리, 72 %"))}
     {shot("assets/dm/meter_15.png", T("Battery, 15 %", "배터리, 15 %"))}
@@ -498,6 +498,8 @@ def how():
 # Changelog
 def changelog():
     rows = [
+        ("1.13.1", ("Daylight ring colours: night in a clearer cobalt blue, sunrise in pink so it stands apart from the golden day. Time 2: heart rate read every 10 minutes instead of 5, to save battery.",
+                    "일광 링 색: 밤은 더 선명한 코발트 블루, 일출은 금색 낮과 구별되도록 분홍색. Time 2: 배터리를 아끼려고 심박수를 5분 대신 10분마다 측정.")),
         ("1.13.0", ("Daylight ring (24-hour dial). Date in the top / bottom rows. Moon phase and tide complications. New battery colours (green to 70 %). Scanline is the default look.",
                     "일광 링 (24시간 다이얼). 위아래 줄에 날짜. 달의 위상, 조석 컴플리케이션. 새 배터리 색 (70 %까지 초록). 스캔라인이 기본 스타일.")),
         ("1.12.2", ("Scrolling text also starts when the backlight turns on, however it is woken (double tap, button).",
@@ -523,7 +525,7 @@ def changelog():
   <p class="lead">{T("The two YC faces are updated together with the same version numbers.", "두 YC 페이스는 같은 버전 번호로 함께 업데이트됩니다.")}</p>
 </section>
 <section><h2>YC Time 2 &amp; YC Round 2</h2><ol class="log">{li}</ol></section>
-<section><h2>Dot Matrix Face</h2><ol class="log"><li><span class="ver">1.4.0</span><p>{T("Dots, Scanline or Bold for the clock digits, the complications and the meter, each on its own. New complications: sunrise / sunset, time to sunrise / sunset, high, low, moon phase, tide and a second clock. All complication text short and even, centred; 2 or 3 complications with even spacing. Daylight meter as an option.", "시계 숫자, 컴플리케이션, 게이지를 각각 점, 스캔라인, 볼드로. 새 컴플리케이션: 일출·일몰, 일출·일몰까지 남은 시간, 최고·최저 기온, 달의 위상, 조수, 두 번째 시계. 컴플리케이션 글자를 짧고 고르게, 가운데 정렬. 컴플리케이션 2개 또는 3개, 고른 간격. 일광 게이지 선택 가능.")}</p></li><li><span class="ver">1.3.0</span><p>{T("Up to three complications (date, steps, heart rate, battery, temperature, weather with icon, sleep), change animation (scroll or dissolve), black or white panels, 12 / 24 hour.",
+<section><h2>Dot Matrix Face</h2><ol class="log"><li><span class="ver">1.4.1</span><p>{T("Heart rate now shows a number most of the time: a reading every 10 minutes while shown, the latest one from the past hour in between, updated as soon as a new reading arrives. Daylight meter in the new colours: cobalt blue night, pink sunrise.", "심박수가 대부분 숫자로 보입니다: 표시 중에는 10분마다 측정, 그 사이에는 지난 1시간의 최근 값, 새 측정값이 오면 바로 표시. 일광 게이지 새 색: 코발트 블루 밤, 분홍 일출.")}</p></li><li><span class="ver">1.4.0</span><p>{T("Dots, Scanline or Bold for the clock digits, the complications and the meter, each on its own. New complications: sunrise / sunset, time to sunrise / sunset, high, low, moon phase, tide and a second clock. All complication text short and even, centred; 2 or 3 complications with even spacing. Daylight meter as an option.", "시계 숫자, 컴플리케이션, 게이지를 각각 점, 스캔라인, 볼드로. 새 컴플리케이션: 일출·일몰, 일출·일몰까지 남은 시간, 최고·최저 기온, 달의 위상, 조수, 두 번째 시계. 컴플리케이션 글자를 짧고 고르게, 가운데 정렬. 컴플리케이션 2개 또는 3개, 고른 간격. 일광 게이지 선택 가능.")}</p></li><li><span class="ver">1.3.0</span><p>{T("Up to three complications (date, steps, heart rate, battery, temperature, weather with icon, sleep), change animation (scroll or dissolve), black or white panels, 12 / 24 hour.",
   "최대 세 개의 컴플리케이션 (날짜, 걸음 수, 심박수, 배터리, 기온, 아이콘이 있는 날씨, 수면), 바뀔 때 애니메이션 (스크롤 또는 디졸브), 검정 또는 흰색 패널, 12 / 24시간.")}</p></li></ol></section>
 '''
     return page("changelog.html", "Changelog — YC Watchfaces", body, "What changed in each version of the YC Pebble watchfaces.")
