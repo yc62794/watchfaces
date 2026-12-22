@@ -91,7 +91,8 @@ def home():
            "시, 분, 각 컴플리케이션에 페블의 64가지 색 중 원하는 색을 지정할 수 있습니다.")),
         (T("Made from user requests", "사용자 요청으로 만든 기능"),
          T("High / low, sun times, the daylight ring, moon, tide and the text rows all came from people using the faces.",
-           "최고/최저 기온, 일출·일몰, 일광 링, 달, 조석, 문구 줄은 모두 사용자들의 요청에서 나왔습니다.")),
+           "최고/최저 기온, 일출·일몰, 일광 링, 달, 조석, 문구 줄은 모두 사용자들의 요청에서 나왔습니다.")
+         + f' <a href="how-it-works.html#asked">{T("What they asked for →", "어떤 요청이었는지 →")}</a>'),
     ]
     pics = ["digits", "slots", "ring", "text", "colours", "requests"]   # made by tools/make_feats.py
     feat_html = "".join(f'<div class="feat"><img src="assets/feat/{pic}.webp" alt="" width="720" height="330" loading="lazy"><h3>{h}</h3><p>{p}</p></div>'
@@ -487,12 +488,50 @@ def how():
         if im1:
             pics = f'<div class="pair"><img src="{im1}" alt="" loading="lazy"><img src="{im2}" alt="" loading="lazy"></div>'
         out.append(f'<section class="how"><div class="num">{i:02d}</div><div><h2>{h}</h2><p>{p}</p></div>{pics}</section>')
+    # What people asked for on Reddit and by email, retold without names. ver None = not changed.
+    asks = [
+        ("t2/colours", "1.9.0", T("A different colour for the hour", "시 숫자만 다른 색으로"),
+         T("Went further than the hour: the hour, the minute and every complication now each take any of the 64 Pebble colours.",
+           "시뿐 아니라 분과 모든 컴플리케이션에 각각 페블의 64가지 색을 지정할 수 있게 했습니다.")),
+        ("t2/sun_set", "1.10.0", T("High / low, sun times, and time to sunset", "최고/최저 기온, 일출·일몰 시각, 일몰까지 남은 시간"),
+         T("I asked what the sun times were for. The answer was photography: planning around golden hour. All three became complications, including the countdown.",
+           "일출·일몰 시각을 어디에 쓰는지 물어봤더니, 사진을 찍을 때 골든 아워를 맞추기 위해서였습니다. 남은 시간까지 세 가지 모두 컴플리케이션으로 넣었습니다.")),
+        ("t2/rows_text", "1.11.0", T("The battery is shown twice", "배터리가 두 번 표시된다"),
+         T("The ring already showed it, so the icon at the top was wasted space. I asked what should go there instead, and the row became a choice: battery, weather, your own text, or nothing.",
+           "링에 이미 나오니 위쪽 배터리 아이콘은 낭비라는 의견이었습니다. 대신 무엇이 있으면 좋을지 묻고, 그 줄을 배터리, 날씨, 나만의 문구, 비움 중에서 고르게 바꿨습니다.")),
+        ("t2/daylight_1", "1.13.0", T("Show daylight on the ring, not battery", "링에 배터리 대신 낮 시간을"),
+         T("Added as a second ring rather than a replacement, so nobody lost the battery. Noon sits at the top, and sunrise and sunset get their own colours.",
+           "배터리 링을 없애지 않고 두 번째 링으로 추가했습니다. 정오가 맨 위이고, 일출과 일몰은 각각 다른 색입니다.")),
+        ("t2/moon_tide", "1.13.0", T("The date above the time, a moon phase, a tide", "시간 위의 날짜, 달의 위상, 조석"),
+         T("The date comes in two formats, above or below the time. The moon shows its real phase. The tide stays simple on purpose: low, mid or high, and which way it is going.",
+           "날짜는 두 가지 형식으로 시간 위나 아래에 넣을 수 있습니다. 달은 실제 위상을 보여줍니다. 조석은 일부러 단순하게, 낮음·중간·높음과 방향만 표시합니다.")),
+        ("t2/hero", "1.13.1", T("Battery life dropped", "배터리가 빨리 닳는다"),
+         T("One user's battery stats pointed to the heart rate, read every 5 minutes. It is now read every 10. The seconds comet can also be turned off for longer battery life.",
+           "한 사용자의 배터리 통계에서 5분마다 재는 심박수가 가장 많이 쓰는 것으로 나왔습니다. 지금은 10분마다 잽니다. 초침 코멧을 끄면 배터리가 더 오래갑니다.")),
+        ("t2/look_bold", None, T("Make every complication the same size", "컴플리케이션 크기를 모두 같게"),
+         T("I checked, and they already share the same box; some just look heavier. I tried spreading the lighter ones out to fill it, and it looked too loose, so the layout stayed.",
+           "확인해 보니 이미 모두 같은 크기의 칸 안에 있고, 일부가 더 무거워 보일 뿐이었습니다. 가벼운 것들을 칸에 맞춰 벌려 보았지만 너무 헐거워 보여 원래 배치를 유지했습니다.")),
+        ("r2/hero", None, T("The phone's battery on the watch", "시계에 휴대폰 배터리 표시"),
+         T("The watch can't read it by itself, and I wasn't sure it would work reliably, so I left it out.",
+           "시계가 직접 읽을 수 없고, 안정적으로 작동할지 확신할 수 없어 넣지 않았습니다.")),
+    ]
+    ask_html = "".join(
+        f'<article class="ask"><img src="assets/{im}.png" alt="" loading="lazy"><div><h3>{q}</h3><p>{a}</p>'
+        + (f'<p class="tagv">{T("Added in", "추가된 버전")} {ver}</p>' if ver and ver != "1.13.1" else
+           f'<p class="tagv">{T("Changed in", "변경된 버전")} {ver}</p>' if ver else
+           f'<p class="tagv no">{T("Not changed", "바꾸지 않음")}</p>') + '</div></article>'
+        for im, ver, q, a in asks)
     body = f'''
 <section class="hero small">
   <h1>{T("How it works", "만든 방법")}</h1>
   <p class="lead">{T("A few of the problems behind the faces, and how they were solved.", "페이스 뒤에 있던 몇 가지 문제와 그 해결 방법.")}</p>
 </section>
 {"".join(out)}
+<section id="asked" class="asked">
+  <h2>{T("Asked for, and built", "요청과 결정")}</h2>
+  <p class="lead">{T("What people asked for on Reddit and by email, and what I did about it. Two of them I decided against.", "레딧과 이메일로 받은 요청과 그에 대한 결정. 두 가지는 하지 않기로 했습니다.")}</p>
+  <div class="asks">{ask_html}</div>
+</section>
 '''
     return page("how-it-works.html", "How it works — YC Watchfaces", body, "How the YC Pebble watchfaces are made.")
 
