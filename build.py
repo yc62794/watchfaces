@@ -8,7 +8,7 @@ STORE_T2 = "https://apps.repebble.com/yc-time-2-watchface_bf26cab696034ffaa2dc83
 STORE_DM = "https://apps.repebble.com/dot-matrix-face_2d85bc1e6d8b4e2fbb55435d"
 STORE_R2 = "https://apps.repebble.com/yc-round-2-watchface_e4878fd6a7d349a190c39779"
 PORTFOLIO = "https://yc62794.github.io/"
-VERSION = "1.14.0"
+VERSION = "1.15.1"
 
 
 def T(en, ko):
@@ -239,8 +239,8 @@ def face_page(key):
       <li>{T("<b>Outer ring</b> — the battery (or the day, see below).", "<b>바깥 링</b> — 배터리 (또는 하루 전체, 아래 참고).")}</li>
       <li>{T("<b>Sun / moon</b> — rides the ring as the hour hand; the moon shows tonight's phase, sunrise and sunset get their own icons.",
              "<b>해 / 달</b> — 시침처럼 링을 따라 움직입니다. 달은 오늘 밤의 위상으로, 일출·일몰 무렵에는 전용 아이콘으로.")}</li>
-      <li>{T("<b>Minute dot</b> and a fading <b>seconds comet</b> (gliding, ticking or off).",
-             "<b>분 점</b>과 꼬리가 흐려지는 <b>초침 코멧</b> (부드럽게, 1초마다, 또는 끄기).")}</li>
+      <li>{T("<b>Minute dot</b> and a fading <b>seconds comet</b> (see below).",
+             "<b>분 점</b>과 꼬리가 흐려지는 <b>초침 코멧</b> (아래 참고).")}</li>
       <li>{T("<b>Centre dot</b> — battery colour; a ring when the phone is disconnected. In 12-hour mode it becomes AM / PM.",
              "<b>가운데 점</b> — 배터리 색. 휴대폰 연결이 끊기면 고리 모양. 12시간 모드에서는 AM / PM.")}</li>
       <li>{T("<b>Four complication slots</b> and <b>rows above and below the time</b>.", "<b>컴플리케이션 네 칸</b>과 <b>시간 위아래의 줄</b>.")}</li>
@@ -297,6 +297,23 @@ def face_page(key):
     {shot(a + "rows_text.png", T("Your text", "나만의 문구"))}
     {shot(a + "rows_korean.png", T("Korean and emoji", "한글과 이모지"))}
     {curve_shot}
+  </div>
+</section>
+
+<section>
+  <h2>{T("Seconds comet", "초침 코멧")}</h2>
+  <div class="anatomy">
+    <img src="{a}comet.webp" alt="" class="screen" loading="lazy">
+    <div>
+      <p>{T("The seconds run round the edge as a comet with a fading tail. By default it glides for 10 seconds when you flick your wrist or the light comes on, then fades away until you look again. That saves a lot of battery compared with gliding all day.",
+            "초는 꼬리가 흐려지는 코멧이 되어 가장자리를 돕니다. 기본 설정에서는 손목을 흔들거나 라이트가 켜질 때 10초 동안 부드럽게 움직이다가 서서히 사라지고, 다시 볼 때 나타납니다. 하루 종일 움직일 때보다 배터리를 훨씬 덜 씁니다.")}</p>
+      <ul>
+        <li>{T("<b>Always gliding</b> — smooth all day, uses a lot of battery.", "<b>항상 부드럽게</b> — 하루 종일 움직이며, 배터리를 많이 씁니다.")}</li>
+        <li>{T("<b>Gliding when lit or flicked</b> — the default.", "<b>라이트가 켜지거나 손목을 흔들 때</b> — 기본 설정.")}</li>
+        <li>{T("<b>Moves every second</b> — steps like a ticking hand, uses more battery.", "<b>1초마다</b> — 똑딱이는 초침처럼 움직이며, 배터리를 더 씁니다.")}</li>
+        <li>{T("<b>Off</b> — saves the most battery.", "<b>끄기</b> — 배터리를 가장 아낍니다.")}</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -510,9 +527,9 @@ def how():
         ("t2/moon_tide", "1.13.0", T("The date above the time, a moon phase, a tide", "시간 위의 날짜, 달의 위상, 조석"),
          T("The date comes in two formats, above or below the time. The moon shows its real phase. The tide stays simple on purpose: low, mid or high, and which way it is going.",
            "날짜는 두 가지 형식으로 시간 위나 아래에 넣을 수 있습니다. 달은 실제 위상을 보여줍니다. 조석은 일부러 단순하게, 낮음·중간·높음과 방향만 표시합니다.")),
-        ("t2/hero", "1.13.1", T("Battery life dropped", "배터리가 빨리 닳는다"),
-         T("One user's battery stats pointed to the heart rate, read every 5 minutes. It is now read every 10. The seconds comet can also be turned off for longer battery life.",
-           "한 사용자의 배터리 통계에서 5분마다 재는 심박수가 가장 많이 쓰는 것으로 나왔습니다. 지금은 10분마다 잽니다. 초침 코멧을 끄면 배터리가 더 오래갑니다.")),
+        ("t2/hero", "1.15.0", T("Battery life dropped", "배터리가 빨리 닳는다"),
+         T("One user's battery stats pointed to the heart rate, so it is now read every 10 minutes, not 5. Later I found something bigger: the gliding seconds comet redrew the whole face 10 times a second, all day. Now it glides only while you are looking.",
+           "한 사용자의 배터리 통계에서 심박수가 원인으로 보여, 5분 대신 10분마다 재도록 바꿨습니다. 나중에 더 큰 원인을 찾았습니다. 부드럽게 움직이는 초침 코멧이 하루 종일 1초에 10번씩 화면 전체를 다시 그리고 있었습니다. 이제는 보고 있을 때만 움직입니다.")),
         ("t2/look_bold", "1.14.0", T("Make every complication the same size", "컴플리케이션 크기를 모두 같게"),
          T("At first I said no: they already share the same box. Looking again, I found the real problem. The numbers inside sat at slightly different heights, 3 px off on the Time 2 and up to 6 px on the Round 2. Now they line up.",
            "처음에는 이미 모두 같은 크기의 칸 안에 있다고 보고 바꾸지 않았습니다. 다시 살펴보니 진짜 문제가 있었습니다. 칸 안의 숫자 높이가 Time 2에서는 3 px, Round 2에서는 최대 6 px씩 어긋나 있었습니다. 이제 나란히 맞습니다.")),
@@ -522,7 +539,7 @@ def how():
     ]
     ask_html = "".join(
         f'<article class="ask"><img src="assets/{im}.png" alt="" loading="lazy"><div><h3>{q}</h3><p>{a}</p>'
-        + (f'<p class="tagv">{T("Added in", "추가된 버전")} {ver}</p>' if ver and ver not in ("1.13.1", "1.14.0") else
+        + (f'<p class="tagv">{T("Added in", "추가된 버전")} {ver}</p>' if ver and ver not in ("1.14.0", "1.15.0") else
            f'<p class="tagv">{T("Changed in", "변경된 버전")} {ver}</p>' if ver else
            f'<p class="tagv no">{T("Not changed", "바꾸지 않음")}</p>') + '</div></article>'
         for im, ver, q, a in asks)
@@ -545,6 +562,9 @@ def how():
 # Changelog
 def changelog():
     rows = [
+        ("1.15.1", ("The seconds comet fades in quickly and fades away smoothly.", "초침 코멧이 빠르게 나타나고 서서히 사라집니다.")),
+        ("1.15.0", ("Easier on the battery: the seconds comet glides for 10 seconds when you flick your wrist or the light comes on, then disappears. This is the new default, also for watches that were on the old Gliding setting. Always gliding, every second, and off can still be chosen.",
+                    "배터리 절약: 손목을 흔들거나 라이트가 켜질 때 초침 코멧이 10초 동안 움직인 뒤 사라집니다. 새 기본 설정이며, 이전에 '부드럽게'를 쓰던 시계도 이 설정으로 바뀝니다. 항상 부드럽게, 1초마다, 끄기도 고를 수 있습니다.")),
         ("1.14.0", ("Complication numbers and icons line up with each other. Round 2: your own text follows the curve of the screen, top and bottom, and fits about 1.75 times as much (if it still looks straight, open the settings and tap Save once).",
                     "컴플리케이션의 숫자와 아이콘 높이를 서로 나란히 맞춤. Round 2: 나만의 문구가 화면의 위아래 곡선을 따라 휘고, 약 1.75배 더 들어감 (여전히 직선이면 설정을 열고 저장을 한 번 누르세요).")),
         ("1.13.1", ("Daylight ring colours: night in a clearer cobalt blue, sunrise in pink so it stands apart from the golden day. Time 2: heart rate read every 10 minutes instead of 5, to save battery.",

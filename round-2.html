@@ -26,7 +26,7 @@
   <img class="bannerimg" src="assets/banner-r2.png" alt="YC Round 2 Watchface">
   <div>
     <h1>YC Round 2 Watchface</h1>
-    <p class="meta">v1.14.0</p>
+    <p class="meta">v1.15.1</p>
     <p><span class="en">Made for the Pebble Round 2 (260 × 260, colour). The original round design, from the 2018 smartwatch and the Galaxy Watch 4 face.</span><span class="ko" lang="ko">Pebble Round 2 (260 × 260, 컬러)용. 2018년 스마트워치와 갤럭시 워치 4 페이스에서 이어진 원조 원형 디자인.</span></p>
     <p class="links"><a class="btn" href="https://apps.repebble.com/yc-round-2-watchface_e4878fd6a7d349a190c39779" target="_blank" rel="noopener"><span class="en">Get it on the Pebble app store ↗</span><span class="ko" lang="ko">페블 앱 스토어에서 받기 ↗</span></a></p>
   </div>
@@ -40,7 +40,7 @@
       <li><span class="en"><b>Time</b> — big dot-matrix hour over minutes.</span><span class="ko" lang="ko"><b>시간</b> — 위에는 시, 아래에는 분을 큰 도트 매트릭스로.</span></li>
       <li><span class="en"><b>Outer ring</b> — the battery (or the day, see below).</span><span class="ko" lang="ko"><b>바깥 링</b> — 배터리 (또는 하루 전체, 아래 참고).</span></li>
       <li><span class="en"><b>Sun / moon</b> — rides the ring as the hour hand; the moon shows tonight's phase, sunrise and sunset get their own icons.</span><span class="ko" lang="ko"><b>해 / 달</b> — 시침처럼 링을 따라 움직입니다. 달은 오늘 밤의 위상으로, 일출·일몰 무렵에는 전용 아이콘으로.</span></li>
-      <li><span class="en"><b>Minute dot</b> and a fading <b>seconds comet</b> (gliding, ticking or off).</span><span class="ko" lang="ko"><b>분 점</b>과 꼬리가 흐려지는 <b>초침 코멧</b> (부드럽게, 1초마다, 또는 끄기).</span></li>
+      <li><span class="en"><b>Minute dot</b> and a fading <b>seconds comet</b> (see below).</span><span class="ko" lang="ko"><b>분 점</b>과 꼬리가 흐려지는 <b>초침 코멧</b> (아래 참고).</span></li>
       <li><span class="en"><b>Centre dot</b> — battery colour; a ring when the phone is disconnected. In 12-hour mode it becomes AM / PM.</span><span class="ko" lang="ko"><b>가운데 점</b> — 배터리 색. 휴대폰 연결이 끊기면 고리 모양. 12시간 모드에서는 AM / PM.</span></li>
       <li><span class="en"><b>Four complication slots</b> and <b>rows above and below the time</b>.</span><span class="ko" lang="ko"><b>컴플리케이션 네 칸</b>과 <b>시간 위아래의 줄</b>.</span></li>
     </ul>
@@ -89,6 +89,22 @@
     <figure class="shot"><img src="assets/r2/rows_text.png" alt="" loading="lazy"><figcaption><span class="en">Your text</span><span class="ko" lang="ko">나만의 문구</span></figcaption></figure>
     <figure class="shot"><img src="assets/r2/rows_korean.png" alt="" loading="lazy"><figcaption><span class="en">Korean and emoji</span><span class="ko" lang="ko">한글과 이모지</span></figcaption></figure>
     <figure class="shot"><img src="assets/r2/rows_curve.png" alt="" loading="lazy"><figcaption><span class="en">Long text, top and bottom</span><span class="ko" lang="ko">긴 문구, 위와 아래</span></figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2><span class="en">Seconds comet</span><span class="ko" lang="ko">초침 코멧</span></h2>
+  <div class="anatomy">
+    <img src="assets/r2/comet.webp" alt="" class="screen" loading="lazy">
+    <div>
+      <p><span class="en">The seconds run round the edge as a comet with a fading tail. By default it glides for 10 seconds when you flick your wrist or the light comes on, then fades away until you look again. That saves a lot of battery compared with gliding all day.</span><span class="ko" lang="ko">초는 꼬리가 흐려지는 코멧이 되어 가장자리를 돕니다. 기본 설정에서는 손목을 흔들거나 라이트가 켜질 때 10초 동안 부드럽게 움직이다가 서서히 사라지고, 다시 볼 때 나타납니다. 하루 종일 움직일 때보다 배터리를 훨씬 덜 씁니다.</span></p>
+      <ul>
+        <li><span class="en"><b>Always gliding</b> — smooth all day, uses a lot of battery.</span><span class="ko" lang="ko"><b>항상 부드럽게</b> — 하루 종일 움직이며, 배터리를 많이 씁니다.</span></li>
+        <li><span class="en"><b>Gliding when lit or flicked</b> — the default.</span><span class="ko" lang="ko"><b>라이트가 켜지거나 손목을 흔들 때</b> — 기본 설정.</span></li>
+        <li><span class="en"><b>Moves every second</b> — steps like a ticking hand, uses more battery.</span><span class="ko" lang="ko"><b>1초마다</b> — 똑딱이는 초침처럼 움직이며, 배터리를 더 씁니다.</span></li>
+        <li><span class="en"><b>Off</b> — saves the most battery.</span><span class="ko" lang="ko"><b>끄기</b> — 배터리를 가장 아낍니다.</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
