@@ -93,13 +93,16 @@ def home():
          T("High / low, sun times, the daylight ring, moon, tide and the text rows all came from people using the faces.",
            "최고/최저 기온, 일출·일몰, 일광 링, 달, 조석, 문구 줄은 모두 사용자들의 요청에서 나왔습니다.")),
     ]
-    feat_html = "".join(f'<div class="feat"><h3>{h}</h3><p>{p}</p></div>' for h, p in feats)
+    pics = ["digits", "slots", "ring", "text", "colours", "requests"]   # made by tools/make_feats.py
+    feat_html = "".join(f'<div class="feat"><img src="assets/feat/{pic}.webp" alt="" width="720" height="330" loading="lazy"><h3>{h}</h3><p>{p}</p></div>'
+                        for pic, (h, p) in zip(pics, feats))
     body = f'''
 <section class="hero">
   <h1>{T('YC <span class="hl">Watchfaces</span> for <span class="hl">Pebble</span> Smartwatches', '<span class="hl">페블</span> 스마트워치용 YC <span class="hl">워치페이스</span>')}</h1>
   <p class="lead">{T("YC Time 2 Watchface and YC Round 2 Watchface: dot-matrix time with complications you choose. Free on the Pebble app store.",
                     "YC Time 2 Watchface와 YC Round 2 Watchface: 직접 고르는 컴플리케이션과 도트 매트릭스 시계. 페블 앱 스토어에서 무료.")}</p>
   <video class="showcase" src="assets/showcase.mp4" poster="assets/showcase-poster.jpg" autoplay muted loop playsinline></video>
+  <p class="get"><a class="btn" href="{STORE_T2}" target="_blank" rel="noopener">{T("Get it for Time 2 ↗", "Time 2용 받기 ↗")}</a><a class="btn" href="{STORE_R2}" target="_blank" rel="noopener">{T("Get it for Round 2 ↗", "Round 2용 받기 ↗")}</a></p>
 </section>
 
 <section>
