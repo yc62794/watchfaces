@@ -8,7 +8,7 @@ STORE_T2 = "https://apps.repebble.com/yc-time-2-watchface_bf26cab696034ffaa2dc83
 STORE_DM = "https://apps.repebble.com/dot-matrix-face_2d85bc1e6d8b4e2fbb55435d"
 STORE_R2 = "https://apps.repebble.com/yc-round-2-watchface_e4878fd6a7d349a190c39779"
 PORTFOLIO = "https://yc62794.github.io/"
-VERSION = "1.13.1"
+VERSION = "1.14.0"
 
 
 def T(en, ko):
@@ -211,6 +211,9 @@ def face_page(key):
         f'<figure class="comp"><img src="{a}comp_{i}.png" alt="" loading="lazy"><figcaption><b>{T(*n)}</b>{T(*d)}</figcaption></figure>'
         for i, (_, n, d) in enumerate(comps))
     cls = "shots" + ("" if t2 else " round")
+    curve = "" if t2 else "<p>" + T("Your text follows the edge of the screen: along the top, and along the bottom like a smile. Every letter turns to face the centre, and about 1.75 times as much fits as on a straight line. The battery, weather, and date stay straight.",
+                                    "나만의 문구는 화면 가장자리를 따라 휘어집니다. 위쪽은 둥글게, 아래쪽은 웃는 입 모양으로. 글자마다 중심을 향해 기울고, 직선일 때보다 약 1.75배 더 들어갑니다. 배터리, 날씨, 날짜는 그대로 직선입니다.") + "</p>"
+    curve_shot = "" if t2 else shot(a + "rows_curve.png", T("Long text, top and bottom", "긴 문구, 위와 아래"))
     intro = (T("Made for the Pebble Time 2 (200 × 228, colour). The round design with its ring, sun and seconds comet following the screen's rounded corners.",
                "Pebble Time 2 (200 × 228, 컬러)용. 링, 해, 초침 코멧이 화면의 둥근 모서리를 따라가도록 원형 디자인을 옮겼습니다.")
              if t2 else
@@ -286,12 +289,14 @@ def face_page(key):
   <h2>{T("Rows above and below the time", "시간 위아래 줄")}</h2>
   <p>{T("Each row shows the battery icon and %, the weather in words, the date (WED 16 DEC or 16 DEC 2026), your own text, or nothing.",
         "각 줄에 배터리 아이콘과 %, 날씨 설명, 날짜 (WED 16 DEC 또는 16 DEC 2026), 나만의 문구를 넣거나 비워 둘 수 있습니다.")}</p>
-  <p>{T(f"Your text can be static (up to {'13' if t2 else '8'} characters always fit) or scroll (up to 64): it glides once round and stops where it started, when the backlight turns on, on a wrist flick, all the time, or every 1 / 5 / 10 minutes. Korean, Japanese and emoji work too.",
-        f"문구는 고정(최대 {'13' if t2 else '8'}자까지 항상 들어감) 또는 흐르게(최대 64자) 할 수 있습니다. 백라이트가 켜질 때, 손목을 흔들 때, 항상, 또는 1 / 5 / 10분마다 한 바퀴 흐른 뒤 처음 자리에 멈춥니다. 한글, 일본어, 이모지도 됩니다.")}</p>
+  <p>{T(f"Your text can be static (up to {'13' if t2 else '12'} characters always fit) or scroll (up to 64): it glides once round and stops where it started, when the backlight turns on, on a wrist flick, all the time, or every 1 / 5 / 10 minutes. Korean, Japanese and emoji work too.",
+        f"문구는 고정(최대 {'13' if t2 else '12'}자까지 항상 들어감) 또는 흐르게(최대 64자) 할 수 있습니다. 백라이트가 켜질 때, 손목을 흔들 때, 항상, 또는 1 / 5 / 10분마다 한 바퀴 흐른 뒤 처음 자리에 멈춥니다. 한글, 일본어, 이모지도 됩니다.")}</p>
+  {curve}
   <div class="{cls}">
     {shot(a + "rows_date.png", T("Date above and below", "위아래에 날짜"))}
     {shot(a + "rows_text.png", T("Your text", "나만의 문구"))}
     {shot(a + "rows_korean.png", T("Korean and emoji", "한글과 이모지"))}
+    {curve_shot}
   </div>
 </section>
 
@@ -508,16 +513,16 @@ def how():
         ("t2/hero", "1.13.1", T("Battery life dropped", "배터리가 빨리 닳는다"),
          T("One user's battery stats pointed to the heart rate, read every 5 minutes. It is now read every 10. The seconds comet can also be turned off for longer battery life.",
            "한 사용자의 배터리 통계에서 5분마다 재는 심박수가 가장 많이 쓰는 것으로 나왔습니다. 지금은 10분마다 잽니다. 초침 코멧을 끄면 배터리가 더 오래갑니다.")),
-        ("t2/look_bold", None, T("Make every complication the same size", "컴플리케이션 크기를 모두 같게"),
-         T("I checked, and they already share the same box; some just look heavier. I tried spreading the lighter ones out to fill it, and it looked too loose, so the layout stayed.",
-           "확인해 보니 이미 모두 같은 크기의 칸 안에 있고, 일부가 더 무거워 보일 뿐이었습니다. 가벼운 것들을 칸에 맞춰 벌려 보았지만 너무 헐거워 보여 원래 배치를 유지했습니다.")),
+        ("t2/look_bold", "1.14.0", T("Make every complication the same size", "컴플리케이션 크기를 모두 같게"),
+         T("At first I said no: they already share the same box. Looking again, I found the real problem. The numbers inside sat at slightly different heights, 3 px off on the Time 2 and up to 6 px on the Round 2. Now they line up.",
+           "처음에는 이미 모두 같은 크기의 칸 안에 있다고 보고 바꾸지 않았습니다. 다시 살펴보니 진짜 문제가 있었습니다. 칸 안의 숫자 높이가 Time 2에서는 3 px, Round 2에서는 최대 6 px씩 어긋나 있었습니다. 이제 나란히 맞습니다.")),
         ("r2/hero", None, T("The phone's battery on the watch", "시계에 휴대폰 배터리 표시"),
          T("The watch can't read it by itself, and I wasn't sure it would work reliably, so I left it out.",
            "시계가 직접 읽을 수 없고, 안정적으로 작동할지 확신할 수 없어 넣지 않았습니다.")),
     ]
     ask_html = "".join(
         f'<article class="ask"><img src="assets/{im}.png" alt="" loading="lazy"><div><h3>{q}</h3><p>{a}</p>'
-        + (f'<p class="tagv">{T("Added in", "추가된 버전")} {ver}</p>' if ver and ver != "1.13.1" else
+        + (f'<p class="tagv">{T("Added in", "추가된 버전")} {ver}</p>' if ver and ver not in ("1.13.1", "1.14.0") else
            f'<p class="tagv">{T("Changed in", "변경된 버전")} {ver}</p>' if ver else
            f'<p class="tagv no">{T("Not changed", "바꾸지 않음")}</p>') + '</div></article>'
         for im, ver, q, a in asks)
@@ -529,7 +534,7 @@ def how():
 {"".join(out)}
 <section id="asked" class="asked">
   <h2>{T("Asked for, and built", "요청과 결정")}</h2>
-  <p class="lead">{T("What people asked for on Reddit and by email, and what I did about it. Two of them I decided against.", "레딧과 이메일로 받은 요청과 그에 대한 결정. 두 가지는 하지 않기로 했습니다.")}</p>
+  <p class="lead">{T("What people asked for on Reddit and by email, and what I did about it. One of them I decided against.", "레딧과 이메일로 받은 요청과 그에 대한 결정. 한 가지는 하지 않기로 했습니다.")}</p>
   <div class="asks">{ask_html}</div>
 </section>
 '''
@@ -540,6 +545,8 @@ def how():
 # Changelog
 def changelog():
     rows = [
+        ("1.14.0", ("Complication numbers and icons line up with each other. Round 2: your own text follows the curve of the screen, top and bottom, and fits about 1.75 times as much (if it still looks straight, open the settings and tap Save once).",
+                    "컴플리케이션의 숫자와 아이콘 높이를 서로 나란히 맞춤. Round 2: 나만의 문구가 화면의 위아래 곡선을 따라 휘고, 약 1.75배 더 들어감 (여전히 직선이면 설정을 열고 저장을 한 번 누르세요).")),
         ("1.13.1", ("Daylight ring colours: night in a clearer cobalt blue, sunrise in pink so it stands apart from the golden day. Time 2: heart rate read every 10 minutes instead of 5, to save battery.",
                     "일광 링 색: 밤은 더 선명한 코발트 블루, 일출은 금색 낮과 구별되도록 분홍색. Time 2: 배터리를 아끼려고 심박수를 5분 대신 10분마다 측정.")),
         ("1.13.0", ("Daylight ring (24-hour dial). Date in the top / bottom rows. Moon phase and tide complications. New battery colours (green to 70 %). Scanline is the default look.",
