@@ -109,7 +109,7 @@ def home():
 <section>
 <div class="faces">
   <article class="face">
-    <a href="time-2.html"><img src="assets/banner-t2.png" alt="YC Time 2 Watchface"></a>
+    <a href="time-2.html"><img src="assets/banner-t2.webp" width="1440" height="640" alt="YC Time 2 Watchface"></a>
     <h2>YC Time 2 Watchface</h2>
     <p class="meta">Pebble Time 2 · 200 × 228 · v{VERSION}</p>
     <p>{T("The round design laid out for the rectangular Time 2: the ring, sun and comet follow its rounded corners. Has heart rate.",
@@ -117,25 +117,22 @@ def home():
     <p class="links"><a class="btn" href="time-2.html">{T("Details", "자세히")}</a><a class="btn ghost" href="{STORE_T2}" target="_blank" rel="noopener">{T("Pebble app store ↗", "페블 앱 스토어 ↗")}</a></p>
   </article>
   <article class="face">
-    <a href="round-2.html"><img src="assets/banner-r2.png" alt="YC Round 2 Watchface"></a>
+    <a href="round-2.html"><img src="assets/banner-r2.webp" width="1440" height="640" alt="YC Round 2 Watchface"></a>
     <h2>YC Round 2 Watchface</h2>
     <p class="meta">Pebble Round 2 · 260 × 260 · v{VERSION}</p>
     <p>{T("The original: a round face from a 2018 smartwatch design, made for the Galaxy Watch 4 first and now for the Round 2.",
           "원조 디자인: 2018년 스마트워치 디자인에서 나온 원형 페이스. 갤럭시 워치 4용으로 먼저 만들고 지금은 Round 2용으로.")}</p>
     <p class="links"><a class="btn" href="round-2.html">{T("Details", "자세히")}</a><a class="btn ghost" href="{STORE_R2}" target="_blank" rel="noopener">{T("Pebble app store ↗", "페블 앱 스토어 ↗")}</a></p>
   </article>
-</div>
-  <article class="dmcard">
-    <a href="dot-matrix.html"><img src="assets/dm/default.png" alt="Dot Matrix Face"></a>
-    <div>
-      <p class="meta">{T("Where it started", "시작점")}</p>
-      <h2>Dot Matrix Face</h2>
-      <p class="meta">Pebble Time 2 · 200 × 228 · v1.4.1</p>
-      <p>{T("The first face, drawn from a layout made in InDesign: stacked dot-matrix time on the left, a dotted meter, and two or three complications on the right. Its dot-matrix font is the one both newer faces use.",
+  <article class="face">
+    <a href="dot-matrix.html"><img src="assets/banner-dm.webp" width="1440" height="640" alt="Dot Matrix Face"></a>
+    <h2>Dot Matrix Face</h2>
+    <p class="meta">Pebble Time 2 · 200 × 228 · v1.4.1 · {T("Where it started", "시작점")}</p>
+    <p>{T("The first face, drawn from a layout made in InDesign: stacked dot-matrix time on the left, a dotted meter, and two or three complications on the right. Its dot-matrix font is the one both newer faces use.",
             "InDesign으로 만든 레이아웃에서 시작한 첫 페이스. 왼쪽에 세로로 쌓은 도트 매트릭스 시간, 점으로 된 게이지, 오른쪽에 두세 개의 컴플리케이션. 여기서 만든 도트 매트릭스 글꼴을 두 새 페이스가 그대로 씁니다.")}</p>
-      <p class="links"><a class="btn" href="dot-matrix.html">{T("Details", "자세히")}</a><a class="btn ghost" href="{STORE_DM}" target="_blank" rel="noopener">{T("Pebble app store ↗", "페블 앱 스토어 ↗")}</a></p>
-    </div>
+    <p class="links"><a class="btn" href="dot-matrix.html">{T("Details", "자세히")}</a><a class="btn ghost" href="{STORE_DM}" target="_blank" rel="noopener">{T("Pebble app store ↗", "페블 앱 스토어 ↗")}</a></p>
   </article>
+</div>
 </section>
 
 <section>
@@ -221,7 +218,7 @@ def face_page(key):
                "Pebble Round 2 (260 × 260, 컬러)용. 2018년 스마트워치와 갤럭시 워치 4 페이스에서 이어진 원조 원형 디자인."))
     body = f'''
 <section class="facehead">
-  <img class="bannerimg" src="assets/banner-{key}.png" alt="{name}">
+  <img class="bannerimg" src="assets/banner-{key}.webp" alt="{name}">
   <div>
     <h1>{name}</h1>
     <p class="meta">v{VERSION}</p>
@@ -362,7 +359,7 @@ def dot_matrix():
         for i, (n, d) in enumerate(COMPS_DM))
     body = f'''
 <section class="facehead">
-  <img class="bannerimg" src="assets/banner-dm.png" alt="Dot Matrix Face">
+  <img class="bannerimg" src="assets/banner-dm.webp" alt="Dot Matrix Face">
   <div>
     <p class="meta">{T("Where it started", "시작점")}</p>
     <h1>Dot Matrix Face</h1>
