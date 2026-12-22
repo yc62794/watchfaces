@@ -180,3 +180,7 @@ section.how p{margin-bottom:10px}
 @media(max-width:820px){section.how{padding:20px 16px 16px}.how .pair{margin-top:4px}}
 @media(max-width:560px){section.how{grid-template-columns:1fr;gap:10px}.how .pair{grid-column:1}}
 @media(min-width:821px){.tlrow{grid-template-columns:88px 1fr 1.2fr}}
+
+/* Top bar lines up with the content column on wide screens (1080px minus its 24px padding each side) */
+@media(min-width:1081px){.top{padding-left:calc(50% - 516px);padding-right:calc(50% - 516px)}}
+@media(max-width:560px){.lang{margin-left:auto}}
