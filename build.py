@@ -23,7 +23,7 @@ def esc(s):
 
 
 NAV = [("index.html", ("Home", "홈")), ("time-2.html", ("Time 2", "Time 2")), ("round-2.html", ("Round 2", "Round 2")), ("dot-matrix.html", ("Dot Matrix", "도트 매트릭스")), ("galaxy-watch.html", ("Galaxy Watch", "갤럭시 워치")),
-       ("how-it-works.html", ("How it works", "작동 원리")), ("changelog.html", ("Changelog", "변경 내역"))]
+       ("how-it-works.html", ("How it's made", "제작 과정")), ("changelog.html", ("Changelog", "변경 내역"))]
 
 
 GOOGLE_TAG = """<!-- Google tag (gtag.js); no cookies for visitors in the EEA, UK and Switzerland -->
@@ -204,7 +204,7 @@ def home():
       <div class="tlpics two"><img src="assets/dm/layout.png" alt="" loading="lazy" class="px"><img src="assets/r2/hero.png" alt="" loading="lazy"></div>
     </div>
   </div>
-  <p><a href="how-it-works.html">{T("How the faces are made →", "만든 방법 보기 →")}</a></p>
+  <p><a href="how-it-works.html">{T("How the faces are made →", "제작 과정 보기 →")}</a></p>
 </section>
 '''
     return page("index.html", "YC Watchfaces for Pebble Smartwatches", body,
@@ -507,7 +507,7 @@ def dot_matrix():
 
 
 # ---------------------------------------------------------------------------------------------
-# How it works
+# How it's made (file name kept so old links still work)
 def how():
     items = [
         (T("Where the dot-matrix font came from", "도트 매트릭스 글꼴의 시작"),
@@ -595,8 +595,8 @@ def how():
         for im, ver, q, a in asks)
     body = f'''
 <section class="hero small">
-  <h1>{T("How it works", "작동 원리")}</h1>
-  <p class="lead">{T("A few of the problems behind the faces, and how they were solved.", "페이스 뒤에 있던 몇 가지 문제와 그 해결 방법.")}</p>
+  <h1>{T("How it's made", "제작 과정")}</h1>
+  <p class="lead">{T("Where the faces came from, and how the problems along the way were solved.", "페이스의 시작과, 만들면서 만난 몇 가지 문제, 그리고 그 해결 방법.")}</p>
 </section>
 {"".join(out)}
 <section id="asked" class="asked">
@@ -605,7 +605,7 @@ def how():
   <div class="asks">{ask_html}</div>
 </section>
 '''
-    return page("how-it-works.html", "How it works — YC Watchfaces", body, "How the YC Pebble watchfaces are made.")
+    return page("how-it-works.html", "How it's made — YC Watchfaces", body, "How the YC Pebble watchfaces are made.")
 
 
 # ---------------------------------------------------------------------------------------------
