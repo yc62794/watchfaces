@@ -733,7 +733,7 @@ def galaxy_watch():
         "<b>일광 링에서는 시 표시(해나 달)가 12시간이 아니라 24시간에 한 바퀴 돕니다.</b> 정오가 맨 위, 오후 6시가 오른쪽, 자정이 맨 아래, 오전 6시가 왼쪽입니다. 배터리 링에서는 일반 시침처럼 12시간에 한 바퀴 돕니다. 분 점과 초침 코멧은 두 링에서 똑같이 움직입니다.")}</p>
   <div class="shots">
     {shot(a + "day_0.webp", T("07:45, sunrise", "07:45, 일출"))}
-    {shot(a + "day_1.webp", T("13:05", "13:05"))}
+    {shot(a + "day_1.webp", T("13:05, day", "13:05, 낮"))}
     {shot(a + "day_2.webp", T("22:40, night", "22:40, 밤"))}
   </div>
   <p class="note">{T("The watch works out sunrise and sunset itself, from the date and a place. Auto uses the middle of your time zone, so it can be off by a few minutes in Korea and by more in large time zones. Pick the nearest of 24 cities for better times.",
