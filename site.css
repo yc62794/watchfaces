@@ -227,3 +227,8 @@ section[id] { scroll-margin-top: 60px; }
 @media (max-width: 560px) { .steps li { padding: 54px 16px 10px; } .steps li::before { left: 16px; } }
 .gwvideo { height: auto; margin-top: 0; }
 .gwcap { margin: 12px auto 0; text-align: center; }
+/* install guide: the parts to replace with your own numbers */
+.mine { background: rgba(95, 200, 255, .16); color: #6fd0ff; padding: 1px 5px; border-radius: 5px; border-bottom: 2px dashed #6fd0ff; font-weight: 600; }
+.cmd .mine { font-weight: 400; }
+.cmd { user-select: text; color: #fff; }
+.keynote { padding: 14px 18px; border-left: 3px solid #6fd0ff; border-radius: 0 12px 12px 0; background: #2a2a2e; }

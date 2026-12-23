@@ -581,7 +581,10 @@ def how():
 # Galaxy Watch (Wear OS): download, install guide, customizing
 def galaxy_watch():
     a = "assets/gw/"
-    cmd = lambda c: f'<pre class="cmd"><code>{esc(c)}</code></pre>'
+    # {braces} mark the parts people replace with what their own watch shows
+    mine = lambda c: esc(c).replace("{", '<mark class="mine">').replace("}", "</mark>")
+    cmd = lambda c: f'<pre class="cmd"><code>{mine(c)}</code></pre>'
+    m = lambda c: f'<mark class="mine">{c}</mark>'
     steps = [
         (T("Get the watch ready", "시계 준비하기"),
          "<p>" + T("On the watch, open <b>Settings → About watch → Software information</b> and tap <b>Software version</b> until it says developer mode is on. Then open <b>Settings → Developer options</b> and turn on <b>ADB debugging</b> and <b>Wireless debugging</b>. Connect the watch to the same Wi-Fi as your computer. If it keeps dropping Wi-Fi, turn off Bluetooth on the watch while you install.",
@@ -590,13 +593,15 @@ def galaxy_watch():
          "<p>" + T(f'Download <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">SDK Platform-Tools ↗</a> from Google and unzip it. Download the <a href="{GW_APK}" download>watch face APK</a> and move it into the same <b>platform-tools</b> folder. Open a terminal in that folder: on Windows, right-click inside the folder and choose <b>Open in Terminal</b>.',
                    f'구글의 <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">SDK Platform-Tools ↗</a>를 받아 압축을 푸세요. <a href="{GW_APK}" download>워치페이스 APK</a>를 받아 같은 <b>platform-tools</b> 폴더로 옮기세요. 그 폴더에서 터미널을 여세요. Windows에서는 폴더 안을 마우스 오른쪽 버튼으로 누르고 <b>터미널에서 열기</b>를 고르면 됩니다.') + "</p>"),
         (T("Pair", "페어링하기"),
-         "<p>" + T("On the watch, open <b>Wireless debugging → Pair new device</b>. Type the address it shows, then the 6-digit code when asked.",
-                   "시계에서 <b>무선 디버깅 → 새 기기 등록</b>을 여세요. 화면에 나온 주소를 입력하고, 물어보면 6자리 코드를 입력하세요.") + "</p>" + cmd("./adb pair 192.168.0.10:37123")),
+         "<p>" + T("On the watch, open <b>Wireless debugging → Pair new device</b>. It shows a <b>6-digit code</b> and an <b>IP address and port</b>. Keep that screen open, and type this with the IP address and port from your watch:",
+                   "시계에서 <b>무선 디버깅 → 새 기기 등록</b>을 여세요. <b>6자리 코드</b>와 <b>IP 주소 및 포트</b>가 나옵니다. 그 화면을 켜 둔 채로, 시계에 나온 IP 주소와 포트를 넣어 입력하세요.") + "</p>" + cmd("./adb pair {192.168.0.10:37123}")
+         + "<p>" + T("It then asks for the code. Type the 6 digits from the same screen:", "그러면 코드를 물어봅니다. 같은 화면에 있는 6자리 숫자를 입력하세요.") + "</p>" + cmd("Enter pairing code: {482913}")),
         (T("Connect", "연결하기"),
-         "<p>" + T("Go back to the main <b>Wireless debugging</b> screen. It shows a second address with a <b>different number after the colon</b>. Use that one here.",
-                   "<b>무선 디버깅</b> 첫 화면으로 돌아가세요. <b>콜론 뒤 숫자가 다른</b> 주소가 하나 더 있습니다. 여기서는 그 주소를 쓰세요.") + "</p>" + cmd("./adb connect 192.168.0.10:41567")),
+         "<p>" + T("On the watch, go back one screen to <b>Wireless debugging</b>. It shows an IP address and port here too, but the <b>number after the colon is different</b> from step 3. Use this new one:",
+                   "시계에서 한 화면 뒤로 가서 <b>무선 디버깅</b> 첫 화면을 보세요. 여기에도 IP 주소와 포트가 있지만 <b>콜론(:) 뒤의 숫자가 3단계와 다릅니다.</b> 이번에는 이 숫자를 쓰세요.") + "</p>" + cmd("./adb connect {192.168.0.10:41567}")),
         (T("Install", "설치하기"),
-         "<p>" + T("It should answer <b>Success</b>.", "<b>Success</b>가 나오면 설치된 것입니다.") + "</p>" + cmd(f"./adb install yc-round-watchface-{GW_VERSION}.apk")),
+         "<p>" + T("Type this exactly as it is. There is nothing to replace:", "그대로 입력하세요. 바꿀 부분이 없습니다.") + "</p>" + cmd(f"./adb install yc-round-watchface-{GW_VERSION}.apk")
+         + "<p>" + T("When it says <b>Success</b>, the face is installed.", "<b>Success</b>가 나오면 설치된 것입니다.") + "</p>"),
         (T("Put it on", "적용하기"),
          "<p>" + T("Long-press the current watch face, swipe to the end, and add <b>YC Round Watchface</b>. Then turn <b>ADB debugging</b> and <b>Wireless debugging</b> back off.",
                    "지금 쓰는 워치페이스를 길게 누르고 끝까지 넘겨 <b>YC Round Watchface</b>를 추가하세요. 그다음 <b>ADB 디버깅</b>과 <b>무선 디버깅</b>을 다시 끄세요.") + "</p>"),
@@ -648,8 +653,10 @@ def galaxy_watch():
 
 <section id="install">
   <h2>{T("Install", "설치 방법")}</h2>
-  <p>{T("You need a Windows, Mac, or Linux computer. An APK for a watch can't be installed by tapping it on the phone. The addresses below are examples; use the ones your watch shows.",
-        "Windows, Mac, 또는 Linux 컴퓨터가 필요합니다. 시계용 APK는 휴대폰에서 눌러서 설치할 수 없습니다. 아래 주소는 예시이니 시계에 나오는 주소를 쓰세요.")}</p>
+  <p>{T("You need a Windows, Mac, or Linux computer. An APK for a watch can't be installed by tapping it on the phone. ",
+        "Windows, Mac, 또는 Linux 컴퓨터가 필요합니다. 시계용 APK는 휴대폰에서 눌러서 설치할 수 없습니다. ")}</p>
+  <p class="keynote">{T(f"<b>Numbers in {m('blue')} are only examples.</b> Replace them with the numbers your own watch shows. Type everything in white exactly as it is.",
+        f"<b>{m('파란색')} 숫자는 예시입니다.</b> 내 시계에 나오는 숫자로 바꿔 입력하세요. 흰색 부분은 그대로 입력하면 됩니다.")}</p>
   <ol class="steps">{step_html}</ol>
   <p class="note">{T("To update later, download the new APK and repeat steps 1 to 5. Your watch may not need pairing again.",
                      "나중에 업데이트할 때는 새 APK를 받아 1~5단계를 다시 하세요. 페어링은 다시 하지 않아도 될 수 있습니다.")}</p>
