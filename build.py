@@ -37,7 +37,14 @@ gtag('config', 'G-DQCKEGTHSQ');
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQCKEGTHSQ"></script>"""
 
 
+SITE = "https://yc62794.github.io/watchfaces/"
+# Link previews (Discord, Reddit, KakaoTalk ...): each face page shows its own banner. The address must be a full one.
+OG = {"time-2.html": "t2", "round-2.html": "r2", "dot-matrix.html": "dm", "galaxy-watch.html": "gw"}
+
+
 def page(fname, title, body, desc):
+    og = OG.get(fname, "home")
+    ow, oh = (1120, 720) if og == "home" else (1440, 640)
     nav = "".join(
         f'<a href="{href}"{" class=\"on\"" if href == fname else ""}>{T(*lab)}</a>' for href, lab in NAV)
     return f'''<!DOCTYPE html>
@@ -50,7 +57,13 @@ def page(fname, title, body, desc):
 <meta name="description" content="{esc(desc)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="assets/banner-t2.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YC Watchfaces">
+<meta property="og:url" content="{SITE}{"" if fname == "index.html" else fname}">
+<meta property="og:image" content="{SITE}assets/og/{og}.jpg">
+<meta property="og:image:width" content="{ow}">
+<meta property="og:image:height" content="{oh}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/favicon.png?v=2">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
