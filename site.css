@@ -236,3 +236,14 @@ section[id] { scroll-margin-top: 60px; }
 /* How it works: the two year cards before 01 */
 .how.yearcard .num { font-size: 24px; padding-top: 7px; }
 .how .pair.one { grid-template-columns: 1fr; }
+/* The animation in a card, as wide as the face cards (home and Galaxy Watch) */
+.showcard { margin-top: 26px; padding: 10px 10px 20px; border-radius: 22px; background: #2a2a2e; box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,.5), 0 10px 26px -6px rgba(0,0,0,.7); }
+.showcard .showcase { display: block; max-width: none; height: auto; margin: 0; border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.6), 0 8px 18px -4px rgba(0,0,0,.7); }
+.showcard .get { max-width: none; margin: 18px 0 0; }
+.showcard .gwcap { margin-bottom: 0; }
+.showsec .showcard { margin-top: 0; }
+/* no divider lines next to that card */
+.hero:not(.small) { border-bottom: 0; padding-bottom: 0; }
+.hero:not(.small) + section { padding-top: 24px; }
+.facehead:has(+ .showsec) { border-bottom: 0; padding-bottom: 28px; }
+.showsec { border-bottom: 0; padding: 0; }

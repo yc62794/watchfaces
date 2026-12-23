@@ -130,8 +130,10 @@ def home():
   <h1>{T('YC <span class="hl">Watchfaces</span> for <span class="hl">Pebble</span> Smartwatches', '<span class="hl">페블</span> 스마트워치용 YC <span class="hl">워치페이스</span>')}</h1>
   <p class="lead">{T("YC Time 2 Watchface and YC Round 2 Watchface: dot-matrix time with complications you choose. Free on the Pebble app store.",
                     "YC Time 2 Watchface와 YC Round 2 Watchface: 직접 고르는 컴플리케이션과 도트 매트릭스 시계. 페블 앱 스토어에서 무료.")}</p>
+  <div class="showcard">
   <video class="showcase" src="assets/showcase.mp4" poster="assets/showcase-poster.jpg" autoplay muted loop playsinline></video>
   <p class="get"><a class="btn" href="{STORE_T2}" target="_blank" rel="noopener">{T("Get it for Time 2 ↗", "Time 2용 받기 ↗")}</a><a class="btn" href="{STORE_R2}" target="_blank" rel="noopener">{T("Get it for Round 2 ↗", "Round 2용 받기 ↗")}</a></p>
+  </div>
 </section>
 
 <section>
@@ -668,9 +670,11 @@ def galaxy_watch():
   </div>
 </section>
 
-<section>
+<section class="showsec">
+  <div class="showcard">
   <video class="showcase gwvideo" src="{a}showcase.mp4" poster="{a}showcase-poster.jpg" width="1200" height="720" autoplay muted loop playsinline aria-label="YC Round Watchface: 24 hours in 60 seconds"></video>
   <p class="note gwcap">{T("24 hours in 60 seconds: the default look on the left, and one with its own settings on the right.", "60초로 보는 24시간. 왼쪽은 기본 스타일, 오른쪽은 설정을 바꾼 모습입니다.")}</p>
+  </div>
 </section>
 
 <section>
