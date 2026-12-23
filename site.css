@@ -233,3 +233,6 @@ section[id] { scroll-margin-top: 60px; }
 .cmd { user-select: text; color: #fff; }
 .keynote { padding: 14px 18px; border-left: 3px solid #6fd0ff; border-radius: 0 12px 12px 0; background: #2a2a2e; }
 .gwnote { margin-top: 14px; }
+/* How it works: the two year cards before 01 */
+.how.yearcard .num { font-size: 24px; padding-top: 7px; }
+.how .pair.one { grid-template-columns: 1fr; }

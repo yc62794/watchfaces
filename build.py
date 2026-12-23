@@ -511,10 +511,10 @@ def dot_matrix():
 def how():
     items = [
         (T("Where the dot-matrix font came from", "도트 매트릭스 글꼴의 시작"),
-         T("It started with a layout drawn in InDesign for the Time 2: big stacked digits made of dots, a red / green battery stripe and space for complications. The digits came from PixelFonts by mcer12, a 3D 21 × 11 bold dot font. Each glyph was turned into a grid of cells in C, so the watch draws every dot itself instead of using a font file, and the dot size, spacing and look are all up to the code. The Dot Matrix Face was built on it first; the same glyph data now runs in all three faces.",
-           "시작은 InDesign으로 그린 Time 2 레이아웃이었습니다. 점으로 된 큰 세로 숫자, 빨강/초록 배터리 줄, 컴플리케이션 자리. 숫자는 mcer12의 PixelFonts 중 3D 21 × 11 볼드 도트 글꼴에서 가져왔습니다. 글자마다 C 코드 안의 칸 격자로 바꿔서, 시계가 글꼴 파일 대신 점 하나하나를 직접 그리고 점 크기, 간격, 모양을 코드에서 정합니다. 도트 매트릭스 페이스가 이것으로 먼저 만들어졌고, 같은 글자 데이터가 지금 세 페이스 모두에 쓰입니다."),
+         T("The first Pebble face started with a layout drawn in InDesign for the Time 2: big stacked digits made of dots, a red / green battery stripe and space for complications. The digits came from PixelFonts by mcer12, a 3D 21 × 11 bold dot font. Each glyph was turned into a grid of cells in C, so the watch draws every dot itself instead of using a font file, and the dot size, spacing and look are all up to the code. The Dot Matrix Face was built on it first; the same glyph data now runs in all three faces.",
+           "첫 페블 페이스는 InDesign으로 그린 Time 2 레이아웃에서 시작했습니다. 점으로 된 큰 세로 숫자, 빨강/초록 배터리 줄, 컴플리케이션 자리. 숫자는 mcer12의 PixelFonts 중 3D 21 × 11 볼드 도트 글꼴에서 가져왔습니다. 글자마다 C 코드 안의 칸 격자로 바꿔서, 시계가 글꼴 파일 대신 점 하나하나를 직접 그리고 점 크기, 간격, 모양을 코드에서 정합니다. 도트 매트릭스 페이스가 이것으로 먼저 만들어졌고, 같은 글자 데이터가 지금 세 페이스 모두에 쓰입니다."),
          "assets/dm/layout.png", "assets/dm/default.png"),
-        (T("From one design to two screens", "하나의 디자인, 두 개의 화면"),
+        (T("From one design to two screens", "디자인 하나로 두 개의 화면"),
          T("The Round 2 face is the original round layout. For the Time 2, everything that went round the edge (the ring, the sun and moon, the minute dot and the comet) follows a rounded rectangle instead: a clock angle is turned into the point where a hand at that angle would cross the track, so 3 o'clock is still the middle of the right edge. The screen's corners are rounded a little tighter than the ring.",
            "Round 2 페이스가 원래의 원형 레이아웃입니다. Time 2에서는 테두리를 도는 모든 것(링, 해와 달, 분 점, 코멧)이 둥근 사각형을 따라갑니다. 시계 각도를 그 각도의 바늘이 트랙과 만나는 지점으로 바꾸기 때문에 3시는 여전히 오른쪽 가운데입니다. 화면 모서리는 링보다 조금 더 작게 둥글립니다."),
          "assets/t2/hero.png", "assets/r2/hero.png"),
@@ -539,7 +539,22 @@ def how():
            "그리는 코드는 페블 SDK 대신 쓰는 모의 환경으로 일반 컴퓨터에서도 빌드됩니다. 바꿀 때마다 테스트 화면을 그리고 수백 가지를 확인합니다. 테두리 트랙을 침범하지 않는지, 시간이 가운데인지, 가장 긴 날짜와 값이 들어가는지, 색이 올바르게 바뀌는지, 조석 상태마다 모양이 다른지, 휴대폰 코드가 올바른 메시지를 보내는지. 설정 페이지는 실제 브라우저에서 테스트합니다. 그다음 에뮬레이터와 실제 시계로 확인합니다."),
          None, None),
     ]
+    # Where the design came from, before the numbered parts (the longer version is on the home page)
+    origins = [
+        ("2018", T("A layout from a school assignment", "학교 과제에서 나온 레이아웃"),
+         T("It began as a smartwatch for a summer design assignment: the watch modelled in Fusion 360, the screen drawn in Illustrator. Big hours stacked over big minutes in the middle, small readouts on both sides. The YC faces still use that layout.",
+           "여름 디자인 과제로 만든 스마트워치에서 시작했습니다. 시계는 Fusion 360으로 모델링하고 화면은 Illustrator로 그렸습니다. 가운데에 큰 시와 분을 위아래로 쌓고, 양옆에 작은 정보를 두었습니다. YC 페이스는 지금도 이 레이아웃을 씁니다."),
+         ["assets/origin/2018-screen.png", "assets/origin/2018-close.webp"]),
+        ("2023", T("The first one on a real watch", "실제 시계에 올린 첫 워치페이스"),
+         T("The same screen, rebuilt in WatchFace Studio for a Galaxy Watch 4 and updated in 2024. It came in two versions, NanumSquareRound and dot digits. Those became the two styles of the YC faces: rounded and dot matrix.",
+           "같은 화면을 WatchFace Studio로 갤럭시 워치 4용으로 다시 만들고 2024년에 업데이트했습니다. 나눔스퀘어라운드와 도트 숫자, 두 가지 버전이 있었고, 이것이 YC 페이스의 두 가지 스타일인 라운드와 도트 매트릭스가 되었습니다."),
+         ["assets/origin/2023-gw4.webp"]),
+    ]
     out = []
+    for year, h, p, ims in origins:
+        pics = "".join(f'<img src="{im}" alt="" loading="lazy">' for im in ims)
+        out.append(f'<section class="how yearcard"><div class="num">{year}</div><div><h2>{h}</h2><p>{p}</p></div>'
+                   f'<div class="pair{" one" if len(ims) == 1 else ""}">{pics}</div></section>')
     for i, (h, p, im1, im2) in enumerate(items, 1):
         pics = ""
         if im1:
