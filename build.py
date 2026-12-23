@@ -619,6 +619,11 @@ def galaxy_watch():
 </section>
 
 <section>
+  <video class="showcase gwvideo" src="{a}showcase.mp4" poster="{a}showcase-poster.jpg" width="1200" height="720" autoplay muted loop playsinline aria-label="YC Round Watchface: 24 hours in 60 seconds"></video>
+  <p class="note gwcap">{T("24 hours in 60 seconds: the default look on the left, and one with its own settings on the right.", "60초로 보는 24시간. 왼쪽은 기본 스타일, 오른쪽은 설정을 바꾼 모습입니다.")}</p>
+</section>
+
+<section>
   <p class="testnote">{T("<b>This is an early test version.</b> It has not been tried on a real watch yet, and the pictures on this page were drawn on a computer, so some things may look or work differently. It is not on Google Play; you install it from a computer.",
                          "<b>초기 테스트 버전입니다.</b> 아직 실제 시계에서 확인하지 못했고, 이 페이지의 그림은 컴퓨터로 그린 것이라 실제와 다르게 보이거나 작동할 수 있습니다. 구글 플레이에는 없으며 컴퓨터로 설치해야 합니다.")}</p>
   <p>{T("<b>Works on the Galaxy Watch 4 and later</b>, including the Classic, Pro, FE, and Ultra models. The watch needs the One UI 6 Watch (Wear OS 5) update or newer; check in Settings → About watch → Software information. The Galaxy Watch 3 and older can't use it.",
