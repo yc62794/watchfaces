@@ -317,7 +317,7 @@ def face_page(key):
         "<b>일광 링에서는 시 표시(해나 달)가 12시간이 아니라 24시간에 한 바퀴 돕니다.</b> 정오가 맨 위, 오후 6시가 오른쪽, 자정이 맨 아래, 오전 6시가 왼쪽입니다. 배터리 링에서는 일반 시침처럼 12시간에 한 바퀴 돕니다. 분 점과 초침 코멧은 두 링에서 똑같이 움직입니다.")}</p>
   <div class="{cls}">
     {shot(a + "daylight_0.png", T("07:31, just after sunrise", "07:31, 일출 직후"))}
-    {shot(a + "daylight_1.png", T("13:05", "13:05"))}
+    {shot(a + "daylight_1.png", T("13:05, day", "13:05, 낮"))}
     {shot(a + "daylight_2.png", T("22:40, night", "22:40, 밤"))}
   </div>
 </section>
