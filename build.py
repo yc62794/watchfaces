@@ -679,8 +679,8 @@ def galaxy_watch():
 </section>
 
 <section>
-  <p class="testnote">{T("<b>This is an early test version.</b> It runs on a real Galaxy Watch 8, but other models have not been tried yet. Apart from the photo at the end, the pictures on this page were drawn on a computer, so some things may look a little different. It is not on Google Play; you install it from a computer.",
-                         "<b>초기 테스트 버전입니다.</b> 실제 갤럭시 워치 8에서 작동하는 것을 확인했고, 다른 모델은 아직 확인하지 못했습니다. 맨 아래 사진을 뺀 나머지 그림은 컴퓨터로 그린 것이라 실제와 조금 다르게 보일 수 있습니다. 구글 플레이에는 없으며 컴퓨터로 설치해야 합니다.")}</p>
+  <p class="testnote">{T("<b>This is an early test version.</b> It runs on a real Galaxy Watch 8, but other models have not been tried yet. Apart from the two photos near the end, the pictures on this page were drawn on a computer, so some things may look a little different. It is not on Google Play; you install it from a computer.",
+                         "<b>초기 테스트 버전입니다.</b> 실제 갤럭시 워치 8에서 작동하는 것을 확인했고, 다른 모델은 아직 확인하지 못했습니다. 아래쪽의 실제 사진 두 장을 뺀 나머지 그림은 컴퓨터로 그린 것이라 실제와 조금 다르게 보일 수 있습니다. 구글 플레이에는 없으며 컴퓨터로 설치해야 합니다.")}</p>
   <p>{T("<b>Works on the Galaxy Watch 4 and later</b>, including the Classic, Pro, FE, and Ultra models. The watch needs the One UI 6 Watch (Wear OS 5) update or newer; check in Settings → About watch → Software information. The Galaxy Watch 3 and older can't use it.",
         "<b>갤럭시 워치 4 이상에서 사용할 수 있습니다.</b> 클래식, 프로, FE, 울트라 모델도 됩니다. One UI 6 Watch (Wear OS 5) 이상으로 업데이트되어 있어야 하며, 시계의 설정 → 워치 정보 → 소프트웨어 정보에서 확인할 수 있습니다. 갤럭시 워치 3 이하에서는 쓸 수 없습니다.")}</p>
 </section>
@@ -802,6 +802,20 @@ def galaxy_watch():
                      "나중에 업데이트할 때는 새 APK를 받아 1~5단계를 다시 하세요. 페어링은 다시 하지 않아도 될 수 있습니다.")}</p>
 </section>
 
+<section>
+  <h2>{T("Found by testing", "테스트로 찾은 문제")}</h2>
+  <div class="testing">
+    {shot(a + "real_day.webp", T("0.1.7 with a bug: red battery at 74%", "0.1.7의 버그: 74%인데 빨간 배터리"))}
+    <div>
+  <p>{T("Some problems only show up on a real watch. In this photo the battery is red and empty at 74%, when it should be green. I check each report and work on it for the next version.", "실제 시계에서만 보이는 문제가 있습니다. 이 사진에서는 배터리가 74%인데 초록색이 아니라 빨갛고 비어 있습니다. 알려 주신 문제는 하나씩 확인해서 다음 버전에 반영합니다.")}</p>
+  <ul>
+    <li><b>{T("Red battery at 74%", "74%인데 빨간 배터리")}</b>: {T("fixed in 0.1.8.", "0.1.8에서 고쳤습니다.")}</li>
+    <li><b>{T("Always-on display staying bright", "항상 켜짐 화면이 어두워지지 않음")}</b>: {T("a fix is in 0.1.8 and is being tested.", "0.1.8에 수정안을 넣어 테스트하고 있습니다.")}</li>
+    <li><b>{T("Empty circles in the phone app", "휴대폰 앱의 빈 원")}</b>: {T("fixed in 0.1.7. Every option has a picture.", "0.1.7에서 고쳤습니다. 모든 항목에 그림이 나옵니다.")}</li>
+  </ul>
+    </div>
+  </div>
+</section>
 <section>
   <h2>{T("Testing it? Please check", "테스트할 때 봐 주세요")}</h2>
   <div class="testing">
