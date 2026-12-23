@@ -309,8 +309,10 @@ def face_page(key):
   <h2>{T("Outer ring: battery or daylight", "바깥 링: 배터리 또는 일광")}</h2>
   <p>{T("<b>Battery</b> (default): the ring fills with the charge. Green down to 70 %, fading to yellow at 30 % and to red at 10 %. The battery icon, % and centre dot use the same colour.",
         "<b>배터리</b>(기본): 충전량만큼 링이 채워집니다. 70 %까지 초록, 30 %에서 노랑, 10 %에서 빨강으로 바뀝니다. 배터리 아이콘, %, 가운데 점도 같은 색입니다.")}</p>
-  <p>{T("<b>Daylight</b>: the ring becomes the whole day, noon at the top. Golden from sunrise to sunset, cobalt blue at night, pink around sunrise and orange around sunset. The sun or moon marks the time on it.",
-        "<b>일광</b>: 링이 하루 전체가 되고 정오가 맨 위입니다. 일출부터 일몰까지 금색, 밤은 코발트 블루, 일출 무렵은 분홍색, 일몰 무렵은 주황색. 해나 달이 그 위에서 시각을 표시합니다.")}</p>
+  <p>{T("<b>Daylight</b>: the ring becomes the whole day, noon at the top. Golden from sunrise to sunset, cobalt blue at night, pink around sunrise and orange around sunset.",
+        "<b>일광</b>: 링이 하루 전체가 되고 정오가 맨 위입니다. 일출부터 일몰까지 금색, 밤은 코발트 블루, 일출 무렵은 분홍색, 일몰 무렵은 주황색.")}</p>
+  <p class="keynote ringnote">{T("<b>With the daylight ring, the hour marker (sun or moon) goes round once in 24 hours, not 12.</b> Noon is at the top, 6 PM on the right, midnight at the bottom, and 6 AM on the left. With the battery ring it moves like a normal 12-hour hand. The minute dot and the seconds comet are the same with both.",
+        "<b>일광 링에서는 시 표시(해나 달)가 12시간이 아니라 24시간에 한 바퀴 돕니다.</b> 정오가 맨 위, 오후 6시가 오른쪽, 자정이 맨 아래, 오전 6시가 왼쪽입니다. 배터리 링에서는 일반 시침처럼 12시간에 한 바퀴 돕니다. 분 점과 초침 코멧은 두 링에서 똑같이 움직입니다.")}</p>
   <div class="{cls}">
     {shot(a + "daylight_0.png", T("07:31, just after sunrise", "07:31, 일출 직후"))}
     {shot(a + "daylight_1.png", T("13:05", "13:05"))}
@@ -697,8 +699,10 @@ def galaxy_watch():
   <h2>{T("Outer ring: battery or daylight", "바깥 링: 배터리 또는 일광")}</h2>
   <p>{T("<b>Battery</b> (default): the ring fills with the charge. Green down to 70 %, fading to yellow at 30 % and to red at 10 %. The battery icon, % and centre dot use the same colour.",
         "<b>배터리</b>(기본): 충전량만큼 링이 채워집니다. 70 %까지 초록, 30 %에서 노랑, 10 %에서 빨강으로 바뀝니다. 배터리 아이콘, %, 가운데 점도 같은 색입니다.")}</p>
-  <p>{T("<b>Daylight</b>: the ring becomes the whole day, noon at the top. Golden from sunrise to sunset, cobalt blue at night, pink around sunrise and orange around sunset. The sun or moon marks the time on it.",
-        "<b>일광</b>: 링이 하루 전체가 되고 정오가 맨 위입니다. 일출부터 일몰까지 금색, 밤은 코발트 블루, 일출 무렵은 분홍색, 일몰 무렵은 주황색. 해나 달이 그 위에서 시각을 표시합니다.")}</p>
+  <p>{T("<b>Daylight</b>: the ring becomes the whole day, noon at the top. Golden from sunrise to sunset, cobalt blue at night, pink around sunrise and orange around sunset.",
+        "<b>일광</b>: 링이 하루 전체가 되고 정오가 맨 위입니다. 일출부터 일몰까지 금색, 밤은 코발트 블루, 일출 무렵은 분홍색, 일몰 무렵은 주황색.")}</p>
+  <p class="keynote ringnote">{T("<b>With the daylight ring, the hour marker (sun or moon) goes round once in 24 hours, not 12.</b> Noon is at the top, 6 PM on the right, midnight at the bottom, and 6 AM on the left. With the battery ring it moves like a normal 12-hour hand. The minute dot and the seconds comet are the same with both.",
+        "<b>일광 링에서는 시 표시(해나 달)가 12시간이 아니라 24시간에 한 바퀴 돕니다.</b> 정오가 맨 위, 오후 6시가 오른쪽, 자정이 맨 아래, 오전 6시가 왼쪽입니다. 배터리 링에서는 일반 시침처럼 12시간에 한 바퀴 돕니다. 분 점과 초침 코멧은 두 링에서 똑같이 움직입니다.")}</p>
   <div class="shots">
     {shot(a + "day_0.webp", T("07:45, sunrise", "07:45, 일출"))}
     {shot(a + "day_1.webp", T("13:05", "13:05"))}
@@ -738,7 +742,7 @@ def galaxy_watch():
 
 <section>
   <h2>{T("Always-on display", "항상 켜짐 화면")}</h2>
-  <p>{T("The big time, the ring, and a dot for the hour, dimmed on black to save battery.", "큰 시간, 링, 시를 나타내는 점만 검은 배경에 어둡게 보여 배터리를 아낍니다.")}</p>
+  <p>{T("The big time, the ring, and a dot for the hour, dimmed on black to save battery. With the daylight ring, the dot follows the 24-hour dial too.", "큰 시간, 링, 시를 나타내는 점만 검은 배경에 어둡게 보여 배터리를 아낍니다. 일광 링에서는 이 점도 24시간 다이얼을 따라 움직입니다.")}</p>
   <div class="shots">
     {shot(a + "ambient.webp", T("Battery ring", "배터리 링"))}
     {shot(a + "aod_day.webp", T("Daylight ring", "일광 링"))}
