@@ -151,7 +151,7 @@ def home():
 <div class="dmcard gwcard">
   <a href="galaxy-watch.html"><img src="assets/gw/hero.webp" width="720" height="720" alt="YC Round Watchface" loading="lazy"></a>
   <div><h2>{T("Now also for Galaxy Watch", "이제 갤럭시 워치에서도")}</h2>
-  <p class="meta">Wear OS 5+ · v{GW_VERSION} · {T("Test version", "테스트 버전")}</p>
+  <p class="meta">{T("Galaxy Watch 4 and later", "갤럭시 워치 4 이상")} · v{GW_VERSION} · {T("Test version", "테스트 버전")}</p>
   <p>{T("The round face, rebuilt for Wear OS. An early test version you install from a computer.", "원형 페이스를 Wear OS용으로 다시 만들었습니다. 컴퓨터로 설치하는 초기 테스트 버전입니다.")}</p>
   <p class="links"><a class="btn" href="galaxy-watch.html">{T("Details and install guide", "자세히 보기, 설치 방법")}</a></p></div>
 </div>
@@ -611,7 +611,7 @@ def galaxy_watch():
   <img class="gwscreen" src="{a}hero.webp" width="720" height="720" alt="YC Round Watchface">
   <div>
     <h1>{T("YC Round Watchface for Galaxy Watch", "갤럭시 워치용 YC Round Watchface")}</h1>
-    <p class="meta">Wear OS 5+ · v{GW_VERSION} · {T("Test version", "테스트 버전")}</p>
+    <p class="meta">{T("Galaxy Watch 4 and later", "갤럭시 워치 4 이상")} · v{GW_VERSION} · {T("Test version", "테스트 버전")}</p>
     <p>{T("The YC Round 2 face, rebuilt for Galaxy Watch. The corners go back to the 2018 smartwatch design: heart rate, steps, weather, and date.",
           "YC Round 2 페이스를 갤럭시 워치에 맞게 다시 만들었습니다. 네 모서리는 2018년 스마트워치 디자인대로 심박수, 걸음 수, 날씨, 날짜입니다.")}</p>
     <p class="links"><a class="btn" href="{GW_APK}" download>{T("Download APK (0.2 MB)", "APK 받기 (0.2 MB)")}</a><a class="btn ghost" href="#install">{T("How to install", "설치 방법")}</a></p>
@@ -621,8 +621,8 @@ def galaxy_watch():
 <section>
   <p class="testnote">{T("<b>This is an early test version.</b> It has not been tried on a real watch yet, and the pictures on this page were drawn on a computer, so some things may look or work differently. It is not on Google Play; you install it from a computer.",
                          "<b>초기 테스트 버전입니다.</b> 아직 실제 시계에서 확인하지 못했고, 이 페이지의 그림은 컴퓨터로 그린 것이라 실제와 다르게 보이거나 작동할 수 있습니다. 구글 플레이에는 없으며 컴퓨터로 설치해야 합니다.")}</p>
-  <p>{T("For watches with Wear OS 5 (One UI 6 Watch) or later, such as the Galaxy Watch 8. The Galaxy Watch 3 and older run Tizen and can't use it. You can check yours in Settings → About watch → Software information.",
-        "갤럭시 워치 8처럼 Wear OS 5 (One UI 6 Watch) 이상인 시계용입니다. 갤럭시 워치 3 이하는 타이젠이라 쓸 수 없습니다. 시계의 설정 → 워치 정보 → 소프트웨어 정보에서 확인하세요.")}</p>
+  <p>{T("<b>Works on the Galaxy Watch 4 and later</b>, including the Classic, Pro, FE, and Ultra models. The watch needs the One UI 6 Watch (Wear OS 5) update or newer; check in Settings → About watch → Software information. The Galaxy Watch 3 and older can't use it.",
+        "<b>갤럭시 워치 4 이상에서 사용할 수 있습니다.</b> 클래식, 프로, FE, 울트라 모델도 됩니다. One UI 6 Watch (Wear OS 5) 이상으로 업데이트되어 있어야 하며, 시계의 설정 → 워치 정보 → 소프트웨어 정보에서 확인할 수 있습니다. 갤럭시 워치 3 이하에서는 쓸 수 없습니다.")}</p>
 </section>
 
 <section>
@@ -681,7 +681,7 @@ def galaxy_watch():
   <p class="note">yc62794@gmail.com</p>
 </section>
 '''
-    return page("galaxy-watch.html", "Galaxy Watch — YC Watchfaces", body, "YC Round Watchface for Galaxy Watch (Wear OS 5 or later): test version, install guide, and settings.")
+    return page("galaxy-watch.html", "Galaxy Watch — YC Watchfaces", body, "YC Round Watchface for the Galaxy Watch 4 and later: test version, install guide, and settings.")
 
 
 # ---------------------------------------------------------------------------------------------
@@ -720,7 +720,7 @@ def changelog():
   <p class="lead">{T("The two YC faces are updated together with the same version numbers.", "두 YC 페이스는 같은 버전 번호로 함께 업데이트됩니다.")}</p>
 </section>
 <section><h2>YC Time 2 &amp; YC Round 2</h2><ol class="log">{li}</ol></section>
-<section><h2>{T("Galaxy Watch", "갤럭시 워치")}</h2><ol class="log"><li><span class="ver">0.1.6</span><p>{T("First public test version, for Wear OS 5 or later: four looks, dark and light themes, battery or daylight ring, the 2018 design's seconds comet in dots or as a gradient, six complication slots, and an always-on screen.", "Wear OS 5 이상을 위한 첫 공개 테스트 버전: 네 가지 스타일, 어두운 테마와 밝은 테마, 배터리 링 또는 일광 링, 2018년 디자인의 초침 코멧(도트 또는 그라데이션), 컴플리케이션 여섯 칸, 항상 켜짐 화면.")}</p></li></ol></section>
+<section><h2>{T("Galaxy Watch", "갤럭시 워치")}</h2><ol class="log"><li><span class="ver">0.1.6</span><p>{T("First public test version, for the Galaxy Watch 4 and later: four looks, dark and light themes, battery or daylight ring, the 2018 design's seconds comet in dots or as a gradient, six complication slots, and an always-on screen.", "갤럭시 워치 4 이상을 위한 첫 공개 테스트 버전: 네 가지 스타일, 어두운 테마와 밝은 테마, 배터리 링 또는 일광 링, 2018년 디자인의 초침 코멧(도트 또는 그라데이션), 컴플리케이션 여섯 칸, 항상 켜짐 화면.")}</p></li></ol></section>
 <section><h2>Dot Matrix Face</h2><ol class="log"><li><span class="ver">1.4.1</span><p>{T("Heart rate now shows a number most of the time: a reading every 10 minutes while shown, the latest one from the past hour in between, updated as soon as a new reading arrives. Daylight meter in the new colours: cobalt blue night, pink sunrise.", "심박수가 대부분 숫자로 보입니다: 표시 중에는 10분마다 측정, 그 사이에는 지난 1시간의 최근 값, 새 측정값이 오면 바로 표시. 일광 게이지 새 색: 코발트 블루 밤, 분홍 일출.")}</p></li><li><span class="ver">1.4.0</span><p>{T("Dots, Scanline or Bold for the clock digits, the complications and the meter, each on its own. New complications: sunrise / sunset, time to sunrise / sunset, high, low, moon phase, tide and a second clock. All complication text short and even, centred; 2 or 3 complications with even spacing. Daylight meter as an option.", "시계 숫자, 컴플리케이션, 게이지를 각각 점, 스캔라인, 볼드로. 새 컴플리케이션: 일출·일몰, 일출·일몰까지 남은 시간, 최고·최저 기온, 달의 위상, 조수, 두 번째 시계. 컴플리케이션 글자를 짧고 고르게, 가운데 정렬. 컴플리케이션 2개 또는 3개, 고른 간격. 일광 게이지 선택 가능.")}</p></li><li><span class="ver">1.3.0</span><p>{T("Up to three complications (date, steps, heart rate, battery, temperature, weather with icon, sleep), change animation (scroll or dissolve), black or white panels, 12 / 24 hour.",
   "최대 세 개의 컴플리케이션 (날짜, 걸음 수, 심박수, 배터리, 기온, 아이콘이 있는 날씨, 수면), 바뀔 때 애니메이션 (스크롤 또는 디졸브), 검정 또는 흰색 패널, 12 / 24시간.")}</p></li></ol></section>
 '''
