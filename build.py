@@ -679,18 +679,10 @@ def galaxy_watch():
 </section>
 
 <section>
-  <p class="testnote">{T("<b>This is an early test version.</b> It runs on a real Galaxy Watch 8, but other models have not been tried yet. Apart from the photo below, the pictures on this page were drawn on a computer, so some things may look a little different. It is not on Google Play; you install it from a computer.",
-                         "<b>초기 테스트 버전입니다.</b> 실제 갤럭시 워치 8에서 작동하는 것을 확인했고, 다른 모델은 아직 확인하지 못했습니다. 아래 사진을 뺀 나머지 그림은 컴퓨터로 그린 것이라 실제와 조금 다르게 보일 수 있습니다. 구글 플레이에는 없으며 컴퓨터로 설치해야 합니다.")}</p>
+  <p class="testnote">{T("<b>This is an early test version.</b> It runs on a real Galaxy Watch 8, but other models have not been tried yet. Apart from the photo at the end, the pictures on this page were drawn on a computer, so some things may look a little different. It is not on Google Play; you install it from a computer.",
+                         "<b>초기 테스트 버전입니다.</b> 실제 갤럭시 워치 8에서 작동하는 것을 확인했고, 다른 모델은 아직 확인하지 못했습니다. 맨 아래 사진을 뺀 나머지 그림은 컴퓨터로 그린 것이라 실제와 조금 다르게 보일 수 있습니다. 구글 플레이에는 없으며 컴퓨터로 설치해야 합니다.")}</p>
   <p>{T("<b>Works on the Galaxy Watch 4 and later</b>, including the Classic, Pro, FE, and Ultra models. The watch needs the One UI 6 Watch (Wear OS 5) update or newer; check in Settings → About watch → Software information. The Galaxy Watch 3 and older can't use it.",
         "<b>갤럭시 워치 4 이상에서 사용할 수 있습니다.</b> 클래식, 프로, FE, 울트라 모델도 됩니다. One UI 6 Watch (Wear OS 5) 이상으로 업데이트되어 있어야 하며, 시계의 설정 → 워치 정보 → 소프트웨어 정보에서 확인할 수 있습니다. 갤럭시 워치 3 이하에서는 쓸 수 없습니다.")}</p>
-</section>
-
-<section>
-  <h2>{T("On a real watch", "실제 시계에서")}</h2>
-  <p>{T("A photo from the first test on a Galaxy Watch 8, cropped to the screen.", "갤럭시 워치 8에서 처음 테스트한 사진입니다. 화면만 잘라 냈습니다.")}</p>
-  <div class="shots realshots">
-    {shot(a + "real_scan.webp", T("Scanline, battery ring", "스캔라인, 배터리 링"))}
-  </div>
 </section>
 
 <section>
@@ -812,6 +804,9 @@ def galaxy_watch():
 
 <section>
   <h2>{T("Testing it? Please check", "테스트할 때 봐 주세요")}</h2>
+  <div class="testing">
+    {shot(a + "real_scan.webp", T("Running on a real Galaxy Watch 8", "실제 갤럭시 워치 8에서 실행 중"))}
+    <div>
   <ul>
     <li>{T("Do heart rate, steps, and weather show real numbers?", "심박수, 걸음 수, 날씨에 실제 값이 나오나요?")}</li>
     <li>{T("Do the setting options show pictures, not empty circles?", "설정 항목이 빈 원이 아니라 그림으로 보이나요?")}</li>
@@ -824,6 +819,8 @@ def galaxy_watch():
   <p>{T("Email me what you find, good or bad. A photo of the watch and its model name help the most.", "좋은 점이든 문제점이든 이메일로 알려 주세요. 시계 사진과 모델명을 함께 보내 주시면 가장 도움이 됩니다.")}</p>
   <p class="links"><a class="btn en" href="{mail_en}">Send feedback by email</a><a class="btn ko" lang="ko" href="{mail_ko}">이메일로 의견 보내기</a></p>
   <p class="note">yc62794@gmail.com</p>
+    </div>
+  </div>
 </section>
 '''
     return page("galaxy-watch.html", "Galaxy Watch — YC Watchfaces", body, "YC Round Watchface for the Galaxy Watch 4 and later: test version, install guide, and settings.")
