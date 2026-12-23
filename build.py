@@ -23,7 +23,7 @@ def esc(s):
 
 
 NAV = [("index.html", ("Home", "홈")), ("time-2.html", ("Time 2", "Time 2")), ("round-2.html", ("Round 2", "Round 2")), ("dot-matrix.html", ("Dot Matrix", "도트 매트릭스")), ("galaxy-watch.html", ("Galaxy Watch", "갤럭시 워치")),
-       ("how-it-works.html", ("How it works", "만든 방법")), ("changelog.html", ("Changelog", "변경 내역"))]
+       ("how-it-works.html", ("How it works", "작동 원리")), ("changelog.html", ("Changelog", "변경 내역"))]
 
 
 GOOGLE_TAG = """<!-- Google tag (gtag.js); no cookies for visitors in the EEA, UK and Switzerland -->
@@ -580,7 +580,7 @@ def how():
         for im, ver, q, a in asks)
     body = f'''
 <section class="hero small">
-  <h1>{T("How it works", "만든 방법")}</h1>
+  <h1>{T("How it works", "작동 원리")}</h1>
   <p class="lead">{T("A few of the problems behind the faces, and how they were solved.", "페이스 뒤에 있던 몇 가지 문제와 그 해결 방법.")}</p>
 </section>
 {"".join(out)}
