@@ -24,6 +24,17 @@ NAV = [("index.html", ("Home", "홈")), ("time-2.html", ("Time 2", "Time 2")), (
        ("how-it-works.html", ("How it works", "만든 방법")), ("changelog.html", ("Changelog", "변경 내역"))]
 
 
+GOOGLE_TAG = """<!-- Google tag (gtag.js); no cookies for visitors in the EEA, UK and Switzerland -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+gtag('js', new Date());
+gtag('config', 'G-DQCKEGTHSQ');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQCKEGTHSQ"></script>"""
+
+
 def page(fname, title, body, desc):
     nav = "".join(
         f'<a href="{href}"{" class=\"on\"" if href == fname else ""}>{T(*lab)}</a>' for href, lab in NAV)
@@ -31,6 +42,7 @@ def page(fname, title, body, desc):
 <html lang="en">
 <head>
 <meta charset="utf-8">
+{GOOGLE_TAG}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
