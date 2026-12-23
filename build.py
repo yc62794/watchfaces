@@ -1,4 +1,4 @@
-# Builds the YC Watchfaces site: index, time-2, round-2, how-it-works, changelog.
+# Builds the YC Watchfaces site: index, time-2, round-2, dot-matrix, galaxy-watch, how-it-works, changelog.
 # Every text is given in English and Korean; the language switch in the top bar shows one.
 #   python3 build.py   (writes the .html files next to this script)
 import html, os
@@ -9,6 +9,8 @@ STORE_DM = "https://apps.repebble.com/dot-matrix-face_2d85bc1e6d8b4e2fbb55435d"
 STORE_R2 = "https://apps.repebble.com/yc-round-2-watchface_e4878fd6a7d349a190c39779"
 PORTFOLIO = "https://yc62794.github.io/"
 VERSION = "1.15.1"
+GW_VERSION = "0.1.6"          # Galaxy Watch (Wear OS) version
+GW_APK = f"assets/download/yc-round-watchface-{GW_VERSION}.apk"
 
 
 def T(en, ko):
@@ -20,7 +22,7 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
-NAV = [("index.html", ("Home", "홈")), ("time-2.html", ("Time 2", "Time 2")), ("round-2.html", ("Round 2", "Round 2")), ("dot-matrix.html", ("Dot Matrix", "도트 매트릭스")),
+NAV = [("index.html", ("Home", "홈")), ("time-2.html", ("Time 2", "Time 2")), ("round-2.html", ("Round 2", "Round 2")), ("dot-matrix.html", ("Dot Matrix", "도트 매트릭스")), ("galaxy-watch.html", ("Galaxy Watch", "갤럭시 워치")),
        ("how-it-works.html", ("How it works", "만든 방법")), ("changelog.html", ("Changelog", "변경 내역"))]
 
 
@@ -145,6 +147,13 @@ def home():
             "InDesign으로 만든 레이아웃에서 시작한 첫 페이스. 왼쪽에 세로로 쌓은 도트 매트릭스 시간, 점으로 된 게이지, 오른쪽에 두세 개의 컴플리케이션. 여기서 만든 도트 매트릭스 글꼴을 두 새 페이스가 그대로 씁니다.")}</p>
     <p class="links"><a class="btn" href="dot-matrix.html">{T("Details", "자세히")}</a><a class="btn ghost" href="{STORE_DM}" target="_blank" rel="noopener">{T("Pebble app store ↗", "페블 앱 스토어 ↗")}</a></p>
   </article>
+</div>
+<div class="dmcard gwcard">
+  <a href="galaxy-watch.html"><img src="assets/gw/hero.webp" width="720" height="720" alt="YC Round Watchface" loading="lazy"></a>
+  <div><h2>{T("Now also for Galaxy Watch", "이제 갤럭시 워치에서도")}</h2>
+  <p class="meta">Wear OS 5+ · v{GW_VERSION} · {T("Test version", "테스트 버전")}</p>
+  <p>{T("The round face, rebuilt for Wear OS. An early test version you install from a computer.", "원형 페이스를 Wear OS용으로 다시 만들었습니다. 컴퓨터로 설치하는 초기 테스트 버전입니다.")}</p>
+  <p class="links"><a class="btn" href="galaxy-watch.html">{T("Details and install guide", "자세히 보기, 설치 방법")}</a></p></div>
 </div>
 </section>
 
@@ -569,6 +578,113 @@ def how():
 
 
 # ---------------------------------------------------------------------------------------------
+# Galaxy Watch (Wear OS): download, install guide, customizing
+def galaxy_watch():
+    a = "assets/gw/"
+    cmd = lambda c: f'<pre class="cmd"><code>{esc(c)}</code></pre>'
+    steps = [
+        (T("Get the watch ready", "시계 준비하기"),
+         "<p>" + T("On the watch, open <b>Settings → About watch → Software information</b> and tap <b>Software version</b> until it says developer mode is on. Then open <b>Settings → Developer options</b> and turn on <b>ADB debugging</b> and <b>Wireless debugging</b>. Connect the watch to the same Wi-Fi as your computer. If it keeps dropping Wi-Fi, turn off Bluetooth on the watch while you install.",
+                   "시계에서 <b>설정 → 워치 정보 → 소프트웨어 정보</b>로 들어가 개발자 모드가 켜졌다는 안내가 나올 때까지 <b>소프트웨어 버전</b>을 여러 번 누르세요. 그다음 <b>설정 → 개발자 옵션</b>에서 <b>ADB 디버깅</b>과 <b>무선 디버깅</b>을 켜세요. 시계를 컴퓨터와 같은 Wi-Fi에 연결하세요. Wi-Fi가 자꾸 끊기면 설치하는 동안 시계의 블루투스를 꺼 두세요.") + "</p>"),
+        (T("Get the computer ready", "컴퓨터 준비하기"),
+         "<p>" + T(f'Download <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">SDK Platform-Tools ↗</a> from Google and unzip it. Download the <a href="{GW_APK}" download>watch face APK</a> and move it into the same <b>platform-tools</b> folder. Open a terminal in that folder: on Windows, right-click inside the folder and choose <b>Open in Terminal</b>.',
+                   f'구글의 <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">SDK Platform-Tools ↗</a>를 받아 압축을 푸세요. <a href="{GW_APK}" download>워치페이스 APK</a>를 받아 같은 <b>platform-tools</b> 폴더로 옮기세요. 그 폴더에서 터미널을 여세요. Windows에서는 폴더 안을 마우스 오른쪽 버튼으로 누르고 <b>터미널에서 열기</b>를 고르면 됩니다.') + "</p>"),
+        (T("Pair", "페어링하기"),
+         "<p>" + T("On the watch, open <b>Wireless debugging → Pair new device</b>. Type the address it shows, then the 6-digit code when asked.",
+                   "시계에서 <b>무선 디버깅 → 새 기기 등록</b>을 여세요. 화면에 나온 주소를 입력하고, 물어보면 6자리 코드를 입력하세요.") + "</p>" + cmd("./adb pair 192.168.0.10:37123")),
+        (T("Connect", "연결하기"),
+         "<p>" + T("Go back to the main <b>Wireless debugging</b> screen. It shows a second address with a <b>different number after the colon</b>. Use that one here.",
+                   "<b>무선 디버깅</b> 첫 화면으로 돌아가세요. <b>콜론 뒤 숫자가 다른</b> 주소가 하나 더 있습니다. 여기서는 그 주소를 쓰세요.") + "</p>" + cmd("./adb connect 192.168.0.10:41567")),
+        (T("Install", "설치하기"),
+         "<p>" + T("It should answer <b>Success</b>.", "<b>Success</b>가 나오면 설치된 것입니다.") + "</p>" + cmd(f"./adb install yc-round-watchface-{GW_VERSION}.apk")),
+        (T("Put it on", "적용하기"),
+         "<p>" + T("Long-press the current watch face, swipe to the end, and add <b>YC Round Watchface</b>. Then turn <b>ADB debugging</b> and <b>Wireless debugging</b> back off.",
+                   "지금 쓰는 워치페이스를 길게 누르고 끝까지 넘겨 <b>YC Round Watchface</b>를 추가하세요. 그다음 <b>ADB 디버깅</b>과 <b>무선 디버깅</b>을 다시 끄세요.") + "</p>"),
+    ]
+    from urllib.parse import quote
+    mail = lambda sub, text: esc(f"mailto:yc62794@gmail.com?subject={quote(sub)}&body={quote(text)}")
+    mail_en = mail(f"Galaxy Watch face {GW_VERSION} feedback", "Watch model:\r\nWear OS / One UI Watch version:\r\n\r\nWhat I noticed:\r\n\r\n(Please attach a photo if you can.)")
+    mail_ko = mail(f"갤럭시 워치페이스 {GW_VERSION} 의견", "시계 모델:\r\nWear OS / One UI Watch 버전:\r\n\r\n의견:\r\n\r\n(가능하면 사진을 첨부해 주세요.)")
+    step_html = "".join(f'<li><h3>{h}</h3>{b}</li>' for h, b in steps)
+    body = f'''
+<section class="facehead gwhead">
+  <img class="gwscreen" src="{a}hero.webp" width="720" height="720" alt="YC Round Watchface">
+  <div>
+    <h1>{T("YC Round Watchface for Galaxy Watch", "갤럭시 워치용 YC Round Watchface")}</h1>
+    <p class="meta">Wear OS 5+ · v{GW_VERSION} · {T("Test version", "테스트 버전")}</p>
+    <p>{T("The YC Round 2 face, rebuilt for Galaxy Watch. The corners go back to the 2018 smartwatch design: heart rate, steps, weather, and date.",
+          "YC Round 2 페이스를 갤럭시 워치에 맞게 다시 만들었습니다. 네 모서리는 2018년 스마트워치 디자인대로 심박수, 걸음 수, 날씨, 날짜입니다.")}</p>
+    <p class="links"><a class="btn" href="{GW_APK}" download>{T("Download APK (0.2 MB)", "APK 받기 (0.2 MB)")}</a><a class="btn ghost" href="#install">{T("How to install", "설치 방법")}</a></p>
+  </div>
+</section>
+
+<section>
+  <p class="testnote">{T("<b>This is an early test version.</b> It has not been tried on a real watch yet, and the pictures on this page were drawn on a computer, so some things may look or work differently. It is not on Google Play; you install it from a computer.",
+                         "<b>초기 테스트 버전입니다.</b> 아직 실제 시계에서 확인하지 못했고, 이 페이지의 그림은 컴퓨터로 그린 것이라 실제와 다르게 보이거나 작동할 수 있습니다. 구글 플레이에는 없으며 컴퓨터로 설치해야 합니다.")}</p>
+  <p>{T("For watches with Wear OS 5 (One UI 6 Watch) or later, such as the Galaxy Watch 8. The Galaxy Watch 3 and older run Tizen and can't use it. You can check yours in Settings → About watch → Software information.",
+        "갤럭시 워치 8처럼 Wear OS 5 (One UI 6 Watch) 이상인 시계용입니다. 갤럭시 워치 3 이하는 타이젠이라 쓸 수 없습니다. 시계의 설정 → 워치 정보 → 소프트웨어 정보에서 확인하세요.")}</p>
+</section>
+
+<section>
+  <h2>{T("Looks", "스타일")}</h2>
+  <div class="shots">
+    {shot(a + "hero.webp", T("Scanline (default)", "스캔라인 (기본)"))}
+    {shot(a + "dots.webp", T("Dots", "점"))}
+    {shot(a + "bold.webp", T("Bold", "볼드"))}
+    {shot(a + "round.webp", T("Rounded", "라운드"))}
+    {shot(a + "light.webp", T("Light theme", "밝은 테마"))}
+    {shot(a + "amber.webp", T("Coloured clock", "색을 넣은 시계"))}
+    {shot(a + "daylight.webp", T("Daylight ring", "일광 링"))}
+    {shot(a + "slots.webp", T("Other complications", "다른 컴플리케이션"))}
+    {shot(a + "event.webp", T("Next calendar event", "다음 일정"))}
+    {shot(a + "ambient.webp", T("Always-on", "항상 켜짐 화면"))}
+  </div>
+</section>
+
+<section id="install">
+  <h2>{T("Install", "설치 방법")}</h2>
+  <p>{T("You need a Windows, Mac, or Linux computer. An APK for a watch can't be installed by tapping it on the phone. The addresses below are examples; use the ones your watch shows.",
+        "Windows, Mac, 또는 Linux 컴퓨터가 필요합니다. 시계용 APK는 휴대폰에서 눌러서 설치할 수 없습니다. 아래 주소는 예시이니 시계에 나오는 주소를 쓰세요.")}</p>
+  <ol class="steps">{step_html}</ol>
+  <p class="note">{T("To update later, download the new APK and repeat steps 1 to 5. Your watch may not need pairing again.",
+                     "나중에 업데이트할 때는 새 APK를 받아 1~5단계를 다시 하세요. 페어링은 다시 하지 않아도 될 수 있습니다.")}</p>
+</section>
+
+<section>
+  <h2>{T("Customize", "꾸미기")}</h2>
+  <p>{T("Long-press the watch face and tap <b>Customize</b>. Swipe sideways to move between the settings.",
+        "워치페이스를 길게 누르고 <b>꾸미기</b>를 누르세요. 옆으로 넘기면 다음 설정으로 이동합니다.")}</p>
+  <ul>
+    <li>{T("<b>Look</b> — Scanline, Dots, Bold, or Rounded.", "<b>스타일</b> — 스캔라인, 점, 볼드, 라운드.")}</li>
+    <li>{T("<b>Theme and clock color</b> — dark or light, with a plain or coloured clock.", "<b>테마 및 시계 색상</b> — 어두운 테마 또는 밝은 테마, 기본색 또는 색을 넣은 시계.")}</li>
+    <li>{T("<b>Seconds comet</b> — gliding, every second, or off.", "<b>초 표시</b> — 부드럽게, 1초마다, 끄기.")}</li>
+    <li>{T("<b>Comet style</b> — match the look (dots for Scanline and Dots, a smooth gradient for Bold and Rounded), or always one of the two.", "<b>코멧 모양</b> — 스타일에 맞춤 (스캔라인과 점은 도트, 볼드와 라운드는 그라데이션), 또는 둘 중 하나로 고정.")}</li>
+    <li>{T("<b>Ring</b> — the battery, or the day as a 24-hour dial with noon at the top: golden day, blue night, pink sunrise, and orange sunset.", "<b>바깥 링</b> — 배터리, 또는 정오가 맨 위인 24시간 다이얼. 낮은 금색, 밤은 파란색, 일출은 분홍색, 일몰은 주황색.")}</li>
+    <li>{T("<b>City for sunrise and sunset</b> — Auto uses the middle of your time zone, so it can be off by a few minutes in Korea and by more in large time zones. Pick the nearest city for better times.", "<b>일출·일몰 도시</b> — 자동은 시간대의 가운데쯤을 기준으로 하므로 한국에서는 몇 분, 넓은 시간대에서는 그보다 더 차이 날 수 있습니다. 가까운 도시를 고르면 더 정확합니다.")}</li>
+    <li>{T("<b>Built-in</b> — each corner can show my heart rate, steps, weather, or date, or stay blank. The rows above and below the time can show the battery, weather, or date, or stay blank.", "<b>기본 정보</b> — 네 모서리마다 심박수, 걸음 수, 날씨, 날짜 중 하나를 넣거나 비울 수 있습니다. 시간 위아래 줄에는 배터리, 날씨, 날짜 중 하나를 넣거나 비울 수 있습니다.")}</li>
+    <li>{T("<b>Complications</b> — tap a corner, or the top or bottom row, and pick anything your watch offers, such as sunrise / sunset, world clock, or your next calendar event. It covers the built-in one; set it back to empty to see that again.", "<b>컴플리케이션</b> — 모서리나 위아래 줄을 누르고 일출·일몰, 세계 시계, 다음 일정 등 시계가 제공하는 것 중에서 고르세요. 고른 것이 기본 정보를 덮으며, 다시 비우면 기본 정보가 나옵니다.")}</li>
+  </ul>
+</section>
+
+<section>
+  <h2>{T("Testing it? Please check", "테스트할 때 봐 주세요")}</h2>
+  <ul>
+    <li>{T("Do heart rate, steps, and weather show real numbers?", "심박수, 걸음 수, 날씨에 실제 값이 나오나요?")}</li>
+    <li>{T("Is all the text centred, with nothing cut off or overlapping?", "글자가 모두 가운데에 있고, 잘리거나 겹치는 곳은 없나요?")}</li>
+    <li>{T("Do all four looks and the light theme work?", "네 가지 스타일과 밝은 테마가 모두 되나요?")}</li>
+    <li>{T("With the ring set to Daylight, do sunrise and sunset look right for where you are?", "바깥 링을 일광으로 바꾸면 지금 있는 곳의 일출·일몰과 맞나요?")}</li>
+    <li>{T("Can you change a corner, and set it back to empty? Does the bottom row show your next calendar event when you pick it?", "모서리를 바꾸고 다시 비울 수 있나요? 아래쪽 줄에 다음 일정을 고르면 제대로 나오나요?")}</li>
+    <li>{T("Does the always-on screen show just the dimmed time, ring, and hour dot?", "항상 켜짐 화면에 어두운 시간, 링, 시 점만 나오나요?")}</li>
+  </ul>
+  <p>{T("Email me what you find, good or bad. A photo of the watch and its model name help the most.", "좋은 점이든 문제점이든 이메일로 알려 주세요. 시계 사진과 모델명을 함께 보내 주시면 가장 도움이 됩니다.")}</p>
+  <p class="links"><a class="btn en" href="{mail_en}">Send feedback by email</a><a class="btn ko" lang="ko" href="{mail_ko}">이메일로 의견 보내기</a></p>
+  <p class="note">yc62794@gmail.com</p>
+</section>
+'''
+    return page("galaxy-watch.html", "Galaxy Watch — YC Watchfaces", body, "YC Round Watchface for Galaxy Watch (Wear OS 5 or later): test version, install guide, and settings.")
+
+
+# ---------------------------------------------------------------------------------------------
 # Changelog
 def changelog():
     rows = [
@@ -604,6 +720,7 @@ def changelog():
   <p class="lead">{T("The two YC faces are updated together with the same version numbers.", "두 YC 페이스는 같은 버전 번호로 함께 업데이트됩니다.")}</p>
 </section>
 <section><h2>YC Time 2 &amp; YC Round 2</h2><ol class="log">{li}</ol></section>
+<section><h2>{T("Galaxy Watch", "갤럭시 워치")}</h2><ol class="log"><li><span class="ver">0.1.6</span><p>{T("First public test version, for Wear OS 5 or later: four looks, dark and light themes, battery or daylight ring, the 2018 design's seconds comet in dots or as a gradient, six complication slots, and an always-on screen.", "Wear OS 5 이상을 위한 첫 공개 테스트 버전: 네 가지 스타일, 어두운 테마와 밝은 테마, 배터리 링 또는 일광 링, 2018년 디자인의 초침 코멧(도트 또는 그라데이션), 컴플리케이션 여섯 칸, 항상 켜짐 화면.")}</p></li></ol></section>
 <section><h2>Dot Matrix Face</h2><ol class="log"><li><span class="ver">1.4.1</span><p>{T("Heart rate now shows a number most of the time: a reading every 10 minutes while shown, the latest one from the past hour in between, updated as soon as a new reading arrives. Daylight meter in the new colours: cobalt blue night, pink sunrise.", "심박수가 대부분 숫자로 보입니다: 표시 중에는 10분마다 측정, 그 사이에는 지난 1시간의 최근 값, 새 측정값이 오면 바로 표시. 일광 게이지 새 색: 코발트 블루 밤, 분홍 일출.")}</p></li><li><span class="ver">1.4.0</span><p>{T("Dots, Scanline or Bold for the clock digits, the complications and the meter, each on its own. New complications: sunrise / sunset, time to sunrise / sunset, high, low, moon phase, tide and a second clock. All complication text short and even, centred; 2 or 3 complications with even spacing. Daylight meter as an option.", "시계 숫자, 컴플리케이션, 게이지를 각각 점, 스캔라인, 볼드로. 새 컴플리케이션: 일출·일몰, 일출·일몰까지 남은 시간, 최고·최저 기온, 달의 위상, 조수, 두 번째 시계. 컴플리케이션 글자를 짧고 고르게, 가운데 정렬. 컴플리케이션 2개 또는 3개, 고른 간격. 일광 게이지 선택 가능.")}</p></li><li><span class="ver">1.3.0</span><p>{T("Up to three complications (date, steps, heart rate, battery, temperature, weather with icon, sleep), change animation (scroll or dissolve), black or white panels, 12 / 24 hour.",
   "최대 세 개의 컴플리케이션 (날짜, 걸음 수, 심박수, 배터리, 기온, 아이콘이 있는 날씨, 수면), 바뀔 때 애니메이션 (스크롤 또는 디졸브), 검정 또는 흰색 패널, 12 / 24시간.")}</p></li></ol></section>
 '''
@@ -612,7 +729,7 @@ def changelog():
 
 if __name__ == "__main__":
     for name, text in [("index.html", home()), ("time-2.html", face_page("t2")), ("round-2.html", face_page("r2")),
-                       ("dot-matrix.html", dot_matrix()), ("how-it-works.html", how()), ("changelog.html", changelog())]:
+                       ("dot-matrix.html", dot_matrix()), ("galaxy-watch.html", galaxy_watch()), ("how-it-works.html", how()), ("changelog.html", changelog())]:
         with open(os.path.join(HERE, name), "w", encoding="utf-8") as f:
             f.write(text)
         print("wrote", name)

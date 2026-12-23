@@ -8,3 +8,5 @@ Live at https://yc62794.github.io/watchfaces/
 - Watch screens in `assets/t2`, `assets/r2` and `assets/dm` are drawn by the watchfaces' own code (v1.13.0).
 - Galmuri pixel font by quiple, SIL Open Font License (`assets/fonts/Galmuri-OFL.md`).
 - Titles use the watch clock's own dot font: `tools/make_webfont.py` turns `tools/bdf/pixelfont_3d_21x11_bold.bdf` (PixelFonts by mcer12, MIT) into `assets/fonts/YCDot-{Dots,Scanline,Bold}.woff2`, drawn the way the watch draws its clock cells.
+
+- `galaxy-watch.html` covers the Galaxy Watch (Wear OS) version. Its APK is in `assets/download`; for a new one, add the file and change `GW_VERSION` in `build.py`. Its pictures in `assets/gw` are computer renders. Never put the signing key in this repo.

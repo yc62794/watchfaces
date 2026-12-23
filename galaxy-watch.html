@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js); no cookies for visitors in the EEA, UK and Switzerland -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+gtag('js', new Date());
+gtag('config', 'G-DQCKEGTHSQ');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQCKEGTHSQ"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galaxy Watch — YC Watchfaces</title>
+<meta name="description" content="YC Round Watchface for Galaxy Watch (Wear OS 5 or later): test version, install guide, and settings.">
+<meta property="og:title" content="Galaxy Watch — YC Watchfaces">
+<meta property="og:description" content="YC Round Watchface for Galaxy Watch (Wear OS 5 or later): test version, install guide, and settings.">
+<meta property="og:image" content="assets/banner-t2.png">
+<link rel="icon" type="image/png" href="assets/favicon.png?v=2">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preload" href="assets/fonts/YCDot-Scanline.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>try{var l=localStorage.getItem("yc-wf-lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");document.documentElement.dataset.lang=l;}catch(e){document.documentElement.dataset.lang="en";}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">YC <b>Watchfaces</b></a>
+  <nav><a href="index.html"><span class="en">Home</span><span class="ko" lang="ko">홈</span></a><a href="time-2.html"><span class="en">Time 2</span><span class="ko" lang="ko">Time 2</span></a><a href="round-2.html"><span class="en">Round 2</span><span class="ko" lang="ko">Round 2</span></a><a href="dot-matrix.html"><span class="en">Dot Matrix</span><span class="ko" lang="ko">도트 매트릭스</span></a><a href="galaxy-watch.html" class="on"><span class="en">Galaxy Watch</span><span class="ko" lang="ko">갤럭시 워치</span></a><a href="how-it-works.html"><span class="en">How it works</span><span class="ko" lang="ko">만든 방법</span></a><a href="changelog.html"><span class="en">Changelog</span><span class="ko" lang="ko">변경 내역</span></a></nav>
+  <button class="lang" type="button" aria-label="Language / 언어"><span class="en">한국어</span><span class="ko" lang="ko">English</span></button>
+</header>
+<main>
+
+<section class="facehead gwhead">
+  <img class="gwscreen" src="assets/gw/hero.webp" width="720" height="720" alt="YC Round Watchface">
+  <div>
+    <h1><span class="en">YC Round Watchface for Galaxy Watch</span><span class="ko" lang="ko">갤럭시 워치용 YC Round Watchface</span></h1>
+    <p class="meta">Wear OS 5+ · v0.1.6 · <span class="en">Test version</span><span class="ko" lang="ko">테스트 버전</span></p>
+    <p><span class="en">The YC Round 2 face, rebuilt for Galaxy Watch. The corners go back to the 2018 smartwatch design: heart rate, steps, weather, and date.</span><span class="ko" lang="ko">YC Round 2 페이스를 갤럭시 워치에 맞게 다시 만들었습니다. 네 모서리는 2018년 스마트워치 디자인대로 심박수, 걸음 수, 날씨, 날짜입니다.</span></p>
+    <p class="links"><a class="btn" href="assets/download/yc-round-watchface-0.1.6.apk" download><span class="en">Download APK (0.2 MB)</span><span class="ko" lang="ko">APK 받기 (0.2 MB)</span></a><a class="btn ghost" href="#install"><span class="en">How to install</span><span class="ko" lang="ko">설치 방법</span></a></p>
+  </div>
+</section>
+
+<section>
+  <p class="testnote"><span class="en"><b>This is an early test version.</b> It has not been tried on a real watch yet, and the pictures on this page were drawn on a computer, so some things may look or work differently. It is not on Google Play; you install it from a computer.</span><span class="ko" lang="ko"><b>초기 테스트 버전입니다.</b> 아직 실제 시계에서 확인하지 못했고, 이 페이지의 그림은 컴퓨터로 그린 것이라 실제와 다르게 보이거나 작동할 수 있습니다. 구글 플레이에는 없으며 컴퓨터로 설치해야 합니다.</span></p>
+  <p><span class="en">For watches with Wear OS 5 (One UI 6 Watch) or later, such as the Galaxy Watch 8. The Galaxy Watch 3 and older run Tizen and can't use it. You can check yours in Settings → About watch → Software information.</span><span class="ko" lang="ko">갤럭시 워치 8처럼 Wear OS 5 (One UI 6 Watch) 이상인 시계용입니다. 갤럭시 워치 3 이하는 타이젠이라 쓸 수 없습니다. 시계의 설정 → 워치 정보 → 소프트웨어 정보에서 확인하세요.</span></p>
+</section>
+
+<section>
+  <h2><span class="en">Looks</span><span class="ko" lang="ko">스타일</span></h2>
+  <div class="shots">
+    <figure class="shot"><img src="assets/gw/hero.webp" alt="" loading="lazy"><figcaption><span class="en">Scanline (default)</span><span class="ko" lang="ko">스캔라인 (기본)</span></figcaption></figure>
+    <figure class="shot"><img src="assets/gw/dots.webp" alt="" loading="lazy"><figcaption><span class="en">Dots</span><span class="ko" lang="ko">점</span></figcaption></figure>
+    <figure class="shot"><img src="assets/gw/bold.webp" alt="" loading="lazy"><figcaption><span class="en">Bold</span><span class="ko" lang="ko">볼드</span></figcaption></figure>
+    <figure class="shot"><img src="assets/gw/round.webp" alt="" loading="lazy"><figcaption><span class="en">Rounded</span><span class="ko" lang="ko">라운드</span></figcaption></figure>
+    <figure class="shot"><img src="assets/gw/light.webp" alt="" loading="lazy"><figcaption><span class="en">Light theme</span><span class="ko" lang="ko">밝은 테마</span></figcaption></figure>
+    <figure class="shot"><img src="assets/gw/amber.webp" alt="" loading="lazy"><figcaption><span class="en">Coloured clock</span><span class="ko" lang="ko">색을 넣은 시계</span></figcaption></figure>
+    <figure class="shot"><img src="assets/gw/daylight.webp" alt="" loading="lazy"><figcaption><span class="en">Daylight ring</span><span class="ko" lang="ko">일광 링</span></figcaption></figure>
+    <figure class="shot"><img src="assets/gw/slots.webp" alt="" loading="lazy"><figcaption><span class="en">Other complications</span><span class="ko" lang="ko">다른 컴플리케이션</span></figcaption></figure>
+    <figure class="shot"><img src="assets/gw/event.webp" alt="" loading="lazy"><figcaption><span class="en">Next calendar event</span><span class="ko" lang="ko">다음 일정</span></figcaption></figure>
+    <figure class="shot"><img src="assets/gw/ambient.webp" alt="" loading="lazy"><figcaption><span class="en">Always-on</span><span class="ko" lang="ko">항상 켜짐 화면</span></figcaption></figure>
+  </div>
+</section>
+
+<section id="install">
+  <h2><span class="en">Install</span><span class="ko" lang="ko">설치 방법</span></h2>
+  <p><span class="en">You need a Windows, Mac, or Linux computer. An APK for a watch can't be installed by tapping it on the phone. The addresses below are examples; use the ones your watch shows.</span><span class="ko" lang="ko">Windows, Mac, 또는 Linux 컴퓨터가 필요합니다. 시계용 APK는 휴대폰에서 눌러서 설치할 수 없습니다. 아래 주소는 예시이니 시계에 나오는 주소를 쓰세요.</span></p>
+  <ol class="steps"><li><h3><span class="en">Get the watch ready</span><span class="ko" lang="ko">시계 준비하기</span></h3><p><span class="en">On the watch, open <b>Settings → About watch → Software information</b> and tap <b>Software version</b> until it says developer mode is on. Then open <b>Settings → Developer options</b> and turn on <b>ADB debugging</b> and <b>Wireless debugging</b>. Connect the watch to the same Wi-Fi as your computer. If it keeps dropping Wi-Fi, turn off Bluetooth on the watch while you install.</span><span class="ko" lang="ko">시계에서 <b>설정 → 워치 정보 → 소프트웨어 정보</b>로 들어가 개발자 모드가 켜졌다는 안내가 나올 때까지 <b>소프트웨어 버전</b>을 여러 번 누르세요. 그다음 <b>설정 → 개발자 옵션</b>에서 <b>ADB 디버깅</b>과 <b>무선 디버깅</b>을 켜세요. 시계를 컴퓨터와 같은 Wi-Fi에 연결하세요. Wi-Fi가 자꾸 끊기면 설치하는 동안 시계의 블루투스를 꺼 두세요.</span></p></li><li><h3><span class="en">Get the computer ready</span><span class="ko" lang="ko">컴퓨터 준비하기</span></h3><p><span class="en">Download <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">SDK Platform-Tools ↗</a> from Google and unzip it. Download the <a href="assets/download/yc-round-watchface-0.1.6.apk" download>watch face APK</a> and move it into the same <b>platform-tools</b> folder. Open a terminal in that folder: on Windows, right-click inside the folder and choose <b>Open in Terminal</b>.</span><span class="ko" lang="ko">구글의 <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">SDK Platform-Tools ↗</a>를 받아 압축을 푸세요. <a href="assets/download/yc-round-watchface-0.1.6.apk" download>워치페이스 APK</a>를 받아 같은 <b>platform-tools</b> 폴더로 옮기세요. 그 폴더에서 터미널을 여세요. Windows에서는 폴더 안을 마우스 오른쪽 버튼으로 누르고 <b>터미널에서 열기</b>를 고르면 됩니다.</span></p></li><li><h3><span class="en">Pair</span><span class="ko" lang="ko">페어링하기</span></h3><p><span class="en">On the watch, open <b>Wireless debugging → Pair new device</b>. Type the address it shows, then the 6-digit code when asked.</span><span class="ko" lang="ko">시계에서 <b>무선 디버깅 → 새 기기 등록</b>을 여세요. 화면에 나온 주소를 입력하고, 물어보면 6자리 코드를 입력하세요.</span></p><pre class="cmd"><code>./adb pair 192.168.0.10:37123</code></pre></li><li><h3><span class="en">Connect</span><span class="ko" lang="ko">연결하기</span></h3><p><span class="en">Go back to the main <b>Wireless debugging</b> screen. It shows a second address with a <b>different number after the colon</b>. Use that one here.</span><span class="ko" lang="ko"><b>무선 디버깅</b> 첫 화면으로 돌아가세요. <b>콜론 뒤 숫자가 다른</b> 주소가 하나 더 있습니다. 여기서는 그 주소를 쓰세요.</span></p><pre class="cmd"><code>./adb connect 192.168.0.10:41567</code></pre></li><li><h3><span class="en">Install</span><span class="ko" lang="ko">설치하기</span></h3><p><span class="en">It should answer <b>Success</b>.</span><span class="ko" lang="ko"><b>Success</b>가 나오면 설치된 것입니다.</span></p><pre class="cmd"><code>./adb install yc-round-watchface-0.1.6.apk</code></pre></li><li><h3><span class="en">Put it on</span><span class="ko" lang="ko">적용하기</span></h3><p><span class="en">Long-press the current watch face, swipe to the end, and add <b>YC Round Watchface</b>. Then turn <b>ADB debugging</b> and <b>Wireless debugging</b> back off.</span><span class="ko" lang="ko">지금 쓰는 워치페이스를 길게 누르고 끝까지 넘겨 <b>YC Round Watchface</b>를 추가하세요. 그다음 <b>ADB 디버깅</b>과 <b>무선 디버깅</b>을 다시 끄세요.</span></p></li></ol>
+  <p class="note"><span class="en">To update later, download the new APK and repeat steps 1 to 5. Your watch may not need pairing again.</span><span class="ko" lang="ko">나중에 업데이트할 때는 새 APK를 받아 1~5단계를 다시 하세요. 페어링은 다시 하지 않아도 될 수 있습니다.</span></p>
+</section>
+
+<section>
+  <h2><span class="en">Customize</span><span class="ko" lang="ko">꾸미기</span></h2>
+  <p><span class="en">Long-press the watch face and tap <b>Customize</b>. Swipe sideways to move between the settings.</span><span class="ko" lang="ko">워치페이스를 길게 누르고 <b>꾸미기</b>를 누르세요. 옆으로 넘기면 다음 설정으로 이동합니다.</span></p>
+  <ul>
+    <li><span class="en"><b>Look</b> — Scanline, Dots, Bold, or Rounded.</span><span class="ko" lang="ko"><b>스타일</b> — 스캔라인, 점, 볼드, 라운드.</span></li>
+    <li><span class="en"><b>Theme and clock color</b> — dark or light, with a plain or coloured clock.</span><span class="ko" lang="ko"><b>테마 및 시계 색상</b> — 어두운 테마 또는 밝은 테마, 기본색 또는 색을 넣은 시계.</span></li>
+    <li><span class="en"><b>Seconds comet</b> — gliding, every second, or off.</span><span class="ko" lang="ko"><b>초 표시</b> — 부드럽게, 1초마다, 끄기.</span></li>
+    <li><span class="en"><b>Comet style</b> — match the look (dots for Scanline and Dots, a smooth gradient for Bold and Rounded), or always one of the two.</span><span class="ko" lang="ko"><b>코멧 모양</b> — 스타일에 맞춤 (스캔라인과 점은 도트, 볼드와 라운드는 그라데이션), 또는 둘 중 하나로 고정.</span></li>
+    <li><span class="en"><b>Ring</b> — the battery, or the day as a 24-hour dial with noon at the top: golden day, blue night, pink sunrise, and orange sunset.</span><span class="ko" lang="ko"><b>바깥 링</b> — 배터리, 또는 정오가 맨 위인 24시간 다이얼. 낮은 금색, 밤은 파란색, 일출은 분홍색, 일몰은 주황색.</span></li>
+    <li><span class="en"><b>City for sunrise and sunset</b> — Auto uses the middle of your time zone, so it can be off by a few minutes in Korea and by more in large time zones. Pick the nearest city for better times.</span><span class="ko" lang="ko"><b>일출·일몰 도시</b> — 자동은 시간대의 가운데쯤을 기준으로 하므로 한국에서는 몇 분, 넓은 시간대에서는 그보다 더 차이 날 수 있습니다. 가까운 도시를 고르면 더 정확합니다.</span></li>
+    <li><span class="en"><b>Built-in</b> — each corner can show my heart rate, steps, weather, or date, or stay blank. The rows above and below the time can show the battery, weather, or date, or stay blank.</span><span class="ko" lang="ko"><b>기본 정보</b> — 네 모서리마다 심박수, 걸음 수, 날씨, 날짜 중 하나를 넣거나 비울 수 있습니다. 시간 위아래 줄에는 배터리, 날씨, 날짜 중 하나를 넣거나 비울 수 있습니다.</span></li>
+    <li><span class="en"><b>Complications</b> — tap a corner, or the top or bottom row, and pick anything your watch offers, such as sunrise / sunset, world clock, or your next calendar event. It covers the built-in one; set it back to empty to see that again.</span><span class="ko" lang="ko"><b>컴플리케이션</b> — 모서리나 위아래 줄을 누르고 일출·일몰, 세계 시계, 다음 일정 등 시계가 제공하는 것 중에서 고르세요. 고른 것이 기본 정보를 덮으며, 다시 비우면 기본 정보가 나옵니다.</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="en">Testing it? Please check</span><span class="ko" lang="ko">테스트할 때 봐 주세요</span></h2>
+  <ul>
+    <li><span class="en">Do heart rate, steps, and weather show real numbers?</span><span class="ko" lang="ko">심박수, 걸음 수, 날씨에 실제 값이 나오나요?</span></li>
+    <li><span class="en">Is all the text centred, with nothing cut off or overlapping?</span><span class="ko" lang="ko">글자가 모두 가운데에 있고, 잘리거나 겹치는 곳은 없나요?</span></li>
+    <li><span class="en">Do all four looks and the light theme work?</span><span class="ko" lang="ko">네 가지 스타일과 밝은 테마가 모두 되나요?</span></li>
+    <li><span class="en">With the ring set to Daylight, do sunrise and sunset look right for where you are?</span><span class="ko" lang="ko">바깥 링을 일광으로 바꾸면 지금 있는 곳의 일출·일몰과 맞나요?</span></li>
+    <li><span class="en">Can you change a corner, and set it back to empty? Does the bottom row show your next calendar event when you pick it?</span><span class="ko" lang="ko">모서리를 바꾸고 다시 비울 수 있나요? 아래쪽 줄에 다음 일정을 고르면 제대로 나오나요?</span></li>
+    <li><span class="en">Does the always-on screen show just the dimmed time, ring, and hour dot?</span><span class="ko" lang="ko">항상 켜짐 화면에 어두운 시간, 링, 시 점만 나오나요?</span></li>
+  </ul>
+  <p><span class="en">Email me what you find, good or bad. A photo of the watch and its model name help the most.</span><span class="ko" lang="ko">좋은 점이든 문제점이든 이메일로 알려 주세요. 시계 사진과 모델명을 함께 보내 주시면 가장 도움이 됩니다.</span></p>
+  <p class="links"><a class="btn en" href="mailto:yc62794@gmail.com?subject=Galaxy%20Watch%20face%200.1.6%20feedback&amp;body=Watch%20model%3A%0D%0AWear%20OS%20/%20One%20UI%20Watch%20version%3A%0D%0A%0D%0AWhat%20I%20noticed%3A%0D%0A%0D%0A%28Please%20attach%20a%20photo%20if%20you%20can.%29">Send feedback by email</a><a class="btn ko" lang="ko" href="mailto:yc62794@gmail.com?subject=%EA%B0%A4%EB%9F%AD%EC%8B%9C%20%EC%9B%8C%EC%B9%98%ED%8E%98%EC%9D%B4%EC%8A%A4%200.1.6%20%EC%9D%98%EA%B2%AC&amp;body=%EC%8B%9C%EA%B3%84%20%EB%AA%A8%EB%8D%B8%3A%0D%0AWear%20OS%20/%20One%20UI%20Watch%20%EB%B2%84%EC%A0%84%3A%0D%0A%0D%0A%EC%9D%98%EA%B2%AC%3A%0D%0A%0D%0A%28%EA%B0%80%EB%8A%A5%ED%95%98%EB%A9%B4%20%EC%82%AC%EC%A7%84%EC%9D%84%20%EC%B2%A8%EB%B6%80%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.%29">이메일로 의견 보내기</a></p>
+  <p class="note">yc62794@gmail.com</p>
+</section>
+
+</main>
+<footer>
+  <p><span class="en">Designed by Ye-Chan Jeoung. Code written with an AI coding assistant (Claude) from his designs and specs.</span><span class="ko" lang="ko">디자인 정예찬. 코드는 그의 디자인과 사양을 바탕으로 AI 코딩 도우미(Claude)가 작성했습니다.</span></p>
+  <p><span class="en">Fonts: PixelFonts by mcer12 (MIT; the clock font, also the titles on this site), NanumSquareRound by Naver, Galmuri by quiple (SIL OFL). Weather, sunrise / sunset and tide: Open-Meteo.</span><span class="ko" lang="ko">글꼴: PixelFonts (mcer12, MIT, 시계 숫자이자 이 사이트의 제목), 나눔스퀘어라운드 (네이버), 갈무리 (quiple, SIL OFL). 날씨, 일출·일몰, 조석: Open-Meteo.</span></p>
+  <p><a href="https://yc62794.github.io/"><span class="en">Ye-Chan Jeoung — portfolio ↗</span><span class="ko" lang="ko">정예찬 포트폴리오 ↗</span></a></p>
+</footer>
+<script src="site.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4e5f0f21d9114865952fa65a0bcf9203"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
