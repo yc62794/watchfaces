@@ -617,8 +617,8 @@ def galaxy_watch():
   <div>
     <h1>{T("YC Round Watchface for Galaxy Watch", "갤럭시 워치용 YC Round Watchface")}</h1>
     <p class="meta">{T("Galaxy Watch 4 and later", "갤럭시 워치 4 이상")} · v{GW_VERSION} · {T("Test version", "테스트 버전")}</p>
-    <p>{T("The YC Round 2 face, rebuilt for Galaxy Watch. The corners go back to the 2018 smartwatch design: heart rate, steps, weather, and date.",
-          "YC Round 2 페이스를 갤럭시 워치에 맞게 다시 만들었습니다. 네 모서리는 2018년 스마트워치 디자인대로 심박수, 걸음 수, 날씨, 날짜입니다.")}</p>
+    <p>{T("The YC Round 2 face, rebuilt for Galaxy Watch. The four complications go back to the 2018 smartwatch design: heart rate, steps, weather, and date.",
+          "YC Round 2 페이스를 갤럭시 워치에 맞게 다시 만들었습니다. 네 컴플리케이션은 2018년 스마트워치 디자인대로 심박수, 걸음 수, 날씨, 날짜입니다.")}</p>
     <p class="links"><a class="btn" href="{GW_APK}" download>{T("Download APK (0.2 MB)", "APK 받기 (0.2 MB)")}</a><a class="btn ghost" href="#install">{T("How to install", "설치 방법")}</a></p>
   </div>
 </section>
@@ -673,8 +673,8 @@ def galaxy_watch():
     <li>{T("<b>Comet style</b> — match the look (dots for Scanline and Dots, a smooth gradient for Bold and Rounded), or always one of the two.", "<b>코멧 모양</b> — 스타일에 맞춤 (스캔라인과 점은 도트, 볼드와 라운드는 그라데이션), 또는 둘 중 하나로 고정.")}</li>
     <li>{T("<b>Ring</b> — the battery, or the day as a 24-hour dial with noon at the top: golden day, blue night, pink sunrise, and orange sunset.", "<b>바깥 링</b> — 배터리, 또는 정오가 맨 위인 24시간 다이얼. 낮은 금색, 밤은 파란색, 일출은 분홍색, 일몰은 주황색.")}</li>
     <li>{T("<b>City for sunrise and sunset</b> — Auto uses the middle of your time zone, so it can be off by a few minutes in Korea and by more in large time zones. Pick the nearest city for better times.", "<b>일출·일몰 도시</b> — 자동은 시간대의 가운데쯤을 기준으로 하므로 한국에서는 몇 분, 넓은 시간대에서는 그보다 더 차이 날 수 있습니다. 가까운 도시를 고르면 더 정확합니다.")}</li>
-    <li>{T("<b>Built-in</b> — each corner can show my heart rate, steps, weather, or date, or stay blank. The rows above and below the time can show the battery, weather, or date, or stay blank.", "<b>기본 정보</b> — 네 모서리마다 심박수, 걸음 수, 날씨, 날짜 중 하나를 넣거나 비울 수 있습니다. 시간 위아래 줄에는 배터리, 날씨, 날짜 중 하나를 넣거나 비울 수 있습니다.")}</li>
-    <li>{T("<b>Complications</b> — tap a corner, or the top or bottom row, and pick anything your watch offers, such as sunrise / sunset, world clock, or your next calendar event. It covers the built-in one; set it back to empty to see that again.", "<b>컴플리케이션</b> — 모서리나 위아래 줄을 누르고 일출·일몰, 세계 시계, 다음 일정 등 시계가 제공하는 것 중에서 고르세요. 고른 것이 기본 정보를 덮으며, 다시 비우면 기본 정보가 나옵니다.")}</li>
+    <li>{T("<b>Built-in complications</b> — the four slots beside the time (upper left, lower left, upper right, and lower right) can each show my heart rate, steps, weather, or date, or stay blank. The rows above and below the time can show the battery, weather, or date, or stay blank.", "<b>기본 컴플리케이션</b> — 시간 양옆의 네 칸(왼쪽 위, 왼쪽 아래, 오른쪽 위, 오른쪽 아래)마다 심박수, 걸음 수, 날씨, 날짜 중 하나를 넣거나 비울 수 있습니다. 시간 위아래 줄에는 배터리, 날씨, 날짜 중 하나를 넣거나 비울 수 있습니다.")}</li>
+    <li>{T("<b>Complications from your watch</b> — tap any of the four slots, or the top or bottom row, and pick anything your watch offers, such as sunrise / sunset, world clock, or your next calendar event. It covers the built-in one; set it back to empty to see that again.", "<b>시계의 컴플리케이션</b> — 네 칸이나 위아래 줄을 누르고 일출·일몰, 세계 시계, 다음 일정 등 시계가 제공하는 것 중에서 고르세요. 고른 것이 기본 컴플리케이션을 덮으며, 다시 비우면 기본 컴플리케이션이 나옵니다.")}</li>
   </ul>
 </section>
 
@@ -685,7 +685,7 @@ def galaxy_watch():
     <li>{T("Is all the text centred, with nothing cut off or overlapping?", "글자가 모두 가운데에 있고, 잘리거나 겹치는 곳은 없나요?")}</li>
     <li>{T("Do all four looks and the light theme work?", "네 가지 스타일과 밝은 테마가 모두 되나요?")}</li>
     <li>{T("With the ring set to Daylight, do sunrise and sunset look right for where you are?", "바깥 링을 일광으로 바꾸면 지금 있는 곳의 일출·일몰과 맞나요?")}</li>
-    <li>{T("Can you change a corner, and set it back to empty? Does the bottom row show your next calendar event when you pick it?", "모서리를 바꾸고 다시 비울 수 있나요? 아래쪽 줄에 다음 일정을 고르면 제대로 나오나요?")}</li>
+    <li>{T("Can you change a complication, and set it back to empty? Does the bottom row show your next calendar event when you pick it?", "컴플리케이션을 바꾸고 다시 비울 수 있나요? 아래쪽 줄에 다음 일정을 고르면 제대로 나오나요?")}</li>
     <li>{T("Does the always-on screen show just the dimmed time, ring, and hour dot?", "항상 켜짐 화면에 어두운 시간, 링, 시 점만 나오나요?")}</li>
   </ul>
   <p>{T("Email me what you find, good or bad. A photo of the watch and its model name help the most.", "좋은 점이든 문제점이든 이메일로 알려 주세요. 시계 사진과 모델명을 함께 보내 주시면 가장 도움이 됩니다.")}</p>
