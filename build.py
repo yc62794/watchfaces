@@ -160,13 +160,14 @@ def home():
             "InDesign으로 만든 레이아웃에서 시작한 첫 페이스. 왼쪽에 세로로 쌓은 도트 매트릭스 시간, 점으로 된 게이지, 오른쪽에 두세 개의 컴플리케이션. 여기서 만든 도트 매트릭스 글꼴을 두 새 페이스가 그대로 씁니다.")}</p>
     <p class="links"><a class="btn" href="dot-matrix.html">{T("Details", "자세히")}</a><a class="btn ghost" href="{STORE_DM}" target="_blank" rel="noopener">{T("Pebble app store ↗", "페블 앱 스토어 ↗")}</a></p>
   </article>
-</div>
-<div class="dmcard gwcard">
-  <a href="galaxy-watch.html"><img src="assets/gw/hero.webp" width="720" height="720" alt="YC Round Watchface" loading="lazy"></a>
-  <div><h2>{T("Now also for Galaxy Watch", "이제 갤럭시 워치에서도")}</h2>
-  <p class="meta">{T("Galaxy Watch 4 and later", "갤럭시 워치 4 이상")} · v{GW_VERSION} · {T("Test version", "테스트 버전")}</p>
-  <p>{T("The round face, rebuilt for Wear OS. An early test version you install from a computer.", "원형 페이스를 Wear OS용으로 다시 만들었습니다. 컴퓨터로 설치하는 초기 테스트 버전입니다.")}</p>
-  <p class="links"><a class="btn" href="galaxy-watch.html">{T("Details and install guide", "자세히 보기, 설치 방법")}</a></p></div>
+  <article class="face">
+    <a href="galaxy-watch.html"><img src="assets/banner-gw.webp" width="1440" height="640" alt="YC Round Watchface for Galaxy Watch"></a>
+    <h2>YC Round Watchface</h2>
+    <p class="meta">{T("Galaxy Watch 4 and later", "갤럭시 워치 4 이상")} · v{GW_VERSION} · {T("Test version", "테스트 버전")}</p>
+    <p>{T("The round design back on the Galaxy Watch, with a daylight ring, calendar events, and an always-on display. An early test version you install from a computer.",
+          "다시 갤럭시 워치로 돌아온 원형 디자인. 일광 링, 일정, 항상 켜짐 화면을 지원합니다. 컴퓨터로 설치하는 초기 테스트 버전입니다.")}</p>
+    <p class="links"><a class="btn" href="galaxy-watch.html">{T("Details", "자세히")}</a><a class="btn ghost" href="galaxy-watch.html#install">{T("How to install", "설치 방법")}</a></p>
+  </article>
 </div>
 </section>
 
@@ -624,14 +625,20 @@ def galaxy_watch():
     mail_en = mail(f"Galaxy Watch face {GW_VERSION} feedback", "Watch model:\r\nWear OS / One UI Watch version:\r\n\r\nWhat I noticed:\r\n\r\n(Please attach a photo if you can.)")
     mail_ko = mail(f"갤럭시 워치페이스 {GW_VERSION} 의견", "시계 모델:\r\nWear OS / One UI Watch 버전:\r\n\r\n의견:\r\n\r\n(가능하면 사진을 첨부해 주세요.)")
     step_html = "".join(f'<li><h3>{h}</h3>{b}</li>' for h, b in steps)
+    comps = [("heart", ("Heart rate", "심박수"), ("The latest reading from the watch's sensor.", "시계 센서의 최근 측정값.")),
+             ("steps", ("Steps", "걸음 수"), ("Steps today: 842, 3457, 12K …", "오늘 걸음 수: 842, 3457, 12K …")),
+             ("weather", ("Weather", "날씨"), ("Icon and temperature, from the watch's own weather.", "시계의 날씨 정보로 보여 주는 아이콘과 기온.")),
+             ("date", ("Date", "날짜"), ("Month, a calendar with the day, weekday.", "월, 날짜가 적힌 달력, 요일.")),
+             ("watch", ("From your watch", "시계의 컴플리케이션"), ("World clock, sunrise / sunset, battery, and anything else your watch and its apps offer, in the face's font.", "세계 시계, 일출·일몰, 배터리 등 시계와 앱이 제공하는 것을 이 페이스의 글꼴로."))]
+    comp_html = "".join(f'<figure class="comp"><img src="{a}comp_{i}.png" alt="" loading="lazy"><figcaption><b>{T(*n)}</b>{T(*d)}</figcaption></figure>' for i, n, d in comps)
     body = f'''
-<section class="facehead gwhead">
-  <img class="gwscreen" src="{a}hero.webp" width="720" height="720" alt="YC Round Watchface">
+<section class="facehead">
+  <img class="bannerimg" src="assets/banner-gw.webp" alt="YC Round Watchface">
   <div>
-    <h1>{T("YC Round Watchface for Galaxy Watch", "갤럭시 워치용 YC Round Watchface")}</h1>
+    <h1>YC Round Watchface</h1>
     <p class="meta">{T("Galaxy Watch 4 and later", "갤럭시 워치 4 이상")} · v{GW_VERSION} · {T("Test version", "테스트 버전")}</p>
-    <p>{T("The YC Round 2 face, rebuilt for Galaxy Watch. The four complications go back to the 2018 smartwatch design: heart rate, steps, weather, and date.",
-          "YC Round 2 페이스를 갤럭시 워치에 맞게 다시 만들었습니다. 네 컴플리케이션은 2018년 스마트워치 디자인대로 심박수, 걸음 수, 날씨, 날짜입니다.")}</p>
+    <p>{T("Made for Galaxy Watch. The round design from the 2018 smartwatch and the 2023 Galaxy Watch 4 face, rebuilt with much of what the Pebble faces have added since.",
+          "갤럭시 워치용. 2018년 스마트워치와 2023년 갤럭시 워치 4 페이스의 원형 디자인을, 그 뒤 페블 페이스에서 발전한 모습으로 다시 만들었습니다.")}</p>
     <p class="links"><a class="btn" href="{GW_APK}" download>{T("Download APK (0.2 MB)", "APK 받기 (0.2 MB)")}</a><a class="btn ghost" href="#install">{T("How to install", "설치 방법")}</a></p>
   </div>
 </section>
@@ -649,19 +656,107 @@ def galaxy_watch():
 </section>
 
 <section>
+  <h2>{T("The face", "페이스 구성")}</h2>
+  <div class="anatomy">
+    <img src="{a}hero.webp" alt="" class="screen">
+    <ul>
+      <li>{T("<b>Time</b> — big dot-matrix hour over minutes.", "<b>시간</b> — 위에는 시, 아래에는 분을 큰 도트 매트릭스로.")}</li>
+      <li>{T("<b>Outer ring</b> — the battery (or the day, see below).", "<b>바깥 링</b> — 배터리 (또는 하루 전체, 아래 참고).")}</li>
+      <li>{T("<b>Sun / moon</b> — goes round the edge as the hour hand; the moon shows tonight's phase, and sunrise and sunset get their own icons.",
+             "<b>해 / 달</b> — 시침처럼 가장자리를 따라 움직입니다. 달은 오늘 밤의 위상으로, 일출·일몰 무렵에는 전용 아이콘으로.")}</li>
+      <li>{T("<b>Minute dot</b> and a fading <b>seconds comet</b> (see below).", "<b>분 점</b>과 꼬리가 흐려지는 <b>초침 코멧</b> (아래 참고).")}</li>
+      <li>{T("<b>Centre dot</b> — battery colour. In 12-hour mode it becomes AM / PM.", "<b>가운데 점</b> — 배터리 색. 12시간 모드에서는 AM / PM.")}</li>
+      <li>{T("<b>Four complication slots</b> and <b>rows above and below the time</b>.", "<b>컴플리케이션 네 칸</b>과 <b>시간 위아래의 줄</b>.")}</li>
+    </ul>
+  </div>
+</section>
+
+<section>
   <h2>{T("Looks", "스타일")}</h2>
+  <p>{T("Scanline (default), Dots, Bold, or Rounded, on a dark or light background.", "스캔라인(기본), 점, 볼드, 라운드. 어두운 배경 또는 밝은 배경.")}</p>
   <div class="shots">
-    {shot(a + "hero.webp", T("Scanline (default)", "스캔라인 (기본)"))}
+    {shot(a + "hero.webp", T("Scanline", "스캔라인"))}
     {shot(a + "dots.webp", T("Dots", "점"))}
     {shot(a + "bold.webp", T("Bold", "볼드"))}
     {shot(a + "round.webp", T("Rounded", "라운드"))}
-    {shot(a + "light.webp", T("Light theme", "밝은 테마"))}
+    {shot(a + "light.webp", T("Light background", "밝은 배경"))}
     {shot(a + "amber.webp", T("Coloured clock", "색을 넣은 시계"))}
-    {shot(a + "daylight.webp", T("Daylight ring", "일광 링"))}
-    {shot(a + "slots.webp", T("Other complications", "다른 컴플리케이션"))}
-    {shot(a + "event.webp", T("Next calendar event", "다음 일정"))}
-    {shot(a + "ambient.webp", T("Always-on", "항상 켜짐 화면"))}
   </div>
+  <p class="note">{T("Clock colours: white, green, amber, cyan, pink, or red on dark; black, blue, or red on light.", "시계 색상: 어두운 배경은 흰색, 초록, 주황, 하늘색, 분홍, 빨강. 밝은 배경은 검정, 파랑, 빨강.")}</p>
+</section>
+
+<section>
+  <h2>{T("Complications", "컴플리케이션")}</h2>
+  <p>{T("Each of the four slots (left and right, upper and lower) can show one of the built-in complications, one from your watch, or nothing. The same one can go in more than one slot.",
+        "네 칸(왼쪽·오른쪽, 위·아래)마다 기본 컴플리케이션이나 시계의 컴플리케이션을 고르거나 비워 둘 수 있습니다. 같은 것을 여러 칸에 넣어도 됩니다.")}</p>
+  <div class="comps">{comp_html}</div>
+  <p class="note gwnote">{T("One from your watch covers the built-in one in that slot. Set it back to empty to see the built-in one again.", "시계의 컴플리케이션을 고르면 그 칸의 기본 컴플리케이션을 덮습니다. 다시 비우면 기본 컴플리케이션이 나옵니다.")}</p>
+</section>
+
+<section>
+  <h2>{T("Outer ring: battery or daylight", "바깥 링: 배터리 또는 일광")}</h2>
+  <p>{T("<b>Battery</b> (default): the ring fills with the charge. Green down to 70 %, fading to yellow at 30 % and to red at 10 %. The battery icon, % and centre dot use the same colour.",
+        "<b>배터리</b>(기본): 충전량만큼 링이 채워집니다. 70 %까지 초록, 30 %에서 노랑, 10 %에서 빨강으로 바뀝니다. 배터리 아이콘, %, 가운데 점도 같은 색입니다.")}</p>
+  <p>{T("<b>Daylight</b>: the ring becomes the whole day, noon at the top. Golden from sunrise to sunset, cobalt blue at night, pink around sunrise and orange around sunset. The sun or moon marks the time on it.",
+        "<b>일광</b>: 링이 하루 전체가 되고 정오가 맨 위입니다. 일출부터 일몰까지 금색, 밤은 코발트 블루, 일출 무렵은 분홍색, 일몰 무렵은 주황색. 해나 달이 그 위에서 시각을 표시합니다.")}</p>
+  <div class="shots">
+    {shot(a + "day_0.webp", T("07:45, sunrise", "07:45, 일출"))}
+    {shot(a + "day_1.webp", T("13:05", "13:05"))}
+    {shot(a + "day_2.webp", T("22:40, night", "22:40, 밤"))}
+  </div>
+  <p class="note">{T("The watch works out sunrise and sunset itself, from the date and a place. Auto uses the middle of your time zone, so it can be off by a few minutes in Korea and by more in large time zones. Pick the nearest of 24 cities for better times.",
+                     "일출·일몰은 날짜와 위치로 시계가 직접 계산합니다. 자동은 시간대의 가운데쯤을 기준으로 하므로 한국에서는 몇 분, 넓은 시간대에서는 그보다 더 차이 날 수 있습니다. 24개 도시 중 가까운 곳을 고르면 더 정확합니다.")}</p>
+</section>
+
+<section>
+  <h2>{T("Rows above and below the time", "시간 위아래 줄")}</h2>
+  <p>{T("Each row shows the battery icon and %, the weather in words, the date (WED 23 DEC), or nothing. Each is also a complication slot, so it can show your next calendar event or anything else your watch offers.",
+        "각 줄에 배터리 아이콘과 %, 날씨 설명, 날짜 (WED 23 DEC)를 넣거나 비워 둘 수 있습니다. 컴플리케이션 칸이기도 해서 다음 일정 등 시계가 제공하는 것도 넣을 수 있습니다.")}</p>
+  <div class="shots">
+    {shot(a + "row_event.webp", T("Next calendar event", "다음 일정"))}
+    {shot(a + "row_date.webp", T("Date above, battery below", "위에 날짜, 아래에 배터리"))}
+    {shot(a + "row_blank.webp", T("Both blank", "둘 다 비움"))}
+    {shot(a + "mixed.webp", T("A bit of everything", "이것저것 바꾼 모습"))}
+  </div>
+</section>
+
+<section>
+  <h2>{T("Seconds comet", "초침 코멧")}</h2>
+  <div class="anatomy">
+    <img src="{a}comet.webp" alt="" class="screen" loading="lazy">
+    <div>
+      <p>{T("The seconds run round the very edge as a comet with a fading tail, the way it was drawn in 2018. It is made of dots in the Scanline and Dots looks, and is a smooth gradient in Bold and Rounded. Or pick one of the two for every look. (Sped up here.)",
+            "초는 2018년 디자인 그대로 꼬리가 흐려지는 코멧이 되어 맨 가장자리를 돕니다. 스캔라인과 점 스타일에서는 도트로, 볼드와 라운드에서는 매끄러운 그라데이션으로 나옵니다. 둘 중 하나로 고정할 수도 있습니다. (여기서는 빠르게 재생됩니다.)")}</p>
+      <ul>
+        <li>{T("<b>Gliding</b> — the default.", "<b>부드럽게</b> — 기본 설정.")}</li>
+        <li>{T("<b>Every second</b> — steps like a ticking hand.", "<b>1초마다</b> — 똑딱이는 초침처럼 움직입니다.")}</li>
+        <li>{T("<b>Off</b>", "<b>끄기</b>")}</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>{T("Always-on display", "항상 켜짐 화면")}</h2>
+  <p>{T("The big time, the ring, and a dot for the hour, dimmed on black to save battery.", "큰 시간, 링, 시를 나타내는 점만 검은 배경에 어둡게 보여 배터리를 아낍니다.")}</p>
+  <div class="shots">
+    {shot(a + "ambient.webp", T("Battery ring", "배터리 링"))}
+    {shot(a + "aod_day.webp", T("Daylight ring", "일광 링"))}
+    {shot(a + "aod_round.webp", T("Rounded", "라운드"))}
+  </div>
+</section>
+
+<section>
+  <h2>{T("Settings", "설정")}</h2>
+  <p>{T("Long-press the watch face and tap <b>Customize</b>, then swipe sideways to move between the settings.", "워치페이스를 길게 누르고 <b>꾸미기</b>를 누른 다음, 옆으로 넘기며 설정을 고르세요.")}</p>
+  <ul class="cols">
+    <li>{T("Look, theme and clock color", "스타일, 테마 및 시계 색상")}</li>
+    <li>{T("Seconds comet and its style", "초 표시와 코멧 모양")}</li>
+    <li>{T("Ring, and the city for sunrise and sunset", "바깥 링, 일출·일몰 도시")}</li>
+    <li>{T("Built-in complication for each of the four slots", "네 칸 각각의 기본 컴플리케이션")}</li>
+    <li>{T("Built-in information for the top and bottom rows", "위아래 줄의 기본 정보")}</li>
+    <li>{T("Complications from your watch, for all six places", "여섯 자리 모두에 넣을 수 있는 시계의 컴플리케이션")}</li>
+  </ul>
 </section>
 
 <section id="install">
@@ -673,22 +768,6 @@ def galaxy_watch():
   <ol class="steps">{step_html}</ol>
   <p class="note">{T("To update later, download the new APK and repeat steps 1 to 5. Your watch may not need pairing again.",
                      "나중에 업데이트할 때는 새 APK를 받아 1~5단계를 다시 하세요. 페어링은 다시 하지 않아도 될 수 있습니다.")}</p>
-</section>
-
-<section>
-  <h2>{T("Customize", "꾸미기")}</h2>
-  <p>{T("Long-press the watch face and tap <b>Customize</b>. Swipe sideways to move between the settings.",
-        "워치페이스를 길게 누르고 <b>꾸미기</b>를 누르세요. 옆으로 넘기면 다음 설정으로 이동합니다.")}</p>
-  <ul>
-    <li>{T("<b>Look</b> — Scanline, Dots, Bold, or Rounded.", "<b>스타일</b> — 스캔라인, 점, 볼드, 라운드.")}</li>
-    <li>{T("<b>Theme and clock color</b> — dark or light, with a plain or coloured clock.", "<b>테마 및 시계 색상</b> — 어두운 테마 또는 밝은 테마, 기본색 또는 색을 넣은 시계.")}</li>
-    <li>{T("<b>Seconds comet</b> — gliding, every second, or off.", "<b>초 표시</b> — 부드럽게, 1초마다, 끄기.")}</li>
-    <li>{T("<b>Comet style</b> — match the look (dots for Scanline and Dots, a smooth gradient for Bold and Rounded), or always one of the two.", "<b>코멧 모양</b> — 스타일에 맞춤 (스캔라인과 점은 도트, 볼드와 라운드는 그라데이션), 또는 둘 중 하나로 고정.")}</li>
-    <li>{T("<b>Ring</b> — the battery, or the day as a 24-hour dial with noon at the top: golden day, blue night, pink sunrise, and orange sunset.", "<b>바깥 링</b> — 배터리, 또는 정오가 맨 위인 24시간 다이얼. 낮은 금색, 밤은 파란색, 일출은 분홍색, 일몰은 주황색.")}</li>
-    <li>{T("<b>City for sunrise and sunset</b> — Auto uses the middle of your time zone, so it can be off by a few minutes in Korea and by more in large time zones. Pick the nearest city for better times.", "<b>일출·일몰 도시</b> — 자동은 시간대의 가운데쯤을 기준으로 하므로 한국에서는 몇 분, 넓은 시간대에서는 그보다 더 차이 날 수 있습니다. 가까운 도시를 고르면 더 정확합니다.")}</li>
-    <li>{T("<b>Built-in complications</b> — the four slots beside the time (upper left, lower left, upper right, and lower right) can each show my heart rate, steps, weather, or date, or stay blank. The rows above and below the time can show the battery, weather, or date, or stay blank.", "<b>기본 컴플리케이션</b> — 시간 양옆의 네 칸(왼쪽 위, 왼쪽 아래, 오른쪽 위, 오른쪽 아래)마다 심박수, 걸음 수, 날씨, 날짜 중 하나를 넣거나 비울 수 있습니다. 시간 위아래 줄에는 배터리, 날씨, 날짜 중 하나를 넣거나 비울 수 있습니다.")}</li>
-    <li>{T("<b>Complications from your watch</b> — tap any of the four slots, or the top or bottom row, and pick anything your watch offers, such as sunrise / sunset, world clock, or your next calendar event. It covers the built-in one; set it back to empty to see that again.", "<b>시계의 컴플리케이션</b> — 네 칸이나 위아래 줄을 누르고 일출·일몰, 세계 시계, 다음 일정 등 시계가 제공하는 것 중에서 고르세요. 고른 것이 기본 컴플리케이션을 덮으며, 다시 비우면 기본 컴플리케이션이 나옵니다.")}</li>
-  </ul>
 </section>
 
 <section>
