@@ -641,8 +641,9 @@ def galaxy_watch():
          "<p>" + T("On the watch, go back one screen to <b>Wireless debugging</b>. It shows an IP address and port here too, but the <b>number after the colon is different</b> from step 3. Use this new one:",
                    "시계에서 한 화면 뒤로 가서 <b>무선 디버깅</b> 첫 화면을 보세요. 여기에도 IP 주소와 포트가 있지만 <b>콜론(:) 뒤의 숫자가 3단계와 다릅니다.</b> 이번에는 이 숫자를 쓰세요.") + "</p>" + cmd("./adb connect {192.168.0.10:41567}")),
         (T("Install", "설치하기"),
-         "<p>" + T("Type this exactly as it is. There is nothing to replace:", "그대로 입력하세요. 바꿀 부분이 없습니다.") + "</p>" + cmd(f"./adb install yc-round-watchface-{GW_VERSION}.apk")
-         + "<p>" + T("When it says <b>Success</b>, the face is installed.", "<b>Success</b>가 나오면 설치된 것입니다.") + "</p>"),
+         "<p>" + T("Use the <b>same address as in step 4</b>. It tells the computer which device to install on:", "<b>4단계와 같은 주소</b>를 넣으세요. 어느 기기에 설치할지 알려 주는 부분입니다.") + "</p>" + cmd(f"./adb -s {{192.168.0.10:41567}} install yc-round-watchface-{GW_VERSION}.apk")
+         + "<p>" + T("When it says <b>Success</b>, the face is installed.", "<b>Success</b>가 나오면 설치된 것입니다.") + "</p>"
+         + '<p class="note">' + T("If it says <b>more than one device/emulator</b>, the address after <b>-s</b> is missing.", "<b>more than one device/emulator</b>라고 나오면 <b>-s</b>와 그 뒤의 주소가 빠진 것입니다.") + "</p>"),
         (T("Put it on", "적용하기"),
          "<p>" + T("Long-press the current watch face, swipe to the end, and add <b>YC Round Watchface</b>. Then turn <b>ADB debugging</b> and <b>Wireless debugging</b> back off.",
                    "지금 쓰는 워치페이스를 길게 누르고 끝까지 넘겨 <b>YC Round Watchface</b>를 추가하세요. 그다음 <b>ADB 디버깅</b>과 <b>무선 디버깅</b>을 다시 끄세요.") + "</p>"),
