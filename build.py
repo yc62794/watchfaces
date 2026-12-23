@@ -538,6 +538,14 @@ def how():
          T("The drawing code also builds on a normal computer against a stand-in for the Pebble SDK. Every change renders test frames and checks hundreds of things: nothing touches the edge tracks, the time stays centred, the widest dates and values fit, the colours fade the right way, each tide state looks different, the phone code sends the right messages. The settings page is tested in a real browser. Then it goes to the emulator and the watch.",
            "그리는 코드는 페블 SDK 대신 쓰는 모의 환경으로 일반 컴퓨터에서도 빌드됩니다. 바꿀 때마다 테스트 화면을 그리고 수백 가지를 확인합니다. 테두리 트랙을 침범하지 않는지, 시간이 가운데인지, 가장 긴 날짜와 값이 들어가는지, 색이 올바르게 바뀌는지, 조석 상태마다 모양이 다른지, 휴대폰 코드가 올바른 메시지를 보내는지. 설정 페이지는 실제 브라우저에서 테스트합니다. 그다음 에뮬레이터와 실제 시계로 확인합니다."),
          None, None),
+        (T("Back to the Galaxy Watch", "다시 갤럭시 워치로"),
+         T("Someone with a Galaxy Watch 8 saw the Pebble faces and wanted one. A Pebble face is a C program, but Wear OS doesn't let a face run its own code: it is a layout described in XML, and the watch draws it. So the round design was written again from scratch in that format. The dot-matrix glyphs became small font files, one set for each look, made from the same grid of cells. The seconds comet went back to the edge of the screen, with its length, thickness and fade measured from the 2018 Illustrator file.",
+           "갤럭시 워치 8을 쓰는 분이 페블 페이스를 보고 갖고 싶어 했습니다. 페블 페이스는 C 프로그램이지만, Wear OS 페이스는 자체 코드를 실행할 수 없고 XML로 적은 레이아웃을 시계가 그려 줍니다. 그래서 원형 디자인을 그 형식으로 처음부터 다시 작성했습니다. 도트 매트릭스 글자는 같은 칸 격자로 스타일마다 한 벌씩 작은 글꼴 파일로 만들었습니다. 초침 코멧은 다시 화면 맨 가장자리로 돌아갔고, 길이, 두께, 흐려지는 정도는 2018년 Illustrator 파일에서 그대로 쟀습니다."),
+         "assets/gw/hero.webp", "assets/gw/mixed.webp"),
+        (T("Sunrise without the phone", "휴대폰 없이 일출·일몰"),
+         T("On the Pebble, the phone sends the sunrise and sunset times. On Wear OS, a complication can show the next one, but the ring can't use it, and the face isn't told where it is. It does know the date and the time zone, so the daylight ring works the times out on the watch: how far north or south the sun is that day, then how long it stays up at that latitude. The place is a point in the middle of the time zone, or the nearest of 24 cities. Checked against an astronomy library through a whole year, the cities came out within about 5 minutes.",
+           "페블에서는 휴대폰이 일출·일몰 시각을 보내 줍니다. Wear OS에서는 컴플리케이션으로 다음 일출이나 일몰을 볼 수는 있지만, 링은 그 값을 쓸 수 없고 페이스는 지금 어디에 있는지도 알 수 없습니다. 대신 날짜와 시간대는 알기 때문에 시계가 직접 계산합니다. 그날 태양이 적도에서 남북으로 얼마나 벗어나 있는지, 그 위도에서 해가 얼마나 오래 떠 있는지를 구합니다. 위치는 시간대의 가운데쯤이거나 24개 도시 중 가까운 곳입니다. 1년 치를 천문 계산 라이브러리와 비교했을 때 도시들의 오차는 약 5분 이내였습니다."),
+         "assets/gw/day_0.webp", "assets/gw/day_2.webp"),
     ]
     # Where the design came from, before the numbered parts (the longer version is on the home page)
     origins = [
@@ -605,7 +613,7 @@ def how():
   <div class="asks">{ask_html}</div>
 </section>
 '''
-    return page("how-it-works.html", "How it's made — YC Watchfaces", body, "How the YC Pebble watchfaces are made.")
+    return page("how-it-works.html", "How it's made — YC Watchfaces", body, "How the YC watchfaces for Pebble and Galaxy Watch are made.")
 
 
 # ---------------------------------------------------------------------------------------------
