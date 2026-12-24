@@ -719,11 +719,11 @@ def galaxy_watch():
     body = f'''
 <section class="ighead">
   <h1>YC Round Watchface</h1>
-  <p class="igintro">{T("Made for Galaxy Watch. The round design from the 2018 smartwatch and the 2023 Galaxy Watch 4 face, rebuilt with much of what the Pebble faces have added since.",
-          "갤럭시 워치용. 2018년 스마트워치와 2023년 갤럭시 워치 4 페이스의 원형 디자인을, 그 뒤 페블 페이스에서 발전한 모습으로 다시 만들었습니다.")}</p>
+  <p class="igintro">{T("My 2023 Galaxy Watch 4 face, reborn. That design moved to the Pebble Round 2 and grew there, and now it is back on the Galaxy Watch with most of what it gained.",
+          "2023년에 만든 갤럭시 워치 4 페이스가 새롭게 태어났습니다. 그 디자인이 Pebble Round 2로 옮겨가 발전했고, 이제 그동안 더해진 기능 대부분과 함께 갤럭시 워치로 돌아왔습니다.")}</p>
   <div class="igcard">
     {infographic(a + "watch.webp", (500, 700), "YC Round Watchface", gw_calls(), (-40, -90, -90, -135, 90, 90, 90, 135))}
-    <p class="links"><a class="btn" href="{GW_APK}" download>{T("Download APK (0.5 MB)", "APK 받기 (0.5 MB)")}</a><a class="btn ghost" href="#install">{T("How to install", "설치 방법")}</a></p>
+    <p class="links"><a class="btn" href="{GW_APK}" download>{T("Download APK (0.6 MB)", "APK 받기 (0.6 MB)")}</a><a class="btn ghost" href="#install">{T("How to install", "설치 방법")}</a></p>
     <p class="meta igmeta">{T("Galaxy Watch 4 and later", "갤럭시 워치 4 이상")} · v{GW_VERSION} · {T("Test version", "테스트 버전")}</p>
   </div>
 </section>
