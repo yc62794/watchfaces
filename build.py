@@ -166,9 +166,9 @@ def home():
   <article class="face">
     <a href="galaxy-watch.html"><img src="assets/banner-gw.webp" width="1440" height="640" alt="YC Round Watchface for Galaxy Watch"></a>
     <h2>YC Round Watchface</h2>
-    <p class="meta">{T("Galaxy Watch 4 and later", "갤럭시 워치 4 이상")} · v{GW_VERSION} · {T("Test version", "테스트 버전")}</p>
-    <p>{T("The round design back on the Galaxy Watch, with a daylight ring, calendar events, and an always-on display. An early test version you install from a computer.",
-          "다시 갤럭시 워치로 돌아온 원형 디자인. 일광 링, 일정, 항상 켜짐 화면을 지원합니다. 컴퓨터로 설치하는 초기 테스트 버전입니다.")}</p>
+    <p class="meta">{T("Galaxy Watch 4 and later", "갤럭시 워치 4 이상")} · v{GW_VERSION} · {T("Tested on Galaxy Watch 8", "갤럭시 워치 8에서 테스트 완료")}</p>
+    <p>{T("The round design back on the Galaxy Watch, with a daylight ring, calendar events, and an always-on display. Tested and working on a Galaxy Watch 8. You install it from a computer.",
+          "다시 갤럭시 워치로 돌아온 원형 디자인. 일광 링, 일정, 항상 켜짐 화면을 지원합니다. 갤럭시 워치 8에서 잘 작동하는 것을 확인했습니다. 설치에는 컴퓨터가 필요합니다.")}</p>
     <p class="links"><a class="btn" href="galaxy-watch.html">{T("Details", "자세히")}</a><a class="btn ghost" href="galaxy-watch.html#install">{T("How to install", "설치 방법")}</a></p>
   </article>
 </div>
@@ -724,7 +724,7 @@ def galaxy_watch():
   <div class="igcard">
     {infographic(a + "watch.webp", (500, 700), "YC Round Watchface", gw_calls(), (-40, -90, -90, -135, 90, 90, 90, 135))}
     <p class="links"><a class="btn" href="{GW_APK}" download>{T("Download APK (3.2 MB)", "APK 받기 (3.2 MB)")}</a><a class="btn ghost" href="#install">{T("How to install", "설치 방법")}</a></p>
-    <p class="meta igmeta">{T("Galaxy Watch 4 and later", "갤럭시 워치 4 이상")} · v{GW_VERSION} · {T("Test version", "테스트 버전")}</p>
+    <p class="meta igmeta">{T("Galaxy Watch 4 and later", "갤럭시 워치 4 이상")} · v{GW_VERSION} · {T("Tested on Galaxy Watch 8", "갤럭시 워치 8에서 테스트 완료")}</p>
   </div>
 </section>
 
@@ -736,10 +736,10 @@ def galaxy_watch():
 </section>
 
 <section>
-  <p class="testnote">{T("<b>This is an early test version.</b> It runs on a real Galaxy Watch 8, but other models have not been tried yet. Apart from the photos and screenshots near the end, the pictures on this page were drawn on a computer, so some things may look a little different. It is not on Google Play; you install it from a computer.",
-                         "<b>초기 테스트 버전입니다.</b> 실제 갤럭시 워치 8에서 작동하는 것을 확인했고, 다른 모델은 아직 확인하지 못했습니다. 아래쪽의 실제 사진과 스크린샷을 뺀 나머지 그림은 컴퓨터로 그린 것이라 실제와 조금 다르게 보일 수 있습니다. 구글 플레이에는 없으며 컴퓨터로 설치해야 합니다.")}</p>
-  <p>{T("<b>Works on the Galaxy Watch 4 and later</b>, including the Classic, Pro, FE, and Ultra models. The watch needs the One UI 8 Watch (Wear OS 6) update or newer; check in Settings → About watch → Software information. The Galaxy Watch 3 and older can't use it. It should also work on other round watches with Wear OS 6 or newer, but it has only been tested on a Galaxy Watch 8.",
-        "<b>갤럭시 워치 4 이상에서 사용할 수 있습니다.</b> 클래식, 프로, FE, 울트라 모델도 됩니다. One UI 8 Watch (Wear OS 6) 이상으로 업데이트되어 있어야 하며, 시계의 설정 → 워치 정보 → 소프트웨어 정보에서 확인할 수 있습니다. 갤럭시 워치 3 이하에서는 쓸 수 없습니다. Wear OS 6 이상인 다른 원형 시계에서도 작동할 것으로 보이지만, 지금까지는 갤럭시 워치 8에서만 테스트했습니다.")}</p>
+  <p class="testnote">{T("<b>Tested and working on a real Galaxy Watch 8.</b> Other models have not been tried yet. Apart from the photos and screenshots near the end, the pictures on this page were drawn on a computer, so some things may look a little different. It is not on Google Play; you install it from a computer.",
+                         "<b>실제 갤럭시 워치 8에서 테스트했고 잘 작동합니다.</b> 다른 모델은 아직 확인하지 못했습니다. 아래쪽의 실제 사진과 스크린샷을 뺀 나머지 그림은 컴퓨터로 그린 것이라 실제와 조금 다르게 보일 수 있습니다. 구글 플레이에는 없으며 컴퓨터로 설치해야 합니다.")}</p>
+  <p>{T("<b>Made for the Galaxy Watch 4 and later</b>, including the Classic, Pro, FE, and Ultra models. The watch needs the One UI 8 Watch (Wear OS 6) update or newer; check in Settings → About watch → Software information. The Galaxy Watch 3 and older can't use it. It should also work on other round watches with Wear OS 6 or newer, but it has only been tested on a Galaxy Watch 8.",
+        "<b>갤럭시 워치 4 이상용입니다.</b> 클래식, 프로, FE, 울트라 모델도 됩니다. One UI 8 Watch (Wear OS 6) 이상으로 업데이트되어 있어야 하며, 시계의 설정 → 워치 정보 → 소프트웨어 정보에서 확인할 수 있습니다. 갤럭시 워치 3 이하에서는 쓸 수 없습니다. Wear OS 6 이상인 다른 원형 시계에서도 작동할 것으로 보이지만, 지금까지는 갤럭시 워치 8에서만 테스트했습니다.")}</p>
 </section>
 
 <section>
@@ -878,7 +878,7 @@ def galaxy_watch():
   </div>
 </section>
 <section>
-  <h2>{T("Testing it? Please check", "테스트할 때 봐 주세요")}</h2>
+  <h2>{T("Have another model? Please check", "다른 모델에서 쓰신다면 봐 주세요")}</h2>
   <div class="testing">
     {shot(a + "real_scan.webp", T("Running on a real Galaxy Watch 8", "실제 갤럭시 워치 8에서 실행 중"))}
     <div>
@@ -898,7 +898,7 @@ def galaxy_watch():
   </div>
 </section>
 '''
-    return page("galaxy-watch.html", "Galaxy Watch — YC Watchfaces", body, "YC Round Watchface for the Galaxy Watch 4 and later: test version, install guide, and settings.")
+    return page("galaxy-watch.html", "Galaxy Watch — YC Watchfaces", body, "YC Round Watchface for the Galaxy Watch 4 and later, tested on a Galaxy Watch 8: download, install guide, and settings.")
 
 
 # ---------------------------------------------------------------------------------------------
