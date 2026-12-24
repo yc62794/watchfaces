@@ -2,6 +2,7 @@
 # Every text is given in English and Korean; the language switch in the top bar shows one.
 #   python3 build.py   (writes the .html files next to this script)
 import html, os
+import math
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STORE_T2 = "https://apps.repebble.com/yc-time-2-watchface_bf26cab696034ffaa2dc831f"
@@ -236,6 +237,63 @@ COMPS_T2 = [
 COMPS_R2 = [c for c in COMPS_T2 if c[0] != 2]
 
 
+# The labelled watch at the top of a face page. Every callout: colour, the point on the watch picture (px),
+# the height of its label (0-100 % of the stage), title, text. The first half stands on the left.
+# Wide screens: labels at the sides with a line to the point. Phones: numbered pins and a numbered list.
+IG_W, IG_H, IG_WATCH_H = 1012, 590, 560
+
+
+def pin(n, col, x=0, y=0, lean=0):
+    # A map pin, 88 long, whose tip is at x, y; it leans by so many degrees and the number stays upright.
+    a = math.radians(lean)
+    cx, cy = 48 * math.sin(a), -48 * math.cos(a)
+    return (f'<g transform="translate({x} {y})"><path transform="rotate({lean})" d="M0 0 C-5 -14 -24 -27 -24 -48 A24 24 0 1 1 24 -48 C24 -27 5 -14 0 0 Z" '
+            f'fill="{col}" stroke="#101012" stroke-width="2.5" stroke-linejoin="round"/><circle cx="{cx:.1f}" cy="{cy:.1f}" r="16.5" fill="#17171a"/>'
+            f'<text x="{cx:.1f}" y="{cy + 8:.1f}">{n}</text></g>')
+
+
+def infographic(img, size, name, calls, lean):
+    w, h = size
+    k = IG_WATCH_H / h
+    x0, y0 = (IG_W - w * k) / 2, (IG_H - IG_WATCH_H) / 2
+    half = (len(calls) + 1) // 2
+    lines = dots = labels = ""
+    for i, (col, (px, py), ly, title, text) in enumerate(calls):
+        left = i < half
+        tx, ty = x0 + px * k, y0 + py * k
+        lx, yy = (272, ly * IG_H / 100) if left else (IG_W - 272, ly * IG_H / 100)
+        mid = (lx + tx) / 2
+        d = 1 if left else -1                                # the arrow points right from the left side, and back
+        end = tx - 11 * d
+        lines += (f'<path d="M{lx + 5 * d:.1f} {yy:.1f} C{mid:.1f} {yy:.1f} {mid:.1f} {ty:.1f} {end:.1f} {ty:.1f}" stroke="{col}"/>'
+                  f'<path d="M{tx:.1f} {ty:.1f} l{-13 * d} -6.5 v13 z" fill="{col}" stroke="#101012" stroke-width="1" stroke-linejoin="round"/>'
+                  f'<circle cx="{lx:.1f}" cy="{yy:.1f}" r="4.5" stroke="{col}"/>')
+        dots += pin(i + 1, col, px, py, lean[i])
+        labels += (f'<li class="{"l" if left else "r"}" style="--y:{ly}%;--c:{col}"><svg class="lp" viewBox="-27 -75 54 77" aria-hidden="true">{pin(i + 1, col)}</svg><b>{T(*title)}</b><span class="d">{T(*text)}</span></li>')
+    return (f'<div class="ig"><div class="igwatch" style="--w:{w * k / IG_W * 100:.2f}%"><img src="{img}" width="{w}" height="{h}" alt="{name}"><svg class="pins" viewBox="0 0 {w} {h}" aria-hidden="true">{dots}</svg></div>'
+            f'<svg class="lines" viewBox="0 0 {IG_W} {IG_H}" aria-hidden="true" fill="none" stroke-width="2">{lines}</svg><ol>{labels}</ol></div>')
+
+
+GREEN, YELLOW, TEAL, WHITE, GREY = "#35e835", "#ffe23d", "#2fd6a0", "#ffffff", "#b9b9c0"
+
+
+def face_calls(t2):
+    pts = ([(176, 186), (57, 232), (90, 440), (98, 514), (400, 226), (242, 341), (402, 420), (303, 492)] if t2 else
+           [(194, 203), (88, 233), (119, 404), (142, 452), (384, 229), (247, 328), (400, 372), (298, 450)])
+    ys = [15, 36, 61, 84, 15, 40, 63, 86]
+    txt = [
+        (GREEN, ("Top row", "윗줄"), ("Battery, weather, the date, or your own text", "배터리, 날씨, 날짜, 또는 나만의 문구")),
+        (YELLOW, ("Sun or moon", "해 또는 달"), ("Your hour hand. At night, the moon in its real phase", "시침 역할. 밤에는 실제 위상의 달")),
+        (TEAL, ("Four complications", "컴플리케이션 네 칸"), (f"Pick any of {10 if t2 else 9} for each corner", f"모서리마다 {10 if t2 else 9}가지 중 하나를 선택")),
+        (WHITE, ("Seconds comet", "초침 코멧"), ("Glides when you look, then fades away", "볼 때만 움직이고 서서히 사라짐")),
+        (WHITE, ("Minute dot", "분 점"), ("Goes round once an hour", "한 시간에 한 바퀴")),
+        (GREEN, ("Centre dot", "가운데 점"), ("Turns into a ring if your phone disconnects. AM / PM in 12-hour mode", "휴대폰 연결이 끊기면 고리 모양. 12시간 모드에서는 AM / PM")),
+        (GREEN, ("Outer ring", "바깥 링"), ("Your battery, or the whole day", "배터리 또는 하루 전체")),
+        (GREY, ("Bottom row", "아랫줄"), ("The weather in words, or anything the top row can show", "날씨 설명, 또는 윗줄에 넣을 수 있는 모든 것")),
+    ]
+    return [(c, p, y, a, b) for (c, a, b), p, y in zip(txt, pts, ys)]
+
+
 def face_page(key):
     t2 = key == "t2"
     name = "YC Time 2 Watchface" if t2 else "YC Round 2 Watchface"
@@ -255,31 +313,12 @@ def face_page(key):
              T("Made for the Pebble Round 2 (260 × 260, colour). The original round design, from the 2018 smartwatch and the Galaxy Watch 4 face.",
                "Pebble Round 2 (260 × 260, 컬러)용. 2018년 스마트워치와 갤럭시 워치 4 페이스에서 이어진 원조 원형 디자인."))
     body = f'''
-<section class="facehead">
-  <img class="bannerimg" src="assets/banner-{key}.webp" alt="{name}">
-  <div>
-    <h1>{name}</h1>
-    <p class="meta">v{VERSION}</p>
-    <p>{intro}</p>
-    <p class="links"><a class="btn" href="{store}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a></p>
-  </div>
-</section>
-
-<section>
-  <h2>{T("The face", "페이스 구성")}</h2>
-  <div class="anatomy">
-    <img src="{a}hero.png" alt="" class="screen{'' if t2 else ' roundscreen'}">
-    <ul>
-      <li>{T("<b>Time</b> — big dot-matrix hour over minutes.", "<b>시간</b> — 위에는 시, 아래에는 분을 큰 도트 매트릭스로.")}</li>
-      <li>{T("<b>Outer ring</b> — the battery (or the day, see below).", "<b>바깥 링</b> — 배터리 (또는 하루 전체, 아래 참고).")}</li>
-      <li>{T("<b>Sun / moon</b> — rides the ring as the hour hand; the moon shows tonight's phase, sunrise and sunset get their own icons.",
-             "<b>해 / 달</b> — 시침처럼 링을 따라 움직입니다. 달은 오늘 밤의 위상으로, 일출·일몰 무렵에는 전용 아이콘으로.")}</li>
-      <li>{T("<b>Minute dot</b> and a fading <b>seconds comet</b> (see below).",
-             "<b>분 점</b>과 꼬리가 흐려지는 <b>초침 코멧</b> (아래 참고).")}</li>
-      <li>{T("<b>Centre dot</b> — battery colour; a ring when the phone is disconnected. In 12-hour mode it becomes AM / PM.",
-             "<b>가운데 점</b> — 배터리 색. 휴대폰 연결이 끊기면 고리 모양. 12시간 모드에서는 AM / PM.")}</li>
-      <li>{T("<b>Four complication slots</b> and <b>rows above and below the time</b>.", "<b>컴플리케이션 네 칸</b>과 <b>시간 위아래의 줄</b>.")}</li>
-    </ul>
+<section class="ighead">
+  <h1>{name}</h1>
+  <p class="igintro">{intro}</p>
+  <div class="igcard">
+    {infographic(a + "watch.webp", (462, 680) if t2 else (472, 656), name, face_calls(t2), (-40, -90, -90, -135, 90, 90, 90, 135))}
+    <p class="links"><a class="btn" href="{store}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a> <span class="meta">v{VERSION}</span></p>
   </div>
 </section>
 
