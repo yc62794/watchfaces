@@ -681,8 +681,8 @@ def galaxy_watch():
 <section>
   <p class="testnote">{T("<b>This is an early test version.</b> It runs on a real Galaxy Watch 8, but other models have not been tried yet. Apart from the two photos near the end, the pictures on this page were drawn on a computer, so some things may look a little different. It is not on Google Play; you install it from a computer.",
                          "<b>초기 테스트 버전입니다.</b> 실제 갤럭시 워치 8에서 작동하는 것을 확인했고, 다른 모델은 아직 확인하지 못했습니다. 아래쪽의 실제 사진 두 장을 뺀 나머지 그림은 컴퓨터로 그린 것이라 실제와 조금 다르게 보일 수 있습니다. 구글 플레이에는 없으며 컴퓨터로 설치해야 합니다.")}</p>
-  <p>{T("<b>Works on the Galaxy Watch 4 and later</b>, including the Classic, Pro, FE, and Ultra models. The watch needs the One UI 6 Watch (Wear OS 5) update or newer; check in Settings → About watch → Software information. The Galaxy Watch 3 and older can't use it.",
-        "<b>갤럭시 워치 4 이상에서 사용할 수 있습니다.</b> 클래식, 프로, FE, 울트라 모델도 됩니다. One UI 6 Watch (Wear OS 5) 이상으로 업데이트되어 있어야 하며, 시계의 설정 → 워치 정보 → 소프트웨어 정보에서 확인할 수 있습니다. 갤럭시 워치 3 이하에서는 쓸 수 없습니다.")}</p>
+  <p>{T("<b>Works on the Galaxy Watch 4 and later</b>, including the Classic, Pro, FE, and Ultra models. The watch needs the One UI 6 Watch (Wear OS 5) update or newer; check in Settings → About watch → Software information. The Galaxy Watch 3 and older can't use it. It should also work on other round watches with Wear OS 5 or newer, but it has only been tested on a Galaxy Watch 8.",
+        "<b>갤럭시 워치 4 이상에서 사용할 수 있습니다.</b> 클래식, 프로, FE, 울트라 모델도 됩니다. One UI 6 Watch (Wear OS 5) 이상으로 업데이트되어 있어야 하며, 시계의 설정 → 워치 정보 → 소프트웨어 정보에서 확인할 수 있습니다. 갤럭시 워치 3 이하에서는 쓸 수 없습니다. Wear OS 5 이상인 다른 원형 시계에서도 작동할 것으로 보이지만, 지금까지는 갤럭시 워치 8에서만 테스트했습니다.")}</p>
 </section>
 
 <section>
