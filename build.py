@@ -718,7 +718,7 @@ def galaxy_watch():
     comp_html = "".join(f'<figure class="comp"><img src="{a}comp_{i}.png" alt="" loading="lazy"><figcaption><b>{T(*n)}</b>{T(*d)}</figcaption></figure>' for i, n, d in comps)
     body = f'''
 <section class="ighead">
-  <h1>YC Round Watchface</h1>
+  <h1 class="long">YC Round Watchface for Galaxy&nbsp;Watch</h1>
   <p class="igintro">{T("My 2023 Galaxy Watch 4 face, reborn. That design moved to the Pebble Round 2 and grew there, and now it is back on the Galaxy Watch with most of what it gained.",
           "2023년에 만든 갤럭시 워치 4 페이스가 새롭게 태어났습니다. 그 디자인이 Pebble Round 2로 옮겨가 발전했고, 이제 그동안 더해진 기능 대부분과 함께 갤럭시 워치로 돌아왔습니다.")}</p>
   <div class="igcard">

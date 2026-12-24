@@ -279,3 +279,4 @@ section[id] { scroll-margin-top: 60px; }
 }
 .igcard .igmeta { max-width: none; margin: 12px 0 0; text-align: center; }
 .ighead:has(+ .showsec) { border-bottom: 0; padding-bottom: 28px; }
+.ighead h1.long { font-size: clamp(28px, 4.4vw, 46px); text-wrap: balance; }
