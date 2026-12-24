@@ -8,7 +8,7 @@ STORE_T2 = "https://apps.repebble.com/yc-time-2-watchface_bf26cab696034ffaa2dc83
 STORE_DM = "https://apps.repebble.com/dot-matrix-face_2d85bc1e6d8b4e2fbb55435d"
 STORE_R2 = "https://apps.repebble.com/yc-round-2-watchface_e4878fd6a7d349a190c39779"
 PORTFOLIO = "https://yc62794.github.io/"
-VERSION = "1.15.1"
+VERSION = "1.16.0"
 GW_VERSION = "0.1.11"          # Galaxy Watch (Wear OS) version
 GW_APK = f"assets/download/yc-round-watchface-{GW_VERSION}.apk"
 
@@ -311,6 +311,13 @@ def face_page(key):
   <h2>{T("Outer ring: battery or daylight", "바깥 링: 배터리 또는 일광")}</h2>
   <p>{T("<b>Battery</b> (default): the ring fills with the charge. Green down to 70 %, fading to yellow at 30 % and to red at 10 %. The battery icon, % and centre dot use the same colour.",
         "<b>배터리</b>(기본): 충전량만큼 링이 채워집니다. 70 %까지 초록, 30 %에서 노랑, 10 %에서 빨강으로 바뀝니다. 배터리 아이콘, %, 가운데 점도 같은 색입니다.")}</p>
+  <p>{T("Turn on <b>Background ring</b> (off by default) and the used part stays as a grey ring, so you can see how much is gone as well as how much is left. It is only for the battery ring.",
+        "<b>Background ring</b>(기본 꺼짐)를 켜면 사용한 부분이 회색 링으로 남아, 남은 양과 쓴 양을 함께 볼 수 있습니다. 배터리 링에서만 쓰입니다.")}</p>
+  <div class="{cls}">
+    {shot(a + "bgring_off.png", T("45 %, background ring off", "45 %, 배경 링 끔"))}
+    {shot(a + "bgring_on.png", T("Background ring on", "배경 링 켬"))}
+    {shot(a + "bgring_light.png", T("On the light background", "밝은 배경에서"))}
+  </div>
   <p>{T("<b>Daylight</b>: the ring becomes the whole day, noon at the top. Golden from sunrise to sunset, cobalt blue at night, pink around sunrise and orange around sunset.",
         "<b>일광</b>: 링이 하루 전체가 되고 정오가 맨 위입니다. 일출부터 일몰까지 금색, 밤은 코발트 블루, 일출 무렵은 분홍색, 일몰 무렵은 주황색.")}</p>
   <p class="keynote ringnote">{T("<b>With the daylight ring, the hour marker (sun or moon) goes round once in 24 hours, not 12.</b> Noon is at the top, 6 PM on the right, midnight at the bottom, and 6 AM on the left. With the battery ring it moves like a normal 12-hour hand. The minute dot and the seconds comet are the same with both.",
@@ -358,7 +365,7 @@ def face_page(key):
   <h2>{T("Settings", "설정")}</h2>
   <p>{T("Open the face's settings in the Pebble app on your phone.", "휴대폰의 페블 앱에서 페이스 설정을 엽니다.")}</p>
   <ul class="cols">
-    <li>{T("Style, clock digits, background, outer ring, seconds comet", "스타일, 시계 숫자, 배경, 바깥 링, 초침 코멧")}</li>
+    <li>{T("Style, clock digits, background, outer ring, background ring, seconds comet", "스타일, 시계 숫자, 배경, 바깥 링, 배경 링, 초침 코멧")}</li>
     <li>{T("Four complication slots, their colours, text look, moon text", "컴플리케이션 네 칸과 색상, 글씨 스타일, 달 표시 방식")}</li>
     <li>{T("Top and bottom rows, your texts, when scrolling text moves", "위아래 줄, 나만의 문구, 흐르는 문구의 시점")}</li>
     <li>{T("Hour and minute colours, 12 / 24 hour, leading zero", "시·분 색상, 12 / 24시간, 시 앞의 0")}</li>
@@ -846,6 +853,8 @@ def galaxy_watch():
 # Changelog
 def changelog():
     rows = [
+        ("1.16.0", ("New option: Background ring. The used part of the battery ring stays visible in grey (off by default). Clearer explanation of the daylight ring in the settings.",
+                    "새 설정: 배경 링. 배터리 링에서 사용한 부분이 회색으로 남음 (기본 꺼짐). 설정의 일광 링 설명을 더 알기 쉽게 고침.")),
         ("1.15.1", ("The seconds comet fades in quickly and fades away smoothly.", "초침 코멧이 빠르게 나타나고 서서히 사라집니다.")),
         ("1.15.0", ("Easier on the battery: the seconds comet glides for 10 seconds when you flick your wrist or the light comes on, then disappears. This is the new default, also for watches that were on the old Gliding setting. Always gliding, every second, and off can still be chosen.",
                     "배터리 절약: 손목을 흔들거나 라이트가 켜질 때 초침 코멧이 10초 동안 움직인 뒤 사라집니다. 새 기본 설정이며, 이전에 '부드럽게'를 쓰던 시계도 이 설정으로 바뀝니다. 항상 부드럽게, 1초마다, 끄기도 고를 수 있습니다.")),
