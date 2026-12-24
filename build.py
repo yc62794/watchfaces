@@ -288,7 +288,7 @@ def face_calls(t2):
         (WHITE, ("Seconds comet", "초침 코멧"), ("Glides when you look, then fades away", "볼 때만 움직이고 서서히 사라짐")),
         (WHITE, ("Minute dot", "분 점"), ("Goes round once an hour", "한 시간에 한 바퀴")),
         (GREEN, ("Centre dot", "가운데 점"), ("Turns into a ring if your phone disconnects. AM / PM in 12-hour mode", "휴대폰 연결이 끊기면 고리 모양. 12시간 모드에서는 AM / PM")),
-        (GREEN, ("Outer ring", "바깥 링"), ("Your battery, or the whole day", "배터리 또는 하루 전체")),
+        (GREEN, ("Outer ring", "바깥 링"), ("Battery ring or daylight ring", "배터리 링 또는 일광 링")),
         (GREY, ("Bottom row", "아랫줄"), ("The weather in words, or anything the top row can show", "날씨 설명, 또는 윗줄에 넣을 수 있는 모든 것")),
     ]
     return [(c, p, y, a, b) for (c, a, b), p, y in zip(txt, pts, ys)]
@@ -299,7 +299,7 @@ def dm_calls():
         (WHITE, (118, 229), 20, ("Big dot-matrix time", "큰 도트 매트릭스 시간"), ("Hours over minutes, in the font all the faces use", "시 아래에 분. 모든 페이스가 쓰는 글꼴의 시작")),
         (GREY, (142, 332), 48, ("Middle dash", "가운데 선"), ("Becomes AM / PM in 12-hour mode", "12시간 모드에서는 AM / PM")),
         (YELLOW, (66, 440), 73, ("Three looks", "세 가지 스타일"), ("Dots, Scanline, or Bold", "점, 스캔라인, 볼드")),
-        (GREEN, (286, 154), 17, ("Meter", "게이지"), ("Your battery, or the whole day", "배터리 또는 하루 전체")),
+        (GREEN, (286, 154), 17, ("Meter", "게이지"), ("Battery or daylight", "배터리 또는 일광")),
         (WHITE, (404, 262), 42, ("Black or white", "검정 또는 흰색"), ("Set the left and right sides separately", "왼쪽과 오른쪽을 따로 설정")),
         (TEAL, (380, 392), 68, ("2 or 3 complications", "컴플리케이션 2~3칸"), ("You pick what each one shows", "칸마다 보여 줄 정보를 선택")),
     ]
@@ -315,7 +315,7 @@ def gw_calls():
         (WHITE, ("Seconds comet", "초침 코멧"), ("Goes round the edge once a minute", "1분에 한 바퀴 가장자리를 돕니다")),
         (WHITE, ("Minute dot", "분 점"), ("Goes round once an hour", "한 시간에 한 바퀴")),
         (GREEN, ("Centre dot", "가운데 점"), ("Shows the battery colour. AM / PM in 12-hour mode", "배터리 색. 12시간 모드에서는 AM / PM")),
-        (GREEN, ("Outer ring", "바깥 링"), ("Your battery, or the whole day", "배터리 또는 하루 전체")),
+        (GREEN, ("Outer ring", "바깥 링"), ("Battery ring or daylight ring", "배터리 링 또는 일광 링")),
         (GREY, ("Bottom row", "아랫줄"), ("The weather in words, or your next event", "날씨 설명 또는 다음 일정")),
     ]
     return [(c, p, y, a, b) for (c, a, b), p, y in zip(txt, pts, ys)]
