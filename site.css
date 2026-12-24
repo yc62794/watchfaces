@@ -277,3 +277,5 @@ section[id] { scroll-margin-top: 60px; }
   .ig ol { display: grid; gap: 14px; padding: 0 12px; }
   .ig li, .ig li.l, .ig li.r { position: relative; inset: auto; width: auto; transform: none; text-align: left; padding-left: 40px; min-height: 38px; }
 }
+.igcard .igmeta { max-width: none; margin: 12px 0 0; text-align: center; }
+.ighead:has(+ .showsec) { border-bottom: 0; padding-bottom: 28px; }

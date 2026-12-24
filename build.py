@@ -294,6 +294,33 @@ def face_calls(t2):
     return [(c, p, y, a, b) for (c, a, b), p, y in zip(txt, pts, ys)]
 
 
+def dm_calls():
+    return [
+        (WHITE, (118, 229), 20, ("Big dot-matrix time", "큰 도트 매트릭스 시간"), ("Hours over minutes, in the font all the faces use", "시 아래에 분. 모든 페이스가 쓰는 글꼴의 시작")),
+        (GREY, (142, 332), 48, ("Middle dash", "가운데 선"), ("Becomes AM / PM in 12-hour mode", "12시간 모드에서는 AM / PM")),
+        (YELLOW, (66, 440), 73, ("Three looks", "세 가지 스타일"), ("Dots, Scanline, or Bold", "점, 스캔라인, 볼드")),
+        (GREEN, (286, 154), 17, ("Meter", "게이지"), ("Your battery, or the whole day", "배터리 또는 하루 전체")),
+        (WHITE, (404, 262), 42, ("Black or white", "검정 또는 흰색"), ("Set the left and right sides separately", "왼쪽과 오른쪽을 따로 설정")),
+        (TEAL, (380, 392), 68, ("2 or 3 complications", "컴플리케이션 2~3칸"), ("You pick what each one shows", "칸마다 보여 줄 정보를 선택")),
+    ]
+
+
+def gw_calls():
+    pts = [(194, 197), (63, 239), (99, 440), (195, 552), (398, 217), (252, 350), (426, 420), (318, 501)]
+    ys = [15, 36, 61, 84, 15, 40, 63, 86]
+    txt = [
+        (GREEN, ("Top row", "윗줄"), ("Battery, weather, the date, or one of your watch's complications", "배터리, 날씨, 날짜, 또는 시계의 컴플리케이션")),
+        (YELLOW, ("Sun or moon", "해 또는 달"), ("Your hour hand. At night, the moon in its real phase", "시침 역할. 밤에는 실제 위상의 달")),
+        (TEAL, ("Four complications", "컴플리케이션 네 칸"), ("Built-in ones, or ones from your watch", "기본 제공 또는 시계의 컴플리케이션")),
+        (WHITE, ("Seconds comet", "초침 코멧"), ("Goes round the edge once a minute", "1분에 한 바퀴 가장자리를 돕니다")),
+        (WHITE, ("Minute dot", "분 점"), ("Goes round once an hour", "한 시간에 한 바퀴")),
+        (GREEN, ("Centre dot", "가운데 점"), ("Shows the battery colour. AM / PM in 12-hour mode", "배터리 색. 12시간 모드에서는 AM / PM")),
+        (GREEN, ("Outer ring", "바깥 링"), ("Your battery, or the whole day", "배터리 또는 하루 전체")),
+        (GREY, ("Bottom row", "아랫줄"), ("The weather in words, or your next event", "날씨 설명 또는 다음 일정")),
+    ]
+    return [(c, p, y, a, b) for (c, a, b), p, y in zip(txt, pts, ys)]
+
+
 def face_page(key):
     t2 = key == "t2"
     name = "YC Time 2 Watchface" if t2 else "YC Round 2 Watchface"
@@ -444,15 +471,13 @@ def dot_matrix():
         f'<figure class="comp"><img src="assets/dm/comp_{i}.png" alt="" loading="lazy"><figcaption><b>{T(*n)}</b>{T(*d)}</figcaption></figure>'
         for i, (n, d) in enumerate(COMPS_DM))
     body = f'''
-<section class="facehead">
-  <img class="bannerimg" src="assets/banner-dm.webp" alt="Dot Matrix Face">
-  <div>
-    <p class="meta">{T("Where it started", "시작점")}</p>
-    <h1>Dot Matrix Face</h1>
-    <p class="meta">Pebble Time 2 · 200 × 228 · v1.4.1</p>
-    <p>{T("The first of the three faces, and where the dot-matrix font was made. Hours stacked over minutes in big outlined dots, a dotted meter for the battery or the day, and two or three complications on the right.",
-          "세 페이스 중 첫 번째이자 도트 매트릭스 글꼴을 만든 곳. 큰 테두리 점으로 시 위에 분을 쌓고, 배터리나 하루를 보여주는 점 게이지, 오른쪽에 두세 개의 컴플리케이션.")}</p>
-    <p class="links"><a class="btn" href="{STORE_DM}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a></p>
+<section class="ighead">
+  <h1>Dot Matrix Face</h1>
+  <p class="igintro">{T("Made for the Pebble Time 2 (200 × 228, colour). The first of the faces, and where the dot-matrix font was made.",
+          "Pebble Time 2 (200 × 228, 컬러)용. 첫 번째 페이스이자 도트 매트릭스 글꼴이 시작된 곳입니다.")}</p>
+  <div class="igcard">
+    {infographic("assets/dm/watch.webp", (462, 680), "Dot Matrix Face", dm_calls(), (-90, -90, -90, 40, 90, 90))}
+    <p class="links"><a class="btn" href="{STORE_DM}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a> <span class="meta">v1.4.1</span></p>
   </div>
 </section>
 
@@ -461,20 +486,6 @@ def dot_matrix():
   <div class="origin">
     <figure><img src="assets/dm/layout.png" alt=""><figcaption>{T("The original layout, made in InDesign (200 × 228)", "처음 레이아웃, InDesign으로 제작 (200 × 228)")}</figcaption></figure>
     <figure><img src="assets/dm/default.png" alt=""><figcaption>{T("The face on the watch", "시계에 올린 페이스")}</figcaption></figure>
-  </div>
-</section>
-
-<section>
-  <h2>{T("The face", "페이스 구성")}</h2>
-  <div class="anatomy">
-    <img src="assets/dm/default.png" alt="" class="screen">
-    <ul>
-      <li>{T("<b>Time</b> — hours over minutes in the big outlined dot font. Leading zero on or off.", "<b>시간</b> — 큰 테두리 도트 글꼴로 시 위에 분. 시 앞의 0은 켜거나 끌 수 있습니다.")}</li>
-      <li>{T("<b>Between them</b> — a short dotted dash on a 24-hour clock, or a small dot-matrix AM / PM on a 12-hour clock.", "<b>시와 분 사이</b> — 24시간제에서는 짧은 점선, 12시간제에서는 작은 도트 매트릭스 AM / PM.")}</li>
-      <li>{T("<b>Meter</b> — two columns of dots beside the time: the battery, or the whole day (see below).", "<b>게이지</b> — 시간 옆 두 줄의 점: 배터리, 또는 하루 전체 (아래 참고).")}</li>
-      <li>{T("<b>Two or three complications</b> on the right, in short even letters, centred, with the same space above, between and below them.", "<b>오른쪽 두세 개의 컴플리케이션</b> — 짧고 고른 글자로 가운데 정렬, 위·사이·아래 간격은 같게.")}</li>
-      <li>{T("<b>Panels</b> — the left (time and meter) and the right (complications) can each be black or white.", "<b>패널</b> — 왼쪽(시간과 게이지)과 오른쪽(컴플리케이션)을 각각 검정 또는 흰색으로.")}</li>
-    </ul>
   </div>
 </section>
 
@@ -706,14 +717,14 @@ def galaxy_watch():
              ("watch", ("From your watch", "시계의 컴플리케이션"), ("World clock, sunrise / sunset, battery, and anything else your watch and its apps offer, in the face's font.", "세계 시계, 일출·일몰, 배터리 등 시계와 앱이 제공하는 것을 이 페이스의 글꼴로."))]
     comp_html = "".join(f'<figure class="comp"><img src="{a}comp_{i}.png" alt="" loading="lazy"><figcaption><b>{T(*n)}</b>{T(*d)}</figcaption></figure>' for i, n, d in comps)
     body = f'''
-<section class="facehead">
-  <img class="bannerimg" src="assets/banner-gw.webp" alt="YC Round Watchface">
-  <div>
-    <h1>YC Round Watchface</h1>
-    <p class="meta">{T("Galaxy Watch 4 and later", "갤럭시 워치 4 이상")} · v{GW_VERSION} · {T("Test version", "테스트 버전")}</p>
-    <p>{T("Made for Galaxy Watch. The round design from the 2018 smartwatch and the 2023 Galaxy Watch 4 face, rebuilt with much of what the Pebble faces have added since.",
+<section class="ighead">
+  <h1>YC Round Watchface</h1>
+  <p class="igintro">{T("Made for Galaxy Watch. The round design from the 2018 smartwatch and the 2023 Galaxy Watch 4 face, rebuilt with much of what the Pebble faces have added since.",
           "갤럭시 워치용. 2018년 스마트워치와 2023년 갤럭시 워치 4 페이스의 원형 디자인을, 그 뒤 페블 페이스에서 발전한 모습으로 다시 만들었습니다.")}</p>
+  <div class="igcard">
+    {infographic(a + "watch.webp", (500, 700), "YC Round Watchface", gw_calls(), (-40, -90, -90, -135, 90, 90, 90, 135))}
     <p class="links"><a class="btn" href="{GW_APK}" download>{T("Download APK (0.5 MB)", "APK 받기 (0.5 MB)")}</a><a class="btn ghost" href="#install">{T("How to install", "설치 방법")}</a></p>
+    <p class="meta igmeta">{T("Galaxy Watch 4 and later", "갤럭시 워치 4 이상")} · v{GW_VERSION} · {T("Test version", "테스트 버전")}</p>
   </div>
 </section>
 
@@ -729,22 +740,6 @@ def galaxy_watch():
                          "<b>초기 테스트 버전입니다.</b> 실제 갤럭시 워치 8에서 작동하는 것을 확인했고, 다른 모델은 아직 확인하지 못했습니다. 아래쪽의 실제 사진과 스크린샷을 뺀 나머지 그림은 컴퓨터로 그린 것이라 실제와 조금 다르게 보일 수 있습니다. 구글 플레이에는 없으며 컴퓨터로 설치해야 합니다.")}</p>
   <p>{T("<b>Works on the Galaxy Watch 4 and later</b>, including the Classic, Pro, FE, and Ultra models. The watch needs the One UI 8 Watch (Wear OS 6) update or newer; check in Settings → About watch → Software information. The Galaxy Watch 3 and older can't use it. It should also work on other round watches with Wear OS 6 or newer, but it has only been tested on a Galaxy Watch 8.",
         "<b>갤럭시 워치 4 이상에서 사용할 수 있습니다.</b> 클래식, 프로, FE, 울트라 모델도 됩니다. One UI 8 Watch (Wear OS 6) 이상으로 업데이트되어 있어야 하며, 시계의 설정 → 워치 정보 → 소프트웨어 정보에서 확인할 수 있습니다. 갤럭시 워치 3 이하에서는 쓸 수 없습니다. Wear OS 6 이상인 다른 원형 시계에서도 작동할 것으로 보이지만, 지금까지는 갤럭시 워치 8에서만 테스트했습니다.")}</p>
-</section>
-
-<section>
-  <h2>{T("The face", "페이스 구성")}</h2>
-  <div class="anatomy">
-    <img src="{a}hero.webp" alt="" class="screen">
-    <ul>
-      <li>{T("<b>Time</b> — big dot-matrix hour over minutes.", "<b>시간</b> — 위에는 시, 아래에는 분을 큰 도트 매트릭스로.")}</li>
-      <li>{T("<b>Outer ring</b> — the battery (or the day, see below).", "<b>바깥 링</b> — 배터리 (또는 하루 전체, 아래 참고).")}</li>
-      <li>{T("<b>Sun / moon</b> — goes round the edge as the hour hand; the moon shows tonight's phase, and sunrise and sunset get their own icons.",
-             "<b>해 / 달</b> — 시침처럼 가장자리를 따라 움직입니다. 달은 오늘 밤의 위상으로, 일출·일몰 무렵에는 전용 아이콘으로.")}</li>
-      <li>{T("<b>Minute dot</b> and a fading <b>seconds comet</b> (see below).", "<b>분 점</b>과 꼬리가 흐려지는 <b>초침 코멧</b> (아래 참고).")}</li>
-      <li>{T("<b>Centre dot</b> — battery colour. In 12-hour mode it becomes AM / PM.", "<b>가운데 점</b> — 배터리 색. 12시간 모드에서는 AM / PM.")}</li>
-      <li>{T("<b>Four complication slots</b> and <b>rows above and below the time</b>.", "<b>컴플리케이션 네 칸</b>과 <b>시간 위아래의 줄</b>.")}</li>
-    </ul>
-  </div>
 </section>
 
 <section>
