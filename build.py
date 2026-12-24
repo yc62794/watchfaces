@@ -10,7 +10,7 @@ STORE_DM = "https://apps.repebble.com/dot-matrix-face_2d85bc1e6d8b4e2fbb55435d"
 STORE_R2 = "https://apps.repebble.com/yc-round-2-watchface_e4878fd6a7d349a190c39779"
 PORTFOLIO = "https://yc62794.github.io/"
 VERSION = "1.16.0"
-GW_VERSION = "0.1.12"          # Galaxy Watch (Wear OS) version
+GW_VERSION = "0.1.13"          # Galaxy Watch (Wear OS) version
 GW_APK = f"assets/download/yc-round-watchface-{GW_VERSION}.apk"
 
 
@@ -784,6 +784,13 @@ def galaxy_watch():
   </div>
   <p class="note">{T("The watch works out sunrise and sunset itself, from the date and a place. Auto uses the middle of your time zone, so it can be off by a few minutes in Korea and by more in large time zones. Pick the nearest of 24 cities for better times.",
                      "일출·일몰은 날짜와 위치로 시계가 직접 계산합니다. 자동은 시간대의 가운데쯤을 기준으로 하므로 한국에서는 몇 분, 넓은 시간대에서는 그보다 더 차이 날 수 있습니다. 24개 도시 중 가까운 곳을 고르면 더 정확합니다.")}</p>
+  <p>{T("Turn on <b>Background ring</b> (off by default) and the used part of the battery ring stays as a grey ring, so you can see how much is gone as well as how much is left. It is only for the battery ring, and it is hidden on the always-on display.",
+        "<b>배경 링</b>(기본 꺼짐)을 켜면 배터리 링에서 사용한 부분이 회색 링으로 남아, 남은 양과 쓴 양을 함께 볼 수 있습니다. 배터리 링에서만 쓰이고, 항상 켜짐 화면에는 나오지 않습니다.")}</p>
+  <div class="shots">
+    {shot(a + "bgring_off.webp", T("45 %, background ring off", "45 %, 배경 링 끔"))}
+    {shot(a + "bgring_on.webp", T("Background ring on", "배경 링 켬"))}
+    {shot(a + "bgring_light.webp", T("On the light background", "밝은 배경에서"))}
+  </div>
 </section>
 
 <section>
@@ -831,7 +838,7 @@ def galaxy_watch():
   <ul class="cols">
     <li>{T("Look, theme and clock color", "스타일, 테마 및 시계 색상")}</li>
     <li>{T("Seconds comet and its style", "초 표시와 코멧 모양")}</li>
-    <li>{T("Ring, and the city for sunrise and sunset", "바깥 링, 일출·일몰 도시")}</li>
+    <li>{T("Ring, background ring, and the city for sunrise and sunset", "바깥 링, 배경 링, 일출·일몰 도시")}</li>
     <li>{T("Built-in complication for each of the four slots", "네 칸 각각의 기본 컴플리케이션")}</li>
     <li>{T("Built-in information for the top and bottom rows", "위아래 줄의 기본 정보")}</li>
     <li>{T("Complications from your watch, for all six places", "여섯 자리 모두에 넣을 수 있는 시계의 컴플리케이션")}</li>
@@ -851,10 +858,12 @@ def galaxy_watch():
 
 <section>
   <h2>{T("Screenshots from a real watch", "실제 시계 스크린샷")}</h2>
-  <p>{T("Taken on a Galaxy Watch 8 with the daylight ring. The orange dot on the left belongs to the watch, not the face.", "갤럭시 워치 8에서 일광 링으로 찍은 화면입니다. 왼쪽 주황색 점은 워치페이스가 아니라 시계가 표시하는 것입니다.")}</p>
+  <p>{T("Taken on a Galaxy Watch 8. The orange dot on the left belongs to the watch, not the face.", "갤럭시 워치 8에서 찍은 화면입니다. 왼쪽 주황색 점은 워치페이스가 아니라 시계가 표시하는 것입니다.")}</p>
   <div class="shots">
     {shot(a + "shot_scan.webp", T("Scanline", "스캔라인"))}
-    {shot(a + "shot_light.webp", T("Dots, light background (before 0.1.12)", "도트, 밝은 배경 (0.1.12 이전)"))}
+    {shot(a + "shot_dots.webp", T("Dots", "도트"))}
+    {shot(a + "shot_light.webp", T("Light background, red clock", "밝은 배경, 빨간 시계"))}
+    {shot(a + "shot_bgring.webp", T("Battery ring with background ring, at midnight", "배경 링을 켠 배터리 링, 자정"))}
   </div>
 </section>
 <section>
@@ -934,7 +943,7 @@ def changelog():
   <p class="lead">{T("The two YC faces are updated together with the same version numbers.", "두 YC 페이스는 같은 버전 번호로 함께 업데이트됩니다.")}</p>
 </section>
 <section><h2>YC Time 2 &amp; YC Round 2</h2><ol class="log">{li}</ol></section>
-<section><h2>{T("Galaxy Watch", "갤럭시 워치")}</h2><ol class="log"><li><span class="ver">0.1.12</span><p>{T("The Dots look has smaller gaps, so the clock, icons, and small text are easier to read. The always-on display now switches to the simple screen on the Galaxy Watch 8 that had the problem.", "도트 스타일의 점 간격을 좁혀 시간, 아이콘, 작은 글자가 더 잘 읽힙니다. 문제가 있던 갤럭시 워치 8에서 항상 켜짐 화면이 이제 간단한 화면으로 바뀝니다.")}</p></li><li><span class="ver">0.1.11</span><p>{T("Complications can be changed on the watch again; tapping a slot did nothing before. Shorter setting titles that fit the round screen. Now needs Wear OS 6 (One UI 8 Watch). The always-on display dims but still shows the full face; that is not fixed yet.", "시계에서 컴플리케이션을 바꿀 수 있습니다. 전에는 칸을 눌러도 아무 반응이 없었습니다. 둥근 화면에서 잘리던 설정 제목을 줄였습니다. 이제 Wear OS 6 (One UI 8 Watch)이 필요합니다. 항상 켜짐 화면은 어두워지지만 전체 화면이 그대로 나오며, 아직 고치는 중입니다.")}</p></li><li><span class="ver">0.1.8</span><p>{T("The battery turned red and empty just below 75%; its colors are right again. A fix to test for the always-on display, which could stay bright and frozen on Wear OS 6. Clearer theme pictures in the settings.", "배터리가 75% 아래로 내려가면 빨갛고 비어 보이던 문제를 고쳤습니다. Wear OS 6에서 항상 켜짐 화면으로 바뀌지 않고 밝은 채로 멈추던 문제의 수정안을 넣었습니다(테스트 중). 설정의 테마 그림도 알아보기 쉽게 바꿨습니다.")}</p></li><li><span class="ver">0.1.7</span><p>{T("Every setting option now has a picture; in the phone app they were empty circles. Sharper small text. The city list is last in the settings.", "모든 설정 항목에 그림을 넣었습니다. 휴대폰 앱에서 빈 원으로 보이던 문제를 고쳤습니다. 작은 글씨가 더 또렷해졌고, 도시 목록은 설정의 맨 끝으로 옮겼습니다.")}</p></li><li><span class="ver">0.1.6</span><p>{T("First public test version, for the Galaxy Watch 4 and later: four looks, dark and light themes, battery or daylight ring, the 2018 design's seconds comet in dots or as a gradient, six complication slots, and an always-on screen.", "갤럭시 워치 4 이상을 위한 첫 공개 테스트 버전: 네 가지 스타일, 어두운 테마와 밝은 테마, 배터리 링 또는 일광 링, 2018년 디자인의 초침 코멧(도트 또는 그라데이션), 컴플리케이션 여섯 칸, 항상 켜짐 화면.")}</p></li></ol></section>
+<section><h2>{T("Galaxy Watch", "갤럭시 워치")}</h2><ol class="log"><li><span class="ver">0.1.13</span><p>{T("New option: Background ring. The used part of the battery ring stays visible in grey (off by default). The clock dots now tighten right after updating; before, some watches kept the old ones until a restart.", "새 설정: 배경 링. 배터리 링에서 사용한 부분이 회색으로 남습니다 (기본 꺼짐). 업데이트하면 시간의 점 간격이 바로 바뀝니다. 전에는 재시작해야 바뀌는 시계가 있었습니다.")}</p></li><li><span class="ver">0.1.12</span><p>{T("The Dots look has smaller gaps, so the clock, icons, and small text are easier to read. The always-on display now switches to the simple screen on the Galaxy Watch 8 that had the problem.", "도트 스타일의 점 간격을 좁혀 시간, 아이콘, 작은 글자가 더 잘 읽힙니다. 문제가 있던 갤럭시 워치 8에서 항상 켜짐 화면이 이제 간단한 화면으로 바뀝니다.")}</p></li><li><span class="ver">0.1.11</span><p>{T("Complications can be changed on the watch again; tapping a slot did nothing before. Shorter setting titles that fit the round screen. Now needs Wear OS 6 (One UI 8 Watch). The always-on display dims but still shows the full face; that is not fixed yet.", "시계에서 컴플리케이션을 바꿀 수 있습니다. 전에는 칸을 눌러도 아무 반응이 없었습니다. 둥근 화면에서 잘리던 설정 제목을 줄였습니다. 이제 Wear OS 6 (One UI 8 Watch)이 필요합니다. 항상 켜짐 화면은 어두워지지만 전체 화면이 그대로 나오며, 아직 고치는 중입니다.")}</p></li><li><span class="ver">0.1.8</span><p>{T("The battery turned red and empty just below 75%; its colors are right again. A fix to test for the always-on display, which could stay bright and frozen on Wear OS 6. Clearer theme pictures in the settings.", "배터리가 75% 아래로 내려가면 빨갛고 비어 보이던 문제를 고쳤습니다. Wear OS 6에서 항상 켜짐 화면으로 바뀌지 않고 밝은 채로 멈추던 문제의 수정안을 넣었습니다(테스트 중). 설정의 테마 그림도 알아보기 쉽게 바꿨습니다.")}</p></li><li><span class="ver">0.1.7</span><p>{T("Every setting option now has a picture; in the phone app they were empty circles. Sharper small text. The city list is last in the settings.", "모든 설정 항목에 그림을 넣었습니다. 휴대폰 앱에서 빈 원으로 보이던 문제를 고쳤습니다. 작은 글씨가 더 또렷해졌고, 도시 목록은 설정의 맨 끝으로 옮겼습니다.")}</p></li><li><span class="ver">0.1.6</span><p>{T("First public test version, for the Galaxy Watch 4 and later: four looks, dark and light themes, battery or daylight ring, the 2018 design's seconds comet in dots or as a gradient, six complication slots, and an always-on screen.", "갤럭시 워치 4 이상을 위한 첫 공개 테스트 버전: 네 가지 스타일, 어두운 테마와 밝은 테마, 배터리 링 또는 일광 링, 2018년 디자인의 초침 코멧(도트 또는 그라데이션), 컴플리케이션 여섯 칸, 항상 켜짐 화면.")}</p></li></ol></section>
 <section><h2>Dot Matrix Face</h2><ol class="log"><li><span class="ver">1.4.1</span><p>{T("Heart rate now shows a number most of the time: a reading every 10 minutes while shown, the latest one from the past hour in between, updated as soon as a new reading arrives. Daylight meter in the new colours: cobalt blue night, pink sunrise.", "심박수가 대부분 숫자로 보입니다: 표시 중에는 10분마다 측정, 그 사이에는 지난 1시간의 최근 값, 새 측정값이 오면 바로 표시. 일광 게이지 새 색: 코발트 블루 밤, 분홍 일출.")}</p></li><li><span class="ver">1.4.0</span><p>{T("Dots, Scanline or Bold for the clock digits, the complications and the meter, each on its own. New complications: sunrise / sunset, time to sunrise / sunset, high, low, moon phase, tide and a second clock. All complication text short and even, centred; 2 or 3 complications with even spacing. Daylight meter as an option.", "시계 숫자, 컴플리케이션, 게이지를 각각 점, 스캔라인, 볼드로. 새 컴플리케이션: 일출·일몰, 일출·일몰까지 남은 시간, 최고·최저 기온, 달의 위상, 조수, 두 번째 시계. 컴플리케이션 글자를 짧고 고르게, 가운데 정렬. 컴플리케이션 2개 또는 3개, 고른 간격. 일광 게이지 선택 가능.")}</p></li><li><span class="ver">1.3.0</span><p>{T("Up to three complications (date, steps, heart rate, battery, temperature, weather with icon, sleep), change animation (scroll or dissolve), black or white panels, 12 / 24 hour.",
   "최대 세 개의 컴플리케이션 (날짜, 걸음 수, 심박수, 배터리, 기온, 아이콘이 있는 날씨, 수면), 바뀔 때 애니메이션 (스크롤 또는 디졸브), 검정 또는 흰색 패널, 12 / 24시간.")}</p></li></ol></section>
 '''
