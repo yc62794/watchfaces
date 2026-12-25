@@ -9,7 +9,7 @@ STORE_T2 = "https://apps.repebble.com/yc-time-2-watchface_bf26cab696034ffaa2dc83
 STORE_DM = "https://apps.repebble.com/dot-matrix-face_2d85bc1e6d8b4e2fbb55435d"
 STORE_R2 = "https://apps.repebble.com/yc-round-2-watchface_e4878fd6a7d349a190c39779"
 PORTFOLIO = "https://yc62794.github.io/"
-VERSION = "1.16.0"
+VERSION = "1.17.0"
 GW_VERSION = "0.1.17"          # Galaxy Watch (Wear OS) version
 GW_APK = f"assets/download/yc-round-watchface-{GW_VERSION}.apk"
 
@@ -435,10 +435,20 @@ def face_page(key):
 </section>
 
 <section>
+  <h2>{T("When the time changes", "시간이 바뀔 때")}</h2>
+  <p>{T("The big dot-matrix digits can move for half a second when they change: <b>Slide up</b> rolls the old digit out at the top while the new one follows from below, and <b>Dissolve</b> flips the dots one by one. Only the digits that change move. Off by default, because it uses a little more battery.",
+        "큰 도트 매트릭스 숫자가 바뀔 때 0.5초 동안 움직이게 할 수 있습니다. <b>Slide up</b>은 옛 숫자가 위로 빠져나가고 새 숫자가 아래에서 따라 올라오며, <b>Dissolve</b>는 점이 하나씩 바뀝니다. 바뀌는 숫자만 움직입니다. 배터리를 조금 더 쓰기 때문에 기본은 꺼짐입니다.")}</p>
+  <div class="shots">
+    {shot(a + "change_slide.webp", T("Slide up, 9:59 → 10:00", "Slide up, 9:59 → 10:00"))}
+    {shot(a + "change_dissolve.webp", T("Dissolve", "Dissolve"))}
+  </div>
+</section>
+
+<section>
   <h2>{T("Settings", "설정")}</h2>
   <p>{T("Open the face's settings in the Pebble app on your phone.", "휴대폰의 페블 앱에서 페이스 설정을 엽니다.")}</p>
   <ul class="cols">
-    <li>{T("Style, clock digits, background, outer ring, background ring, seconds comet", "스타일, 시계 숫자, 배경, 바깥 링, 배경 링, 초침 코멧")}</li>
+    <li>{T("Style, clock digits, time change animation, background, outer ring, background ring, seconds comet", "스타일, 시계 숫자, 시간 변경 애니메이션, 배경, 바깥 링, 배경 링, 초침 코멧")}</li>
     <li>{T("Four complication slots, their colours, text look, moon text", "컴플리케이션 네 칸과 색상, 글씨 스타일, 달 표시 방식")}</li>
     <li>{T("Top and bottom rows, your texts, when scrolling text moves", "위아래 줄, 나만의 문구, 흐르는 문구의 시점")}</li>
     <li>{T("Hour and minute colours, 12 / 24 hour, leading zero", "시·분 색상, 12 / 24시간, 시 앞의 0")}</li>
@@ -928,6 +938,8 @@ def galaxy_watch():
 # Changelog
 def changelog():
     rows = [
+        ("1.17.0", ("New option: When the time changes. The big dot-matrix digits can slide up or dissolve (off by default).",
+                    "새 설정: 시간이 바뀔 때. 큰 도트 매트릭스 숫자가 위로 올라가거나(Slide up) 점이 하나씩 바뀜(Dissolve) (기본 꺼짐).")),
         ("1.16.0", ("New option: Background ring. The used part of the battery ring stays visible in grey (off by default). Clearer explanation of the daylight ring in the settings.",
                     "새 설정: 배경 링. 배터리 링에서 사용한 부분이 회색으로 남음 (기본 꺼짐). 설정의 일광 링 설명을 더 알기 쉽게 고침.")),
         ("1.15.1", ("The seconds comet fades in quickly and fades away smoothly.", "초침 코멧이 빠르게 나타나고 서서히 사라집니다.")),
