@@ -261,7 +261,7 @@ var YC = (function () {
       var q = (L - i + T) % T, lo = 0, hi = N; while (hi - lo > 1) { var md = lo + hi >> 1; if (len[md] <= q) lo = md; else hi = md; }
       var u = (q - len[lo]) / (len[hi] - len[lo] || 1), dx = pts[hi][0] - pts[lo][0], dy = pts[hi][1] - pts[lo][1], n = Math.hypot(dx, dy) || 1, x = pts[lo][0] + dx * u, y = pts[lo][1] + dy * u;
       e.fillStyle = 'rgba(255,255,255,' + ((gw ? .75 : 1) * (1 - Math.max(0, i) / tail)).toFixed(2) + ')'; e.beginPath();
-      if (gw) for (var c = -1; c < 2; c++) if (i >= 0 || !c) { e.moveTo(x - dy / n * c * 6 * Z + 2 * Z, y + dx / n * c * 6 * Z); e.arc(x - dy / n * c * 6 * Z, y + dx / n * c * 6 * Z, 2 * Z, 0, 7); }
+      if (gw) { for (var c = -1; c < 2; c++) if (i >= 0 || !c) { e.moveTo(x - dy / n * c * 6 * Z + 2 * Z, y + dx / n * c * 6 * Z); e.arc(x - dy / n * c * 6 * Z, y + dx / n * c * 6 * Z, 2 * Z, 0, 7); } }
       else e.arc(x, y, (i ? 2.4 : 4) * Z, 0, 7);
       e.fill();
     }
