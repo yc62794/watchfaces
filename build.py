@@ -43,7 +43,7 @@ SITE = "https://yc62794.github.io/watchfaces/"
 OG = {"time-2.html": "t2", "round-2.html": "r2", "dot-matrix.html": "dm", "galaxy-watch.html": "gw"}
 
 
-def page(fname, title, body, desc):
+def page(fname, title, body, desc, top=""):
     og = OG.get(fname, "home")
     ow, oh = (1120, 720) if og == "home" else (1440, 640)
     nav = "".join(
@@ -69,8 +69,8 @@ def page(fname, title, body, desc):
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preload" href="assets/fonts/YCDot-Scanline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
-<script>try{{var l=localStorage.getItem("yc-wf-lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");document.documentElement.dataset.lang=l;}}catch(e){{document.documentElement.dataset.lang="en";}}</script>
+<link rel="stylesheet" href="site.css?v=20261226">
+<script>try{{var l=localStorage.getItem("yc-wf-lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");document.documentElement.dataset.lang=l;}}catch(e){{document.documentElement.dataset.lang="en";}}try{{document.documentElement.dataset.look=localStorage.getItem("yc-wf-look")||"";}}catch(e){{}}</script>
 </head>
 <body>
 <header class="top">
@@ -78,17 +78,26 @@ def page(fname, title, body, desc):
   <nav>{nav}</nav>
   <button class="lang" type="button" aria-label="Language / 언어"><span class="en">한국어</span><span class="ko" lang="ko">English</span></button>
 </header>
+{top}
+<div class="dots" aria-hidden="true"><div></div></div>
+<div class="oc-trail" data-pixel-trail data-size="16" data-fade="600" aria-hidden="true"></div>
 <main>
 {body}
 </main>
+<div class="pattern" aria-hidden="true"></div>
 <footer>
+<div class="fwrap">
   <p>{T("Designed by Ye-Chan Jeoung. Code written with an AI coding assistant (Claude) from his designs and specs.",
         "디자인 정예찬. 코드는 그의 디자인과 사양을 바탕으로 AI 코딩 도우미(Claude)가 작성했습니다.")}</p>
-  <p>{T("Fonts: PixelFonts by mcer12 (MIT; the clock font, also the titles on this site), NanumSquare and NanumSquareRound by Naver, Galmuri by quiple (SIL OFL). Weather, sunrise / sunset and tide: Open-Meteo.",
-        "글꼴: PixelFonts (mcer12, MIT, 시계 숫자이자 이 사이트의 제목), 나눔스퀘어·나눔스퀘어라운드 (네이버), 갈무리 (quiple, SIL OFL). 날씨, 일출·일몰, 조석: Open-Meteo.")}</p>
+  <p>{T("Fonts: PixelFonts by mcer12 (MIT; the clock font, also the titles on this site), NanumSquare and NanumSquareRound by Naver, Galmuri by quiple (SIL OFL). Weather, sunrise / sunset and tide: Open-Meteo. Moving background: Paper Shaders.",
+        "글꼴: PixelFonts (mcer12, MIT, 시계 숫자이자 이 사이트의 제목), 나눔스퀘어·나눔스퀘어라운드 (네이버), 갈무리 (quiple, SIL OFL). 날씨, 일출·일몰, 조석: Open-Meteo. 움직이는 배경: Paper Shaders.")}</p>
   <p><a href="{PORTFOLIO}">{T("Ye-Chan Jeoung — portfolio ↗", "정예찬 포트폴리오 ↗")}</a></p>
+  <p class="sign"><span>© 2026 {T("Ye-Chan Jeoung", "정예찬")}</span><span>{T("Industrial Designer · South Korea", "산업디자이너 · 대한민국")}</span></p>
+</div>
 </footer>
-<script src="site.js"></script>
+<script src="assets/vendor/paper-shaders-0.0.84.js"></script>
+{'<script src="assets/live/gw.js?v=20261226"></script>' if fname == "galaxy-watch.html" else ""}
+<script src="site.js?v=20261226"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "4e5f0f21d9114865952fa65a0bcf9203"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -181,33 +190,10 @@ def home():
 
 <section class="story">
   <h2>{T("Where it came from", "시작")}</h2>
-  <div class="tl">
-    <div class="tlrow">
-      <div class="tlyear">2018</div>
-      <div class="tltext"><h3>{T("A smartwatch for a summer assignment", "여름 과제로 디자인한 스마트워치")}</h3>
-        <p>{T("An industrial design assignment: a round smartwatch, modelled in Fusion 360, and its screen, drawn in Illustrator. Big hours and minutes stacked on top of each other, small readouts (heart rate, steps, temperature, date) on either side. Every face since starts from this layout.",
-              "산업디자인 여름 과제로 디자인한 원형 스마트워치(Fusion 360으로 모델링)와 그 화면(Illustrator로 제작). 위아래로 쌓은 큰 시와 분, 양옆의 작은 정보(심박, 걸음 수, 기온, 날짜). 이후의 모든 워치페이스가 이 레이아웃에서 시작합니다.")}</p>
-        <p class="meta">Fusion 360 · Illustrator</p></div>
-      <div class="tlpics two"><figure><img src="assets/origin/2018-screen.png" alt="" loading="lazy"><figcaption>{T("The screen, drawn in Illustrator", "Illustrator로 그린 화면")}</figcaption></figure><figure><img src="assets/origin/2018-close.webp" alt="" loading="lazy"><figcaption>{T("The watch, modelled in Fusion 360", "Fusion 360으로 모델링한 시계")}</figcaption></figure></div>
-    </div>
-    <div class="tlrow">
-      <div class="tlyear">2023</div>
-      <div class="tltext"><h3>{T("Galaxy Watch 4", "갤럭시 워치 4")}</h3>
-        <p>{T("The screen made real in WatchFace Studio for a Galaxy Watch 4, updated in 2024: a NanumSquareRound version and a dot-digit version, with battery, heart rate, steps, sunrise or sunset, the date and the next calendar event.",
-              "그 화면을 WatchFace Studio로 갤럭시 워치 4에서 쓰는 워치페이스로 만들고 2024년에 업데이트했습니다. 나눔스퀘어라운드 버전과 도트 숫자 버전. 배터리, 심박, 걸음 수, 일출·일몰, 날짜, 다음 일정을 보여 줍니다.")}</p>
-        <p class="meta">WatchFace Studio</p></div>
-      <div class="tlpics"><img src="assets/origin/2023-gw4.webp" alt="" loading="lazy"></div>
-    </div>
-    <div class="tlrow">
-      <div class="tlyear">2026</div>
-      <div class="tltext"><h3>{T("Pebble", "페블")}</h3>
-        <p>{T("First the Dot Matrix Face for the Time 2, from a layout made in InDesign; that is where the dot-matrix font was made. Then the round design for the Round 2 using that font, and the round design ported back to the Time 2. The two YC faces are now updated together, mostly from users' requests.",
-              "먼저 InDesign 레이아웃에서 시작한 Time 2용 도트 매트릭스 페이스. 여기서 도트 매트릭스 글꼴을 만들었습니다. 그 글꼴로 Round 2용 원형 디자인을 만들고, 그 디자인을 다시 Time 2로 옮겼습니다. 두 YC 페이스는 지금 주로 사용자 요청을 받아 함께 업데이트합니다.")}</p>
-        <p class="meta">InDesign · CloudPebble · C · JavaScript</p></div>
-      <div class="tlpics two"><img src="assets/dm/layout.png" alt="" loading="lazy" class="px"><img src="assets/r2/hero.png" alt="" loading="lazy"></div>
-    </div>
-  </div>
-  <p><a href="how-it-works.html">{T("How the faces are made →", "제작 과정 보기 →")}</a></p>
+  <a class="path" href="how-it-works.html">
+    <ol><li><img src="assets/origin/2018-screen.png" alt="" loading="lazy"><b>2018</b></li><li><img src="assets/origin/2023-rounded.webp" alt="" loading="lazy"><b>2023</b></li><li class="rect"><img src="assets/dm/default.png" alt="" loading="lazy"><b>2026</b></li><li><img src="assets/r2/hero.png" alt="" loading="lazy"><b>2026</b></li><li class="rect"><img src="assets/t2/hero.png" alt="" loading="lazy"><b>2026</b></li><li><img src="assets/gw/hero.webp" alt="" loading="lazy"><b>2026</b></li></ol>
+    <p>{T("One layout, from a 2018 school assignment to four watchfaces.", "2018년 학교 과제의 레이아웃 하나에서 네 개의 워치페이스까지.")} <span class="go">{T("See how it's made →", "제작 과정 보기 →")}</span></p>
+  </a>
 </section>
 '''
     return page("index.html", "YC Watchfaces for Pebble Smartwatches", body,
@@ -250,6 +236,28 @@ def pin(n, col, x=0, y=0, lean=0):
     return (f'<g transform="translate({x} {y})"><path transform="rotate({lean})" d="M0 0 C-5 -14 -24 -27 -24 -48 A24 24 0 1 1 24 -48 C24 -27 5 -14 0 0 Z" '
             f'fill="{col}" stroke="#101012" stroke-width="2.5" stroke-linejoin="round"/><circle cx="{cx:.1f}" cy="{cy:.1f}" r="16.5" fill="#17171a"/>'
             f'<text x="{cx:.1f}" y="{cy + 8:.1f}">{n}</text></g>')
+
+
+def looks(face):
+    names = [("dots", "Dots", "점", "'YC Dot Dots'"), ("scan", "Scanline", "스캔라인", "'YC Dot Scanline'"), ("bold", "Bold", "볼드", "'YC Dot Bold'"), ("round", "Rounded", "라운드", "'YC Rounded'")]
+    bs = "".join(f'<button type="button" data-look="{k}"><b style="font-family:{f}" aria-hidden="true">10</b>{T(en, ko)}</button>' for k, en, ko, f in names if k != "round" or face != "dm")
+    heart = {"t2": 1, "gw": 1}.get(face)
+    bat = ("the daylight where you are", "낮과 밤의 길이") if face == "dm" else ("your battery", "기기의 배터리")
+    note = (T(f"This clock is live: your time, {bat[0]}, and the weather in your time zone's main city. " + ("Steps and heart rate come from your mouse and scrolling." if heart else "Steps come from your mouse and scrolling."),
+              f"실제로 움직이는 시계입니다. 지금 시각, {bat[1]}, 시간대 대표 도시의 날씨를 보여 줍니다. " + ("걸음 수와 심박수는 마우스와 스크롤 움직임으로 올라갑니다." if heart else "걸음 수는 마우스와 스크롤 움직임으로 올라갑니다.")))
+    return f'<div class="looks" role="group" aria-label="Look / 스타일">{bs}</div>', f'<p class="livenote">{note}</p>'
+
+
+# The live clock at the top of a face page. The middle is drawn by the face's own code (site.js, assets/live).
+def live(face, h1, get):
+    pick, note = looks(face)
+    return f'''<section class="live live-{face}">
+  {h1}
+  <p class="lget">{get}</p>
+  <div class="lring"><canvas class="edge" aria-hidden="true"></canvas><div class="lface"><canvas class="screen-live" data-face="{face}" aria-hidden="true"></canvas></div></div>
+  {pick}
+</section>
+{note}'''
 
 
 def infographic(img, size, name, calls, lean):
@@ -341,7 +349,6 @@ def face_page(key):
                "Pebble Round 2 (260 × 260, 컬러)용. 2018년 스마트워치와 갤럭시 워치 4 페이스에서 이어진 원조 원형 디자인."))
     body = f'''
 <section class="ighead">
-  <h1>{name}</h1>
   <p class="igintro">{intro}</p>
   <div class="igcard">
     {infographic(a + "watch.webp", (462, 680) if t2 else (472, 656), name, face_calls(t2), (-40, -90, -90, -135, 90, 90, 90, 135))}
@@ -443,7 +450,7 @@ def face_page(key):
 </section>
 '''
     fname = "time-2.html" if t2 else "round-2.html"
-    return page(fname, f"{name} — YC Watchfaces", body, f"{name}: features, complications and settings.")
+    return page(fname, f"{name} — YC Watchfaces", body, f"{name}: features, complications and settings.", live(key, f"<h1>{name}</h1>", f'<a class="btn" href="{store}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a>'))
 
 
 # ---------------------------------------------------------------------------------------------
@@ -472,7 +479,6 @@ def dot_matrix():
         for i, (n, d) in enumerate(COMPS_DM))
     body = f'''
 <section class="ighead">
-  <h1>Dot Matrix Face</h1>
   <p class="igintro">{T("Made for the Pebble Time 2 (200 × 228, colour). The first of the faces, and where the dot-matrix font was made.",
           "Pebble Time 2 (200 × 228, 컬러)용. 첫 번째 페이스이자 도트 매트릭스 글꼴이 시작된 곳입니다.")}</p>
   <div class="igcard">
@@ -562,7 +568,7 @@ def dot_matrix():
         "같은 도트 글꼴이 <a href=\"round-2.html\">YC Round 2 Watchface</a>와 <a href=\"time-2.html\">YC Time 2 Watchface</a>로 이어졌고, 거기서 스캔라인과 볼드 모양이 더해졌습니다.")}</p>
 </section>
 '''
-    return page("dot-matrix.html", "Dot Matrix Face — YC Watchfaces", body, "Dot Matrix Face: the first YC Pebble watchface, where the dot-matrix font started. Features, complications and settings.")
+    return page("dot-matrix.html", "Dot Matrix Face — YC Watchfaces", body, "Dot Matrix Face: the first YC Pebble watchface, where the dot-matrix font started. Features, complications and settings.", live("dm", "<h1>Dot Matrix Face</h1>", f'<a class="btn" href="{STORE_DM}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a>'))
 
 
 # ---------------------------------------------------------------------------------------------
@@ -606,22 +612,40 @@ def how():
            "페블에서는 휴대폰이 일출·일몰 시각을 보내 줍니다. Wear OS에서는 컴플리케이션으로 다음 일출이나 일몰을 볼 수는 있지만, 링은 그 값을 쓸 수 없고 페이스는 지금 어디에 있는지도 알 수 없습니다. 대신 날짜와 시간대는 알기 때문에 시계가 직접 계산합니다. 그날 태양이 적도에서 남북으로 얼마나 벗어나 있는지, 그 위도에서 해가 얼마나 오래 떠 있는지를 구합니다. 위치는 시간대의 가운데쯤이거나 24개 도시 중 가까운 곳입니다. 1년 치를 천문 계산 라이브러리와 비교했을 때 도시들의 오차는 약 5분 이내였습니다."),
          "assets/gw/day_0.webp", "assets/gw/day_2.webp"),
     ]
-    # Where the design came from, before the numbered parts (the longer version is on the home page)
-    origins = [
-        ("2018", T("A layout from a school assignment", "학교 과제에서 나온 레이아웃"),
-         T("It began as a smartwatch for a summer design assignment: the watch modelled in Fusion 360, the screen drawn in Illustrator. Big hours stacked over big minutes in the middle, small readouts on both sides. The YC faces still use that layout.",
-           "여름 디자인 과제로 만든 스마트워치에서 시작했습니다. 시계는 Fusion 360으로 모델링하고 화면은 Illustrator로 그렸습니다. 가운데에 큰 시와 분을 위아래로 쌓고, 양옆에 작은 정보를 두었습니다. YC 페이스는 지금도 이 레이아웃을 씁니다."),
-         ["assets/origin/2018-screen.png", "assets/origin/2018-close.webp"]),
-        ("2023", T("The first one on a real watch", "실제 시계에 올린 첫 워치페이스"),
-         T("The same screen, rebuilt in WatchFace Studio for a Galaxy Watch 4 and updated in 2024. It came in two versions, NanumSquareRound and dot digits. Those became the two styles of the YC faces: rounded and dot matrix.",
-           "같은 화면을 WatchFace Studio로 갤럭시 워치 4용으로 다시 만들고 2024년에 업데이트했습니다. 나눔스퀘어라운드와 도트 숫자, 두 가지 버전이 있었고, 이것이 YC 페이스의 두 가지 스타일인 라운드와 도트 매트릭스가 되었습니다."),
-         ["assets/origin/2023-gw4.webp"]),
+    # Where the design came from: one watch screen that changes shape as you scroll through the stages.
+    # (year, screen shape, pictures on the screen, title, text, tools)
+    stages = [
+        ("2018", "round", ["assets/origin/2018-screen.png", "assets/origin/2018-watch.webp"], T("A school assignment", "학교 과제"),
+         T("A round smartwatch for a summer design assignment. Big hours stacked over big minutes, small readouts on both sides. The YC faces still use that layout.",
+           "여름 디자인 과제로 만든 원형 스마트워치. 가운데에 큰 시와 분을 위아래로 쌓고, 양옆에 작은 정보를 두었습니다. YC 페이스는 지금도 이 레이아웃을 씁니다."),
+         "Fusion 360 · Illustrator"),
+        ("2023", "round", ["assets/origin/2023-rounded.webp", "assets/origin/2023-dots.webp"], T("On a real watch", "실제 시계 위로"),
+         T("The same screen, rebuilt for a Galaxy Watch 4 in two versions: rounded and dot digits. Those became the two styles of the YC faces.",
+           "같은 화면을 갤럭시 워치 4용으로 다시 만들었습니다. 라운드와 도트 숫자, 두 가지 버전이 있었고, 이것이 YC 페이스의 두 가지 스타일이 되었습니다."),
+         "WatchFace Studio"),
+        ("2026", "square", ["assets/dm/default.png"], T("The first Pebble face", "첫 페블 페이스"),
+         T("The Dot Matrix Face, a new layout for the rectangular Time 2: stacked digits, a battery stripe, and complications beside it. The dot-matrix font started here.",
+           "사각형 Time 2를 위한 새 레이아웃, 도트 매트릭스 페이스. 위아래로 쌓은 숫자와 배터리 줄, 그 옆의 컴플리케이션. 도트 매트릭스 글꼴이 여기서 시작되었습니다."),
+         "InDesign · C"),
+        ("2026", "round", ["assets/r2/hero.png"], T("The round layout returns", "돌아온 원형 레이아웃"),
+         T("The 2018 layout and the new font come together for the Pebble Round 2.",
+           "2018년의 레이아웃과 새 글꼴이 Pebble Round 2에서 만났습니다."),
+         "C · JavaScript"),
+        ("2026", "rect", ["assets/t2/hero.png"], T("Round design, square screen", "원형 디자인을 사각 화면에"),
+         T("On the Time 2, the ring, the sun, and the seconds comet follow the rounded corners instead of a circle.",
+           "Time 2에서는 링과 해, 초침 코멧이 원 대신 둥근 모서리를 따라갑니다."),
+         "C · JavaScript"),
+        ("2026", "round", ["assets/gw/hero.webp"], T("Back to the Galaxy Watch", "다시 갤럭시 워치로"),
+         T("Someone with a Galaxy Watch 8 wanted one, so the design went back to where it first ran, written again from scratch.",
+           "갤럭시 워치 8을 쓰는 분이 갖고 싶어 해서, 처음 작동했던 시계로 돌아갔습니다. 코드는 처음부터 다시 썼습니다."),
+         "Watch Face Format (XML)"),
     ]
-    out = []
-    for year, h, p, ims in origins:
-        pics = "".join(f'<img src="{im}" alt="" loading="lazy">' for im in ims)
-        out.append(f'<section class="how yearcard"><div class="num">{year}</div><div><h2>{h}</h2><p>{p}</p></div>'
-                   f'<div class="pair{" one" if len(ims) == 1 else ""}">{pics}</div></section>')
+    screens = "".join(f'<div class="scr{" on" if n == 0 else ""}">' + "".join(f'<img src="{im}" alt="">' for im in ims) + "</div>"
+                      for n, (_, _, ims, _, _, _) in enumerate(stages))
+    steps = "".join(f'<li class="stage{" on" if n == 0 else ""}" data-shape="{shape}"><p class="yr">{year}</p><h2>{h}</h2><p>{p}</p><p class="meta">{tools}</p></li>'
+                    for n, (year, shape, _, h, p, tools) in enumerate(stages))
+    out = [f'<section class="stages"><div class="stagewatch" aria-hidden="true"><div class="dial" data-shape="round"><div class="glass">{screens}</div></div></div>'
+           f'<ol>{steps}</ol></section>']
     for i, (h, p, im1, im2) in enumerate(items, 1):
         pics = ""
         if im1:
@@ -718,7 +742,6 @@ def galaxy_watch():
     comp_html = "".join(f'<figure class="comp"><img src="{a}comp_{i}.png" alt="" loading="lazy"><figcaption><b>{T(*n)}</b>{T(*d)}</figcaption></figure>' for i, n, d in comps)
     body = f'''
 <section class="ighead">
-  <h1 class="long">YC Round Watchface for Galaxy&nbsp;Watch</h1>
   <p class="igintro">{T("My 2023 Galaxy Watch 4 face, reborn. That design moved to the Pebble Round 2 and grew there, and now it is back on the Galaxy Watch with most of what it gained.",
           "2023년에 만든 갤럭시 워치 4 페이스가 새롭게 태어났습니다. 그 디자인이 Pebble Round 2로 옮겨가 발전했고, 이제 그동안 더해진 기능 대부분과 함께 갤럭시 워치로 돌아왔습니다.")}</p>
   <div class="igcard">
@@ -898,7 +921,7 @@ def galaxy_watch():
   </div>
 </section>
 '''
-    return page("galaxy-watch.html", "Galaxy Watch — YC Watchfaces", body, "YC Round Watchface for the Galaxy Watch 4 and later, tested on a Galaxy Watch 8: download, install guide, and settings.")
+    return page("galaxy-watch.html", "Galaxy Watch — YC Watchfaces", body, "YC Round Watchface for the Galaxy Watch 4 and later, tested on a Galaxy Watch 8: download, install guide, and settings.", live("gw", "<h1>YC Round Watchface <span>for Galaxy&nbsp;Watch</span></h1>", f'<a class="btn" href="{GW_APK}" download>{T("Download APK (3.2 MB)", "APK 받기 (3.2 MB)")}</a><a class="btn ghost" href="#install">{T("How to install", "설치 방법")}</a>'))
 
 
 # ---------------------------------------------------------------------------------------------

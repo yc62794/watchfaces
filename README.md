@@ -10,3 +10,6 @@ Live at https://yc62794.github.io/watchfaces/
 - Titles use the watch clock's own dot font: `tools/make_webfont.py` turns `tools/bdf/pixelfont_3d_21x11_bold.bdf` (PixelFonts by mcer12, MIT) into `assets/fonts/YCDot-{Dots,Scanline,Bold}.woff2`, drawn the way the watch draws its clock cells.
 
 - `galaxy-watch.html` covers the Galaxy Watch (Wear OS) version. Its APK is in `assets/download`; for a new one, add the file and change `GW_VERSION` in `build.py`. Its pictures in `assets/gw` are computer renders. Never put the signing key in this repo.
+
+- The live clocks at the top of the face pages (`assets/live`) are the faces' own drawing code, compiled for the browser, and the Galaxy Watch face's layout turned into canvas code. The scripts and sources that build them are kept outside this repo.
+- The background dots use Paper Shaders (`assets/vendor`, Apache 2.0). The pixel trail is from fancy by Daniel Petho (MIT).

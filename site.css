@@ -1,12 +1,17 @@
 @font-face { font-family: "Galmuri11"; src: url("assets/fonts/Galmuri11.woff2") format("woff2"); font-display: swap; }
 /* The watch clock's own dot font (tools/make_webfont.py): scanline for big titles, bold where it is small. */
 @font-face { font-family: "YC Dot Scanline"; src: url("assets/fonts/YCDot-Scanline.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "YC Dot Dots"; src: url("assets/fonts/YCDot-Dots.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "YC Dot Bold"; src: url("assets/fonts/YCDot-Bold.woff2") format("woff2"); font-display: swap; }
 :root {
   --bg: #1a1a1c; --panel: #232326; --line: #37373c; --text: #f1f0ec; --dim: #a6a6ac;
   --accent: #ffaa00; --green: #2ecc40; --navy: #5555aa;
+  --dot: "YC Dot Scanline"; --trail: #c98a12;
   color-scheme: dark;
 }
+/* the visitor's look, like the clock setting on the watch (top bar) */
+:root[data-look="dots"] { --dot: "YC Dot Dots"; }
+:root[data-look="bold"] { --dot: "YC Dot Bold"; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--text);
@@ -34,7 +39,7 @@ html[data-lang="ko"] body { word-break: keep-all; }
 main { max-width: 1080px; margin: 0 auto; padding: 0 24px 40px; }
 section { padding: 36px 0; border-bottom: 1px solid var(--line); }
 section:last-child { border-bottom: 0; }
-h1, h2 { font-family: "YC Dot Scanline", "Galmuri11", "Pretendard", monospace; font-weight: normal; line-height: 1.25; letter-spacing: .02em; }
+h1, h2 { font-family: var(--dot), "Galmuri11", "Pretendard", monospace; font-weight: normal; line-height: 1.25; letter-spacing: .02em; }
 h3 { font-family: "Galmuri11", "Pretendard", sans-serif; font-weight: normal; line-height: 1.3; }
 h1 { font-size: clamp(34px, 6vw, 56px); margin: 0 0 14px; }
 h2 { font-size: 32px; margin: 0 0 16px; color: var(--accent); }
@@ -96,7 +101,7 @@ p { margin: 0 0 12px; max-width: 760px; }
 .cols li { break-inside: avoid; margin-bottom: 6px; }
 
 .how { display: grid; grid-template-columns: 56px 1fr 300px; gap: 20px; align-items: start; }
-.how .num { font-family: "YC Dot Scanline", "Galmuri11", monospace; color: var(--accent); font-size: 34px; line-height: 1; padding-top: 2px; }
+.how .num { font-family: var(--dot), "Galmuri11", monospace; color: var(--accent); font-size: 34px; line-height: 1; padding-top: 2px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 .log { list-style: none; padding: 0; margin: 0; }
@@ -139,7 +144,7 @@ footer p { margin: 0 0 6px; max-width: none; }
 
 .tl { display: grid; gap: 28px; margin: 8px 0 20px; }
 .tlrow { display: grid; grid-template-columns: 70px 1fr 1.2fr; gap: 22px; align-items: start; }
-.tlyear { font-family: "YC Dot Scanline", "Galmuri11", monospace; color: var(--accent); font-size: 34px; line-height: 1; }
+.tlyear { font-family: var(--dot), "Galmuri11", monospace; color: var(--accent); font-size: 34px; line-height: 1; }
 .tltext h3 { margin-top: 2px; }
 .tltext p { font-size: 15px; }
 .tlpics img { width: 100%; border-radius: 10px; }
@@ -220,7 +225,7 @@ section[id] { scroll-margin-top: 60px; }
 .testnote { padding: 14px 18px; border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; background: #2a2a2e; }
 .steps { list-style: none; counter-reset: s; padding: 0; margin: 18px 0; display: grid; gap: 14px; }
 .steps li { counter-increment: s; position: relative; min-width: 0; padding: 18px 20px 12px 66px; border-radius: 18px; background: #2a2a2e; box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,.5), 0 10px 26px -6px rgba(0,0,0,.7); }
-.steps li::before { content: counter(s); position: absolute; left: 22px; top: 15px; font: 30px/1 "YC Dot Scanline", "Galmuri11", monospace; color: var(--accent); }
+.steps li::before { content: counter(s); position: absolute; left: 22px; top: 15px; font: 30px/1 var(--dot), "Galmuri11", monospace; color: var(--accent); }
 .cmd { margin: 0 0 12px; padding: 10px 14px; overflow-x: auto; border-radius: 10px; background: #111113; font: 14px/1.5 Consolas, Menlo, monospace; user-select: all; }
 .gwcard img { height: auto; border-radius: 50%; }
 @media (max-width: 820px) { .gwhead { grid-template-columns: 1fr; } .gwscreen { max-width: 260px; margin: 8px; } .gwcard img { width: 160px; } }
@@ -280,3 +285,110 @@ section[id] { scroll-margin-top: 60px; }
 .igcard .igmeta { max-width: none; margin: 12px 0 0; text-align: center; }
 .ighead:has(+ .showsec) { border-bottom: 0; padding-bottom: 28px; }
 .ighead h1.long { font-size: clamp(28px, 4.4vw, 46px); text-wrap: balance; }
+
+/* Footer: the logo pattern strip and dark band of the portfolio site */
+.pattern { position: relative; height: clamp(40px, 4.5vw, 64px); padding-top: 28px; box-sizing: content-box; margin-top: clamp(24px, 4vw, 56px); background: #101011; }
+.pattern::after { content: ""; position: absolute; inset: 28px 0 0; background: url(assets/pattern.svg) repeat-x left bottom / auto 100%; opacity: .09; }
+footer { max-width: none; padding: 28px 0 40px; background: #101011; }
+.fwrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.sign { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin-top: 22px !important; font-size: 14px; }
+@media (max-width: 560px) { .fwrap { padding: 0 16px; } }
+
+/* Every page: moving dot-matrix background (Paper Shaders, set up in site.js). It fills the window and stays put while the
+   page scrolls: strongest at the sides, faint behind the content column. The shader's 8px cells are masked into round dots. */
+body { overflow-x: clip; }
+.dots { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  -webkit-mask: linear-gradient(90deg, #000, rgba(0,0,0,.05) max(20px, 50% - 500px), rgba(0,0,0,.05) min(100% - 20px, 50% + 500px), #000);
+  mask: linear-gradient(90deg, #000, rgba(0,0,0,.05) max(20px, 50% - 500px), rgba(0,0,0,.05) min(100% - 20px, 50% + 500px), #000); }
+.dots > div { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s;
+  -webkit-mask: radial-gradient(circle, #000 2.3px, transparent 2.9px) calc(50% + 4px) calc(50% + 4px) / 8px 8px; mask: radial-gradient(circle, #000 2.3px, transparent 2.9px) calc(50% + 4px) calc(50% + 4px) / 8px 8px; }
+.dots.ready > div { opacity: 1; }
+
+/* Pixel trail. MIT, from fancy (src/fancy/components/background/pixel-trail.tsx), Copyright (c) 2024 Daniel Petho
+   Changed here: small rounded pixels with space between them, behind the whole page. */
+.oc-trail { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.oc-trail__grid { display: grid; width: max-content; }
+.oc-trail__px { margin: 3px; border-radius: 3px; background: var(--trail); opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .oc-trail { display: none; } }
+
+/* Home: the short way into the stages */
+.path { display: block; padding: 26px 28px 24px; border-radius: 22px; background: #2a2a2e; color: var(--text); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,.5), 0 10px 26px -6px rgba(0,0,0,.7); transition: background .3s; }
+.path:hover { text-decoration: none; background: #303035; }
+.path ol { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin: 0 0 20px; padding: 0; }
+.path li { display: grid; grid-template-rows: 1fr auto; gap: 10px; justify-items: center; align-items: center; }
+.path img { width: 100%; height: auto; border-radius: 50%; }
+.path .rect img { width: 88%; border-radius: 14%; }
+.path b { font: 20px/1 "YC Dot Bold", "Galmuri11", monospace; color: var(--dim); }
+.path p { margin: 0; max-width: none; }
+.path .go { color: var(--accent); white-space: nowrap; }
+@media (max-width: 560px) { .path { padding: 18px 16px; } .path ol { grid-template-columns: repeat(3, 1fr); } }
+
+/* How it's made: one screen that changes shape through the stages */
+.stages { display: grid; grid-template-columns: 420px 1fr; gap: 72px; border: 0; padding: 0 0 24px; }
+.stages ol { list-style: none; margin: 0; padding: 0; }
+.stagewatch { position: sticky; top: 60px; height: calc(100vh - 60px); max-height: 860px; display: grid; place-items: center; }
+.dial { --r: 210px; width: 420px; height: 420px; padding: 4px; border-radius: var(--r); background: conic-gradient(var(--accent) var(--p, 0%), #3a3a40 0);
+  transition: width .7s cubic-bezier(.3,.8,.3,1), height .7s cubic-bezier(.3,.8,.3,1), border-radius .7s cubic-bezier(.3,.8,.3,1); box-shadow: 0 24px 50px -10px rgba(0,0,0,.8); }
+.dial[data-shape="rect"], .dial[data-shape="square"] { width: 376px; height: 424px; --r: 56px; }
+.glass { position: relative; width: 100%; height: 100%; padding: 12px; background: #000; border-radius: calc(var(--r) - 4px); overflow: hidden; transition: border-radius .7s cubic-bezier(.3,.8,.3,1); }
+.scr { position: absolute; inset: 12px; opacity: 0; transition: opacity .45s; }
+.scr.on { opacity: 1; }
+.scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+.scr img:nth-child(2) { background: #000; animation: swap 6s infinite; }
+@keyframes swap { 0%, 42% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
+.stage { min-height: 74vh; display: flex; flex-direction: column; justify-content: center; transition: opacity .4s; }
+.js .stage:not(.on) { opacity: .4; }
+.stage .yr { font: 64px/1 var(--dot), "Galmuri11", monospace; color: var(--text); margin: 0 0 14px; }
+.stage h2 { margin-bottom: 10px; }
+.stage p { max-width: 46ch; }
+.stage .meta { margin: 4px 0 0; }
+@media (max-width: 1000px) { .stages { grid-template-columns: 320px 1fr; gap: 40px; } .dial { width: 320px; height: 320px; --r: 160px; } .dial[data-shape="rect"], .dial[data-shape="square"] { width: 290px; height: 326px; --r: 44px; } }
+@media (max-width: 820px) {
+  .stages { display: block; }
+  .stagewatch { top: 84px; height: 276px; z-index: 2; margin: 0 -16px; background: linear-gradient(var(--bg) 92%, transparent); }
+  .dial { width: 236px; height: 236px; --r: 118px; } .dial[data-shape="rect"], .dial[data-shape="square"] { width: 212px; height: 238px; --r: 34px; }
+  .glass { padding: 8px; } .scr { inset: 8px; }
+  .stage { min-height: 58vh; justify-content: flex-start; padding-top: 40px; }
+  .stage .yr { font-size: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .dial, .glass, .scr, .stage, .dots > div { transition: none; } .scr img:nth-child(2) { background: #000; animation: none; opacity: 0; } }
+.scr img[src*="2018-watch"] { border-radius: 50%; }
+
+/* Look picker under the live watch: a sample in the look, and its name */
+@font-face { font-family: "YC Rounded"; src: url("assets/live/yc_clock_round.woff2") format("woff2"); font-display: swap; }
+.looks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 14px 0 0; }
+.looks button { display: grid; justify-items: center; align-content: end; gap: 6px; min-width: 96px; padding: 11px 14px 9px; border: 1px solid #4a4a51; border-radius: 14px; background: #1d1d20; color: #cfcfd4; font: 600 14px/1.2 "Pretendard", "Segoe UI", sans-serif; cursor: pointer; }
+.looks button b { font-weight: normal; font-size: 34px; line-height: 1; color: #fff; }
+.looks button:hover { border-color: #85858d; }
+.looks button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); }
+.livenote { max-width: 620px; margin: 14px auto 0; padding: 0 24px; text-align: center; font-size: 14px; color: var(--dim); }
+@media (max-width: 560px) { .looks { display: grid; grid-template-columns: 1fr 1fr; padding: 0 12px; } }
+/* Face pages: the live clock. The middle is the face itself; the ring, sun, minute dot and comet go round the box:
+   a real circle for the round faces, the shape of the screen for the Time 2. Dot Matrix has no ring. */
+.live { height: calc(100svh - 60px); min-height: 660px; max-height: 1020px; max-width: 1080px; margin: 0 auto; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; justify-items: center; align-items: center; gap: 14px; padding: 26px 24px 22px; text-align: center; }
+.live h1 { font-size: clamp(24px, 3vw, 38px); margin: 0; }
+.live h1 span { white-space: nowrap; }
+.lring { position: relative; width: 100%; height: 100%; display: grid; place-items: center; container-type: size; }
+.lring .edge { position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; pointer-events: none; }
+.live-r2 .edge, .live-gw .edge { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); }
+/* the Time 2 box has the shape of its screen */
+.live-t2 .edge { width: min(100cqw, 100cqh * 200 / 228); height: min(100cqh, 100cqw * 228 / 200); }
+.lget { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; max-width: none; }
+.lface { display: grid; place-items: center; }
+.screen-live { display: block; width: min(var(--fit) * 100cqw, var(--fit) * 100cqh * var(--ar)); aspect-ratio: var(--ar); opacity: 0; transition: opacity .5s; }
+.screen-live.ready { opacity: 1; }
+.live-t2 { --ar: 168 / 196; --fit: .82; } .live-r2 { --ar: 1; --fit: .87; } .live-gw { --ar: 1; --fit: .879; } .live-dm { --ar: 200 / 228; --fit: 1; }
+.live .looks { margin: 0; }
+.livenote + main { padding-top: 0; }
+.livenote + main .ighead { padding-top: 28px; }
+@media (max-width: 760px) {
+  .live { height: auto; min-height: 0; max-height: none; padding: 26px 16px 20px; } .live h1 { font-size: 24px; }
+  .lring { height: calc(100vw - 32px); } .live-t2 .lring, .live-dm .lring { height: calc((100vw - 32px) * 1.14); }
+}
+@media (max-width: 560px) { .live .looks { display: grid; width: 100%; grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); gap: 8px; padding: 0; } .live .looks button { min-width: 0; padding: 10px 2px 8px; font-size: 13px; } .live .looks button b { font-size: 30px; } }
+:root[data-look="dots"] .oc-trail__px { border-radius: 50%; }
+:root[data-look="bold"] .oc-trail__px { border-radius: 1px; margin: 2px; }
+:root[data-look="bold"] .dots.ready > div { opacity: .6;
+  -webkit-mask: linear-gradient(90deg, #000 6px, transparent 6px) calc(50% + 5px) 0 / 8px 8px, linear-gradient(#000 6px, transparent 6px) 0 calc(50% + 5px) / 8px 8px; -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, #000 6px, transparent 6px) calc(50% + 5px) 0 / 8px 8px, linear-gradient(#000 6px, transparent 6px) 0 calc(50% + 5px) / 8px 8px; mask-composite: intersect; }
+
