@@ -97,7 +97,7 @@ def page(fname, title, body, desc, top=""):
 </footer>
 <script src="assets/vendor/paper-shaders-0.0.84.js"></script>
 {'<script src="assets/live/gw.js?v=20261226"></script>' if fname == "galaxy-watch.html" else ""}
-<script src="site.js?v=20261226c"></script>
+<script src="site.js?v=20261226d"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "4e5f0f21d9114865952fa65a0bcf9203"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

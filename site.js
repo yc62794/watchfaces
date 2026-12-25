@@ -189,7 +189,7 @@ var YC = (function () {
 
   // The made-up calendar of the Pebble faces: something on now, something coming up, and something later, wherever you are in the day.
   var cal = face === 't2' || face === 'r2';
-  function events(h) { var o = Math.floor(h); return [[o, o + 1.38], [o + 1.5, o + 2.5], [o + 4, o + 5.5]]; }
+  function events(h) { var o = Math.floor(h); return [[o, o + 1.3], [o + 1.5, o + 2.5], [o + 4, o + 5.5]]; }
 
   var draw = function () {};
   if (gw) {
@@ -260,7 +260,7 @@ var YC = (function () {
     var s = state(), m = s.m + s.ms / 6e4, h = s.h + m / 60, p, i;
     e.clearRect(0, 0, W, H); e.lineWidth = 6 * Z; e.lineJoin = 'round';
     arc(YC.set, YC.rise + 24, '#0055aa'); arc(YC.rise, YC.set, '#ffaa00'); arc(YC.rise - .5, YC.rise + .5, '#ffaaff'); arc(YC.set - .5, YC.set + .5, '#ff5500');
-    if (cal) { e.lineWidth = 3.5 * Z; events(h).forEach(function (v) { if (v[1] - .06 > h) arc(Math.max(h, v[0]), v[1] - .06, '#00ffff', 34); }); }        // from now on, as on the watch
+    if (cal) { e.lineWidth = 3.5 * Z; events(h).forEach(function (v) { arc(v[0], v[1] - .06, '#00ffff', 34); }); }        // (the watch leaves out what has passed; here the sun always sits on an event)
     // seconds comet: dots behind the hand, evenly spaced along the edge (three rows on the Galaxy Watch)
     var f = s.ms / 6e4 * N, k = Math.floor(f), L = len[k] + (len[Math.min(N, k + 1)] - len[k]) * (f - k), T = len[N], tail = Math.min(420, T * (round ? .2 : .16)), gap = (gw ? 7 : 8) * Z;
     for (i = gw ? -gap : 0; i < tail; i += gap) {          // (on the Galaxy Watch the middle row is one dot ahead)
