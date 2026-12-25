@@ -187,6 +187,10 @@ var YC = (function () {
     return s;
   }
 
+  // The made-up calendar of the Pebble faces: something on now, something coming up, and something later, wherever you are in the day.
+  var cal = face === 't2' || face === 'r2';
+  function events(h) { var o = Math.floor(h); return [[o, o + 1.38], [o + 1.5, o + 2.5], [o + 4, o + 5.5]]; }
+
   var draw = function () {};
   if (gw) {
     Promise.all(window.YCGW.fonts.map(function (f) { var x = new FontFace(f, 'url(assets/live/' + f + '.woff2)'); return x.load().then(function (l) { document.fonts.add(l); }); })).then(function () {
@@ -214,9 +218,10 @@ var YC = (function () {
         if (h12) z[0] = two(z[0] % 12 || 12);
         var key = s.hh + s.m; if (face === 'dm' && key !== was) { if (was && !still) from = now; was = key; }       // Dot Matrix scrolls its digits when they change
         if (now - from < 560) { prog = 1000 - Math.pow(1 - (now - from) / 560, 2) * 1000 | 0; }
+        var nx = cal ? Math.floor(events(s.h)[1][0]) % 24 : -1;                                  // the next event starts at half past
         var m = new Uint8Array(x.memory.buffer), at = x.input();
         [s.hh, two(s.m), stepText(steps), '' + s.bpm, zone === 'Asia/Seoul' ? 'SEL' : 'NYC', z[0], z[1], '' + s.temp, s.w[1], s.mon, s.wd, '' + s.d.getDate(),
-          [s.d.getMonth(), s.d.getDay(), s.d.getDate(), Math.floor(steps), wx ? Math.round(wx.t) : 0, us ? 1 : 0].join(' ')].forEach(function (t, i) { m.fill(0, at + i * 24, at + i * 24 + 24); m.set(enc.encode(t).subarray(0, 23), at + i * 24); });
+          [s.d.getMonth(), s.d.getDay(), s.d.getDate(), Math.floor(steps), wx ? Math.round(wx.t) : 0, us ? 1 : 0].join(' '), nx < 0 ? '' : two(h12 ? nx % 12 || 12 : nx) + ':30', nx + (root.dataset.lang === 'ko' ? ' 1' : ' 0')].forEach(function (t, i) { m.fill(0, at + i * 24, at + i * 24 + 24); m.set(enc.encode(t).subarray(0, 23), at + i * 24); });
         x.draw(LOOKS.indexOf(look), s.h, s.m, s.ampm, batt, -1, s.sky, Math.round(s.moon * 65536), wx ? s.w[0] : 1, Math.round(YC.rise * 60), Math.round(YC.set * 60), from === now ? 0 : Math.max(1, prog));
         var f = new Uint8Array(x.memory.buffer, x.frame(), NW * NH), p = px.data;
         for (var i = 0, k = 0; i < f.length; i++, k += 4) { var v = f[i]; p[k] = (v >> 4 & 3) * 85; p[k + 1] = (v >> 2 & 3) * 85; p[k + 2] = (v & 3) * 85; var x2 = i % NW, y2 = i / NW | 0, r2 = (x2 - 129.5) * (x2 - 129.5) + (y2 - 129.5) * (y2 - 129.5);
@@ -245,9 +250,9 @@ var YC = (function () {
     ec.width = W * d; ec.height = H * d; e.setTransform(d, 0, 0, d, 0, 0); pts = []; len = [0];           // the comet's track, with the distance along it
     for (var i = 0; i <= N; i++) { pts.push(at(i / N, IN.comet)); if (i) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); }
   }
-  function arc(h0, h1, col) {                           // hours; noon is at the top
+  function arc(h0, h1, col, inset) {                    // hours; noon is at the top
     e.strokeStyle = col; e.beginPath();
-    for (var n = Math.max(2, Math.ceil((h1 - h0) * 60)), i = 0; i <= n; i++) { var p = at((h0 + (h1 - h0) * i / n - 12) / 24, IN.ring); e.lineTo(p[0], p[1]); }
+    for (var n = Math.max(2, Math.ceil((h1 - h0) * 60)), i = 0; i <= n; i++) { var p = at((h0 + (h1 - h0) * i / n - 12) / 24, inset || IN.ring); e.lineTo(p[0], p[1]); }
     e.stroke();
   }
   function edge() {
@@ -255,6 +260,7 @@ var YC = (function () {
     var s = state(), m = s.m + s.ms / 6e4, h = s.h + m / 60, p, i;
     e.clearRect(0, 0, W, H); e.lineWidth = 6 * Z; e.lineJoin = 'round';
     arc(YC.set, YC.rise + 24, '#0055aa'); arc(YC.rise, YC.set, '#ffaa00'); arc(YC.rise - .5, YC.rise + .5, '#ffaaff'); arc(YC.set - .5, YC.set + .5, '#ff5500');
+    if (cal) { e.lineWidth = 3.5 * Z; events(h).forEach(function (v) { if (v[1] - .06 > h) arc(Math.max(h, v[0]), v[1] - .06, '#00ffff', 34); }); }        // from now on, as on the watch
     // seconds comet: dots behind the hand, evenly spaced along the edge (three rows on the Galaxy Watch)
     var f = s.ms / 6e4 * N, k = Math.floor(f), L = len[k] + (len[Math.min(N, k + 1)] - len[k]) * (f - k), T = len[N], tail = Math.min(420, T * (round ? .2 : .16)), gap = (gw ? 7 : 8) * Z;
     for (i = gw ? -gap : 0; i < tail; i += gap) {          // (on the Galaxy Watch the middle row is one dot ahead)

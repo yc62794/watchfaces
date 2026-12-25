@@ -97,7 +97,7 @@ def page(fname, title, body, desc, top=""):
 </footer>
 <script src="assets/vendor/paper-shaders-0.0.84.js"></script>
 {'<script src="assets/live/gw.js?v=20261226"></script>' if fname == "galaxy-watch.html" else ""}
-<script src="site.js?v=20261226b"></script>
+<script src="site.js?v=20261226c"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "4e5f0f21d9114865952fa65a0bcf9203"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -245,6 +245,10 @@ def looks(face):
     bat = ("the daylight where you are", "낮과 밤의 길이") if face == "dm" else ("your battery", "기기의 배터리")
     note = (T(f"This clock is live: your time, {bat[0]}, and the weather in your time zone's main city. " + ("Steps and heart rate come from your mouse and scrolling." if heart else "Steps come from your mouse and scrolling."),
               f"실제로 움직이는 시계입니다. 지금 시각, {bat[1]}, 시간대 대표 도시의 날씨를 보여 줍니다. " + ("걸음 수와 심박수는 마우스와 스크롤 움직임으로 올라갑니다." if heart else "걸음 수는 마우스와 스크롤 움직임으로 올라갑니다.")))
+    if face in ("t2", "r2"):
+        extra = ("Steps and heart rate come" if heart else "Steps come")
+        note = (T(f"This clock is live: your time, and the weather in your time zone's main city. The calendar events are made up, and always close to your time: one on now, the next one in the top row, and one later. {extra} from your mouse and scrolling.",
+                  "실제로 움직이는 시계입니다. 지금 시각과 시간대 대표 도시의 날씨를 보여 줍니다. 일정은 예시이며 언제나 지금 시각에 맞춰 나옵니다. 지금 하는 일정, 윗줄에 표시되는 다음 일정, 그리고 나중 일정입니다. " + ("걸음 수와 심박수는 마우스와 스크롤 움직임으로 올라갑니다." if heart else "걸음 수는 마우스와 스크롤 움직임으로 올라갑니다.")))
     return f'<div class="looks" role="group" aria-label="Look / 스타일">{bs}</div>', f'<p class="livenote">{note}</p>'
 
 
