@@ -233,7 +233,7 @@ var YC = (function () {
   }
   // --- round the face
   var ec = document.querySelector('.live canvas.edge'), box = ec, e = ec.getContext('2d'), W = 0, H = 0, pts = [], len = [], N = 2880;
-  var IN = gw ? { ring: 28, dot: 14, comet: 14, sun: 14 } : { ring: 26, dot: 12, comet: 41, sun: 26 }, round = gw || face === 'r2', Z = 1;    // Z: smaller on small screens
+  var IN = gw ? { ring: 28, dot: 14, comet: 14, sun: 14 } : { ring: 26, dot: 26, comet: 41, sun: 26 }, round = gw || face === 'r2', Z = 1;    // Z: smaller on small screens
   // a clock angle (turns from the top) -> where a hand at that angle crosses the rounded track, "inset" px in from the edge
   function at(turn, inset) {
     inset *= Z; var w = W / 2 - inset, h = H / 2 - inset, R = round ? Math.min(W, H) / 2 : 66 * Z;
@@ -258,6 +258,11 @@ var YC = (function () {
   function edge() {
     if (dm) return;
     var s = state(), m = s.m + s.ms / 6e4, h = s.h + m / 60, p, i;
+    function minute() {                                   // on the ring, with a dark edge, on top of the sun (Pebble); outside the ring (Galaxy Watch)
+      p = at(m / 60, IN.dot);
+      if (!gw) { e.fillStyle = '#1a1a1c'; e.beginPath(); e.arc(p[0], p[1], 10 * Z, 0, 7); e.fill(); }
+      e.fillStyle = '#fff'; e.beginPath(); e.arc(p[0], p[1], (gw ? 6 : 7) * Z, 0, 7); e.fill();
+    }
     e.clearRect(0, 0, W, H); e.lineWidth = 6 * Z; e.lineJoin = 'round';
     arc(YC.set, YC.rise + 24, '#0055aa'); arc(YC.rise, YC.set, '#ffaa00'); arc(YC.rise - .5, YC.rise + .5, '#ffaaff'); arc(YC.set - .5, YC.set + .5, '#ff5500');
     if (cal) { e.lineWidth = 3.5 * Z; events(h).forEach(function (v) { arc(v[0], v[1] - .06, '#00ffff', 34); }); }        // (the watch leaves out what has passed; here the sun always sits on an event)
@@ -271,7 +276,7 @@ var YC = (function () {
       else e.arc(x, y, (i ? 2.4 : 4) * Z, 0, 7);
       e.fill();
     }
-    p = at(m / 60, IN.dot); e.fillStyle = '#fff'; e.beginPath(); e.arc(p[0], p[1], 6 * Z, 0, 7); e.fill();
+    if (gw) minute();
     p = at((h - 12) / 24, IN.sun); e.fillStyle = '#1a1a1c'; e.beginPath(); e.arc(p[0], p[1], (gw ? 14 : 19) * Z, 0, 7); e.fill();
     if (s.day) {
       e.fillStyle = e.strokeStyle = gw ? '#ffaa00' : '#ffff00'; e.lineWidth = (gw ? 2 : 3) * Z; var z = (gw ? .78 : 1) * Z; e.beginPath(); e.arc(p[0], p[1], 8 * z, 0, 7); e.fill();
@@ -280,6 +285,7 @@ var YC = (function () {
       var w = Math.sqrt(R * R - (o + .5) * (o + .5)), t = Math.cos(2 * Math.PI * s.moon) * w; e.fillStyle = '#555'; e.fillRect(p[0] - w, p[1] + o, 2 * w, 1.4); e.fillStyle = '#fff';
       if (s.moon < .5) e.fillRect(p[0] + t, p[1] + o, w - t, 1.4); else e.fillRect(p[0] - w, p[1] + o, w - t, 1.4);
     }
+    if (!gw) minute();
   }
   if (window.ResizeObserver) new ResizeObserver(function () { size(); edge(); }).observe(box); else addEventListener('resize', size);
   size(); edge();
