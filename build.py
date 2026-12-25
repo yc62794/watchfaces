@@ -9,7 +9,7 @@ STORE_T2 = "https://apps.repebble.com/yc-time-2-watchface_bf26cab696034ffaa2dc83
 STORE_DM = "https://apps.repebble.com/dot-matrix-face_2d85bc1e6d8b4e2fbb55435d"
 STORE_R2 = "https://apps.repebble.com/yc-round-2-watchface_e4878fd6a7d349a190c39779"
 PORTFOLIO = "https://yc62794.github.io/"
-VERSION = "1.17.0"
+VERSION = "1.18.0"
 GW_VERSION = "0.1.18"          # Galaxy Watch (Wear OS) version
 GW_APK = f"assets/download/yc-round-watchface-{GW_VERSION}.apk"
 
@@ -122,8 +122,8 @@ def home():
          T("The outer ring shows the battery, fading green to yellow to red, or the whole day as a 24-hour dial with the sun riding across it.",
            "바깥 링은 초록에서 노랑, 빨강으로 바뀌는 배터리를 보여주거나, 해가 지나가는 24시간 다이얼로 하루 전체를 보여줍니다.")),
         (T("Your own text, in any language", "어떤 언어로든 나만의 문구"),
-         T("Rows above and below the time for the battery, weather, date or your own text. Korean, Japanese and emoji are drawn as pixel pictures.",
-           "시간 위아래 줄에 배터리, 날씨, 날짜, 또는 나만의 문구. 한글, 일본어, 이모지는 픽셀 그림으로 그려 보냅니다.")),
+         T("Rows above and below the time for the battery, weather, date, your next calendar event, or your own text. Korean, Japanese, and emoji are drawn as pixel pictures.",
+           "시간 위아래 줄에 배터리, 날씨, 날짜, 다음 일정, 또는 나만의 문구. 한글, 일본어, 이모지는 픽셀 그림으로 그려 보냅니다.")),
         (T("Colours", "색상"),
          T("Hour, minute and each complication can take any of the 64 Pebble colours.",
            "시, 분, 각 컴플리케이션에 페블의 64가지 색 중 원하는 색을 지정할 수 있습니다.")),
@@ -290,13 +290,13 @@ def face_calls(t2):
            [(194, 203), (88, 233), (119, 404), (142, 452), (384, 229), (247, 328), (400, 372), (298, 450)])
     ys = [15, 36, 61, 84, 15, 40, 63, 86]
     txt = [
-        (GREEN, ("Top row", "윗줄"), ("Battery, weather, the date, or your own text", "배터리, 날씨, 날짜, 또는 나만의 문구")),
+        (GREEN, ("Top row", "윗줄"), ("Battery, weather, the date, your own text, or your next event", "배터리, 날씨, 날짜, 나만의 문구, 또는 다음 일정")),
         (YELLOW, ("Sun or moon", "해 또는 달"), ("Your hour hand. At night, the moon in its real phase", "시침 역할. 밤에는 실제 위상의 달")),
         (TEAL, ("Four complications", "컴플리케이션 네 칸"), (f"Pick any of {10 if t2 else 9} for each corner", f"모서리마다 {10 if t2 else 9}가지 중 하나를 선택")),
         (WHITE, ("Seconds comet", "초침 코멧"), ("Glides when you look, then fades away", "볼 때만 움직이고 서서히 사라짐")),
         (WHITE, ("Minute dot", "분 점"), ("Goes round once an hour", "한 시간에 한 바퀴")),
         (GREEN, ("Centre dot", "가운데 점"), ("Turns into a ring if your phone disconnects. AM / PM in 12-hour mode", "휴대폰 연결이 끊기면 고리 모양. 12시간 모드에서는 AM / PM")),
-        (GREEN, ("Outer ring", "바깥 링"), ("Battery ring or daylight ring", "배터리 링 또는 일광 링")),
+        (GREEN, ("Outer ring", "바깥 링"), ("Battery ring or daylight ring, with your calendar events as arcs", "배터리 링 또는 일광 링. 일정을 호로 표시할 수도 있음")),
         (GREY, ("Bottom row", "아랫줄"), ("The weather in words, or anything the top row can show", "날씨 설명, 또는 윗줄에 넣을 수 있는 모든 것")),
     ]
     return [(c, p, y, a, b) for (c, a, b), p, y in zip(txt, pts, ys)]
@@ -404,8 +404,8 @@ def face_page(key):
 
 <section>
   <h2>{T("Rows above and below the time", "시간 위아래 줄")}</h2>
-  <p>{T("Each row shows the battery icon and %, the weather in words, the date (WED 16 DEC or 16 DEC 2026), your own text, or nothing.",
-        "각 줄에 배터리 아이콘과 %, 날씨 설명, 날짜 (WED 16 DEC 또는 16 DEC 2026), 나만의 문구를 넣거나 비워 둘 수 있습니다.")}</p>
+  <p>{T("Each row shows the battery icon and %, the weather in words, the date (WED 16 DEC or 16 DEC 2026), your next calendar event, your own text, or nothing.",
+        "각 줄에 배터리 아이콘과 %, 날씨 설명, 날짜 (WED 16 DEC 또는 16 DEC 2026), 다음 일정, 나만의 문구를 넣거나 비워 둘 수 있습니다.")}</p>
   <p>{T(f"Your text can be static (up to {'13' if t2 else '12'} characters always fit) or scroll (up to 64): it glides once round and stops where it started, when the backlight turns on, on a wrist flick, all the time, or every 1 / 5 / 10 minutes. Korean, Japanese and emoji work too.",
         f"문구는 고정(최대 {'13' if t2 else '12'}자까지 항상 들어감) 또는 흐르게(최대 64자) 할 수 있습니다. 백라이트가 켜질 때, 손목을 흔들 때, 항상, 또는 1 / 5 / 10분마다 한 바퀴 흐른 뒤 처음 자리에 멈춥니다. 한글, 일본어, 이모지도 됩니다.")}</p>
   {curve}
@@ -415,6 +415,24 @@ def face_page(key):
     {shot(a + "rows_korean.png", T("Korean and emoji", "한글과 이모지"))}
     {curve_shot}
   </div>
+</section>
+
+<section id="calendar">
+  <h2>{T("Calendar events", "캘린더 일정")}</h2>
+  <p>{T("Two options, each with its own setting, so you can use one, both, or neither. Both are off by default.",
+        "두 가지 옵션이 따로 있어 하나만, 둘 다, 또는 아무것도 쓰지 않을 수 있습니다. 둘 다 기본은 꺼짐입니다.")}</p>
+  <p>{T("<b>Next calendar event</b> goes in the row above or below the time: when it starts and its name, up to 24 hours ahead. Long names scroll like your own text, and Korean names work too.",
+        "<b>Next calendar event</b>는 시간 위나 아래 줄에 들어갑니다. 24시간 안에 시작하는 다음 일정의 시작 시각과 이름을 보여 줍니다. 긴 이름은 나만의 문구처럼 흐르고, 한글 이름도 됩니다.")}</p>
+  <p>{T("<b>Event arcs</b> draws your events as thin arcs just inside the ring. With the battery ring they show the next 12 hours, like a normal clock. With the daylight ring they show the next 24 hours, with noon at the top.",
+        "<b>Event arcs</b>는 일정을 링 바로 안쪽에 얇은 호로 그립니다. 배터리 링에서는 일반 시계처럼 다음 12시간을, 일광 링에서는 정오가 맨 위인 다음 24시간을 보여 줍니다.")}</p>
+  <div class="{cls}">
+    {shot(a + "events_battery.png", T("Next event below, arcs for 12 hours", "아래에 다음 일정, 12시간 호"))}
+    {shot(a + "events_daylight.png", T("Arcs on the daylight ring, 24 hours", "일광 링의 24시간 호"))}
+    {shot(a + "events_light.png", T("On the light background", "밝은 배경에서"))}
+    {shot(a + "events_korean.png", T("A Korean event name", "한글 일정 이름"))}
+  </div>
+  <p class="note">{T("Events come from the calendars turned on in the Pebble app (2.0 or later), such as Google Calendar on your phone, and go only to your watch. All-day events are not shown. A new event can take a few minutes to appear. If the row says No calendar, allow Calendar for the face in the Pebble app.",
+                     "일정은 페블 앱(2.0 이상)에서 켜 둔 캘린더(예: 휴대폰의 Google 캘린더)에서 가져오며, 시계로만 보냅니다. 종일 일정은 표시하지 않습니다. 새 일정은 나타나는 데 몇 분 걸릴 수 있습니다. 줄에 No calendar라고 나오면 페블 앱에서 이 페이스의 캘린더 권한을 허용하세요.")}</p>
 </section>
 
 <section>
@@ -448,13 +466,15 @@ def face_page(key):
   <h2>{T("Settings", "설정")}</h2>
   <p>{T("Open the face's settings in the Pebble app on your phone.", "휴대폰의 페블 앱에서 페이스 설정을 엽니다.")}</p>
   <ul class="cols">
-    <li>{T("Style, clock digits, time change animation, background, outer ring, background ring, seconds comet", "스타일, 시계 숫자, 시간 변경 애니메이션, 배경, 바깥 링, 배경 링, 초침 코멧")}</li>
+    <li>{T("Style, clock digits, time change animation, background, outer ring, background ring, event arcs, seconds comet", "스타일, 시계 숫자, 시간 변경 애니메이션, 배경, 바깥 링, 배경 링, 일정 호, 초침 코멧")}</li>
     <li>{T("Four complication slots, their colours, text look, moon text", "컴플리케이션 네 칸과 색상, 글씨 스타일, 달 표시 방식")}</li>
     <li>{T("Top and bottom rows, your texts, when scrolling text moves", "위아래 줄, 나만의 문구, 흐르는 문구의 시점")}</li>
     <li>{T("Hour and minute colours, 12 / 24 hour, leading zero", "시·분 색상, 12 / 24시간, 시 앞의 0")}</li>
     <li>{T("Second clock city and label", "세계 시계 도시와 라벨")}</li>
     <li>{T("Celsius or Fahrenheit", "섭씨 또는 화씨")}</li>
   </ul>
+  <p class="note">{T("<b>Permissions:</b> the Pebble app asks for Location and Internet (weather and tide, and the settings page's Korean font), Health (HEALTH_EN), and Calendar (only for the event options). If the weather or steps stop after updating to 1.18.0, allow them on the face's page in the Pebble app.".replace("HEALTH_EN", "steps and heart rate" if t2 else "steps"),
+                     "<b>권한:</b> 페블 앱이 위치와 인터넷(날씨와 조석, 설정 화면의 한글 글꼴), 건강(HEALTH_KO), 캘린더(일정 옵션에만 사용) 권한을 묻습니다. 1.18.0으로 업데이트한 뒤 날씨나 걸음 수가 나오지 않으면 페블 앱의 페이스 화면에서 권한을 허용하세요.".replace("HEALTH_KO", "걸음 수와 심박수" if t2 else "걸음 수"))}</p>
   <p class="note">{T("The weather, high / low, sun times and tide come from Open-Meteo (free, no account) using your phone's location. The tide is only fetched while a slot shows it, and is not for navigation.",
                      "날씨, 최고/최저, 일출·일몰, 조석은 휴대폰 위치로 Open-Meteo(무료, 계정 불필요)에서 받아옵니다. 조석은 칸에 표시할 때만 받아오며, 항해용이 아닙니다.")}</p>
 </section>
@@ -949,6 +969,8 @@ def galaxy_watch():
 # Changelog
 def changelog():
     rows = [
+        ("1.18.0", ("Calendar events: the next event in the row above or below the time, and event arcs inside the ring. Two separate options, both off by default. Round 2: the ring sits a little further out, to make room for the arcs. The face now uses the Pebble app's new permissions, so please allow them again after updating to keep the weather and steps.",
+                    "캘린더 일정: 시간 위나 아래 줄에 다음 일정, 링 안쪽에 일정 호. 서로 다른 두 옵션이며 둘 다 기본 꺼짐. Round 2: 호가 들어갈 자리를 위해 링이 조금 더 바깥으로 이동. 페블 앱의 새 권한 방식을 쓰므로, 업데이트한 뒤 날씨와 걸음 수가 계속 나오도록 권한을 다시 허용해 주세요.")),
         ("1.17.0", ("New option: When the time changes. The big dot-matrix digits can slide up or dissolve (off by default).",
                     "새 설정: 시간이 바뀔 때. 큰 도트 매트릭스 숫자가 위로 올라가거나(Slide up) 점이 하나씩 바뀜(Dissolve) (기본 꺼짐).")),
         ("1.16.0", ("New option: Background ring. The used part of the battery ring stays visible in grey (off by default). Clearer explanation of the daylight ring in the settings.",
