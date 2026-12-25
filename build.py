@@ -282,22 +282,23 @@ def infographic(img, size, name, calls, lean):
             f'<svg class="lines" viewBox="0 0 {IG_W} {IG_H}" aria-hidden="true" fill="none" stroke-width="2">{lines}</svg><ol>{labels}</ol></div>')
 
 
-GREEN, YELLOW, TEAL, WHITE, GREY = "#35e835", "#ffe23d", "#2fd6a0", "#ffffff", "#b9b9c0"
+GREEN, YELLOW, TEAL, WHITE, GREY, CYAN = "#35e835", "#ffe23d", "#2fd6a0", "#ffffff", "#b9b9c0", "#3fe6ff"
 
 
 def face_calls(t2):
-    pts = ([(176, 186), (57, 232), (90, 440), (98, 514), (400, 226), (242, 341), (402, 420), (303, 492)] if t2 else
-           [(194, 203), (88, 233), (119, 404), (142, 452), (384, 229), (247, 328), (400, 372), (298, 450)])
-    ys = [15, 36, 61, 84, 15, 40, 63, 86]
+    pts = ([(176, 186), (57, 232), (95, 280), (72, 420), (98, 514), (400, 226), (242, 341), (402, 420), (334, 492)] if t2 else
+           [(194, 203), (88, 233), (122, 277), (88, 386), (142, 452), (384, 229), (247, 328), (404, 372), (322, 449)])
+    ys = [10, 30, 48, 65, 86, 15, 40, 63, 86]
     txt = [
-        (GREEN, ("Top row", "윗줄"), ("Battery, weather, the date, your own text, or your next event", "배터리, 날씨, 날짜, 나만의 문구, 또는 다음 일정")),
+        (GREEN, ("Top row", "윗줄"), ("Battery, weather, the date, or your own text", "배터리, 날씨, 날짜, 또는 나만의 문구")),
         (YELLOW, ("Sun or moon", "해 또는 달"), ("Your hour hand. At night, the moon in its real phase", "시침 역할. 밤에는 실제 위상의 달")),
         (TEAL, ("Four complications", "컴플리케이션 네 칸"), (f"Pick any of {10 if t2 else 9} for each corner", f"모서리마다 {10 if t2 else 9}가지 중 하나를 선택")),
+        (CYAN, ("Event arcs", "일정 호"), ("Your calendar events, on the ring's dial", "캘린더 일정을 링의 눈금에 맞춰 표시")),
         (WHITE, ("Seconds comet", "초침 코멧"), ("Glides when you look, then fades away", "볼 때만 움직이고 서서히 사라짐")),
         (WHITE, ("Minute dot", "분 점"), ("Goes round once an hour", "한 시간에 한 바퀴")),
         (GREEN, ("Centre dot", "가운데 점"), ("Turns into a ring if your phone disconnects. AM / PM in 12-hour mode", "휴대폰 연결이 끊기면 고리 모양. 12시간 모드에서는 AM / PM")),
-        (GREEN, ("Outer ring", "바깥 링"), ("Battery ring or daylight ring, with your calendar events as arcs", "배터리 링 또는 일광 링. 일정을 호로 표시할 수도 있음")),
-        (GREY, ("Bottom row", "아랫줄"), ("The weather in words, or anything the top row can show", "날씨 설명, 또는 윗줄에 넣을 수 있는 모든 것")),
+        (GREEN, ("Outer ring", "바깥 링"), ("Battery ring or daylight ring", "배터리 링 또는 일광 링")),
+        (GREY, ("Bottom row", "아랫줄"), ("Your next event, the weather, or anything the top row can show", "다음 일정, 날씨, 또는 윗줄에 넣을 수 있는 모든 것")),
     ]
     return [(c, p, y, a, b) for (c, a, b), p, y in zip(txt, pts, ys)]
 
@@ -351,7 +352,7 @@ def face_page(key):
 <section class="ighead">
   <p class="igintro">{intro}</p>
   <div class="igcard">
-    {infographic(a + "watch.webp", (462, 680) if t2 else (472, 656), name, face_calls(t2), (-40, -90, -90, -135, 90, 90, 90, 135))}
+    {infographic(a + "watch.webp?v=1180", (462, 680) if t2 else (472, 656), name, face_calls(t2), (-25, -70, -90, -100, -140, 90, 90, 90, 135))}
     <p class="links"><a class="btn" href="{store}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a> <span class="meta">v{VERSION}</span></p>
   </div>
 </section>
