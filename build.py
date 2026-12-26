@@ -173,7 +173,7 @@ def home():
     <p class="links"><a class="btn" href="dot-matrix.html">{T("Details", "자세히")}</a><a class="btn ghost" href="{STORE_DM}" target="_blank" rel="noopener">{T("Pebble app store ↗", "페블 앱 스토어 ↗")}</a></p>
   </article>
   <article class="face">
-    <a href="galaxy-watch.html"><img src="assets/banner-gw.webp" width="1440" height="640" alt="YC Round Watchface for Galaxy Watch"></a>
+    <a href="galaxy-watch.html"><img src="assets/banner-gw.webp?v=1181" width="1440" height="640" alt="YC Round Watchface for Galaxy Watch"></a>
     <h2>YC Round Watchface</h2>
     <p class="meta">{T("Galaxy Watch 4 and later", "갤럭시 워치 4 이상")} · v{GW_VERSION} · {T("Tested on Galaxy Watch 8", "갤럭시 워치 8에서 테스트 완료")}</p>
     <p>{T("The round design back on the Galaxy Watch, with a daylight ring, calendar events, and an always-on display. Tested and working on a Galaxy Watch 8. You install it from a computer.",
