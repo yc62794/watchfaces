@@ -149,7 +149,7 @@ def home():
 <section>
 <div class="faces">
   <article class="face">
-    <a href="time-2.html"><img src="assets/banner-t2.webp?v=1180" width="1440" height="640" alt="YC Time 2 Watchface"></a>
+    <a href="time-2.html"><img src="assets/banner-t2.webp?v=1181" width="1440" height="640" alt="YC Time 2 Watchface"></a>
     <h2>YC Time 2 Watchface</h2>
     <p class="meta">Pebble Time 2 · 200 × 228 · v{VERSION}</p>
     <p>{T("The round design laid out for the rectangular Time 2: the ring, sun and comet follow its rounded corners. Has heart rate.",
@@ -157,7 +157,7 @@ def home():
     <p class="links"><a class="btn" href="time-2.html">{T("Details", "자세히")}</a><a class="btn ghost" href="{STORE_T2}" target="_blank" rel="noopener">{T("Pebble app store ↗", "페블 앱 스토어 ↗")}</a></p>
   </article>
   <article class="face">
-    <a href="round-2.html"><img src="assets/banner-r2.webp?v=1180" width="1440" height="640" alt="YC Round 2 Watchface"></a>
+    <a href="round-2.html"><img src="assets/banner-r2.webp?v=1181" width="1440" height="640" alt="YC Round 2 Watchface"></a>
     <h2>YC Round 2 Watchface</h2>
     <p class="meta">Pebble Round 2 · 260 × 260 · v{VERSION}</p>
     <p>{T("The original: a round face from a 2018 smartwatch design, made for the Galaxy Watch 4 first and now for the Round 2.",
