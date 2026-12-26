@@ -398,3 +398,8 @@ body { overflow-x: clip; }
   -webkit-mask: linear-gradient(90deg, #000 6px, transparent 6px) calc(50% + 5px) 0 / 8px 8px, linear-gradient(#000 6px, transparent 6px) 0 calc(50% + 5px) / 8px 8px; -webkit-mask-composite: source-in;
   mask: linear-gradient(90deg, #000 6px, transparent 6px) calc(50% + 5px) 0 / 8px 8px, linear-gradient(#000 6px, transparent 6px) 0 calc(50% + 5px) / 8px 8px; mask-composite: intersect; }
 
+/* Home: the Galaxy Watch button, in the middle between the two store buttons (centred below them on phones) */
+.showcard .get .ghost { grid-column: 1 / -1; grid-row: 1; }
+.showcard .get .btn:nth-child(1) { grid-column: 1; grid-row: 1; }
+.showcard .get .btn:nth-child(2) { grid-column: 2; grid-row: 1; }
+@media (max-width: 780px) { .showcard .get { row-gap: 10px; } .showcard .get .ghost { grid-row: 2; } }
