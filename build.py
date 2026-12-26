@@ -69,7 +69,7 @@ def page(fname, title, body, desc, top=""):
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preload" href="assets/fonts/YCDot-Scanline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261227">
+<link rel="stylesheet" href="site.css?v=20261227b">
 <script>try{{var l=localStorage.getItem("yc-wf-lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");document.documentElement.dataset.lang=l;}}catch(e){{document.documentElement.dataset.lang="en";}}try{{document.documentElement.dataset.look=localStorage.getItem("yc-wf-look")||"";}}catch(e){{}}</script>
 </head>
 <body>
@@ -773,6 +773,16 @@ def galaxy_watch():
     mail_en = mail(f"Galaxy Watch face {GW_VERSION} feedback", "Watch model:\r\nWear OS / One UI Watch version:\r\n\r\nWhat I noticed:\r\n\r\n(Please attach a photo if you can.)")
     mail_ko = mail(f"갤럭시 워치페이스 {GW_VERSION} 의견", "시계 모델:\r\nWear OS / One UI Watch 버전:\r\n\r\n의견:\r\n\r\n(가능하면 사진을 첨부해 주세요.)")
     step_html = "".join(f'<li><h3>{h}</h3>{b}</li>' for h, b in steps)
+    # what the terminal looks like after steps 3 to 5, with the guide's example numbers (drawn as text, so it is sharp and follows the version)
+    ps = '<span class="ps">PS C:\\…\\platform-tools&gt;</span> '
+    shots = [
+        (3, ps + mine("./adb pair {192.168.0.10:37123}"), mine("Enter pairing code: {482913}") + "\nSuccessfully paired to 192.168.0.10:37123 [guid=adb-…]"),
+        (4, ps + mine("./adb connect {192.168.0.10:41567}"), "connected to 192.168.0.10:41567"),
+        (5, ps + mine(f"./adb -s {{192.168.0.10:41567}} install yc-round-watchface-{GW_VERSION}.apk"), 'Performing Streamed Install\n<b class="ok">Success</b>'),
+    ]
+    term = "".join(f'<div class="tstep"><span class="tn">{T(f"Step {n}", f"{n}단계")}</span><pre><code>{c}\n{r}</code></pre></div>' for n, c, r in shots)
+    term = (f'<figure class="term"><div class="tbar"><i></i><i></i><i></i><span>{T("Terminal: a sample", "터미널 예시")}</span></div>{term}'
+            f'<figcaption>{T("After steps 3 to 5, your terminal should look like this. The blue parts will be your own numbers, and the wording can differ a little between adb versions.", "3~5단계를 마치면 터미널이 이렇게 보입니다. 파란색 부분에는 자신의 번호가 나오고, adb 버전에 따라 문구가 조금 다를 수 있습니다.")}</figcaption></figure>')
     comps = [("heart", ("Heart rate", "심박수"), ("The latest reading from the watch's sensor.", "시계 센서로 가장 최근에 잰 값입니다.")),
              ("steps", ("Steps", "걸음 수"), ("Steps today: 842, 3457, 12K …", "오늘 걸음 수: 842, 3457, 12K …")),
              ("weather", ("Weather", "날씨"), ("Icon and temperature, from the watch's own weather.", "시계의 날씨 정보를 사용한 아이콘과 기온입니다.")),
@@ -920,6 +930,7 @@ def galaxy_watch():
   <p class="keynote">{T(f"<b>Numbers in {m('blue')} are only examples.</b> Replace them with the numbers your own watch shows. Type everything in white exactly as it is.",
         f"<b>{m('파란색')} 숫자는 예시입니다.</b> 내 시계에 나오는 숫자로 바꿔 입력하세요. 흰색 부분은 그대로 입력하면 됩니다.")}</p>
   <ol class="steps">{step_html}</ol>
+  {term}
   <p class="note">{T("To update later, download the new APK and repeat steps 1 to 5. Your watch may not need pairing again.",
                      "나중에 업데이트할 때는 새 APK를 받아 1~5단계를 다시 하세요. 페어링은 다시 하지 않아도 되는 경우가 많습니다.")}</p>
 </section>
