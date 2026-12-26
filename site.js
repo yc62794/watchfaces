@@ -11,6 +11,13 @@
   document.documentElement.lang = document.documentElement.dataset.lang || 'en';
 })();
 
+// Count APK downloads in Google Analytics, which only counts common file types (like PDF) by itself.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href$=".apk"]');
+  if (!a || typeof gtag !== 'function') return;
+  gtag('event', 'file_download', { file_name: a.getAttribute('href').split('/').pop(), file_extension: 'apk', link_url: a.href, transport_type: 'beacon' });
+});
+
 // Top bar on phones: keep the current page's button in view.
 (function () {
   var n = document.querySelector('.top nav'), a = n && n.querySelector('a.on');
