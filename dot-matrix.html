@@ -27,7 +27,7 @@ gtag('config', 'G-DQCKEGTHSQ');
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preload" href="assets/fonts/YCDot-Scanline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261227g">
+<link rel="stylesheet" href="site.css?v=20261227h">
 <script>try{var l=localStorage.getItem("yc-wf-lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");document.documentElement.dataset.lang=l;}catch(e){document.documentElement.dataset.lang="en";}try{document.documentElement.dataset.look=localStorage.getItem("yc-wf-look")||"";}catch(e){}</script>
 </head>
 <body>
@@ -43,7 +43,7 @@ gtag('config', 'G-DQCKEGTHSQ');
   <div class="looks" role="group" aria-label="Look / 스타일"><button type="button" data-look="dots"><b style="font-family:'YC Dot Dots'" aria-hidden="true">10</b><span class="en">Dots</span><span class="ko" lang="ko">도트</span></button><button type="button" data-look="scan"><b style="font-family:'YC Dot Scanline'" aria-hidden="true">10</b><span class="en">Scanline</span><span class="ko" lang="ko">스캔라인</span></button><button type="button" data-look="bold"><b style="font-family:'YC Dot Bold'" aria-hidden="true">10</b><span class="en">Bold</span><span class="ko" lang="ko">볼드</span></button></div>
   <div class="modes"><div role="group" aria-label="Clock / 시간제"><button type="button" data-clock="24"><span class="en">24h</span><span class="ko" lang="ko">24시간</span></button><button type="button" data-clock="12"><span class="en">12h</span><span class="ko" lang="ko">12시간</span></button></div></div>
 </section>
-<p class="livenote"><span class="en"><b>Real:</b> your time, the daylight where you are, and the weather in your time zone's main city. <b>Just for show:</b> steps. Move the mouse or scroll to change the steps.</span><span class="ko" lang="ko"><b>실제 값:</b> 지금 시각, 낮과 밤의 길이, 해당 시간대의 대표 도시 날씨. <b>예시:</b> 걸음 수. 마우스를 움직이거나 스크롤하면 걸음 수가 올라갑니다.</span></p>
+<p class="livenote"><span class="en"><b>Real:</b> your time, the daylight where you are, and the weather in your time zone's main city. <b>Just for show:</b> steps. Scroll the page or move the mouse to change the steps.</span><span class="ko" lang="ko"><b>실제 값:</b> 지금 시각, 낮과 밤의 길이, 해당 시간대의 대표 도시 날씨. <b>예시:</b> 걸음 수. 화면을 스크롤하거나 마우스를 움직이면 걸음 수가 올라갑니다.</span></p>
 <div class="dots" aria-hidden="true"><div></div></div>
 <div class="oc-trail" data-pixel-trail data-size="16" data-fade="600" aria-hidden="true"></div>
 <main>
@@ -66,7 +66,13 @@ gtag('config', 'G-DQCKEGTHSQ');
 
 <section>
   <h2><span class="en">Looks</span><span class="ko" lang="ko">스타일</span></h2>
-  <p><span class="en">Since 1.4.0 the clock digits, the complications, and the meter can each be drawn as Dots (default: clean little squares with a gap around each), Scanline (each row of dots joins into a line) or Bold (solid blocks), like the YC faces. In Scanline and Bold the meter's two columns become one bar.</span><span class="ko" lang="ko">1.4.0부터 시계 숫자, 컴플리케이션, 게이지의 스타일을 각각 고를 수 있습니다. 도트(기본)는 작은 정사각형 점을 간격을 두고 찍은 것이고, 스캔라인은 점이 가로로 이어진 선, 볼드는 꽉 찬 블록입니다. 스캔라인과 볼드에서는 게이지의 두 줄이 하나의 막대로 합쳐집니다.</span></p>
+  <p><span class="en">The clock digits, the complications, and the meter can each have their own look (since 1.4.0):</span><span class="ko" lang="ko">시계 숫자, 컴플리케이션, 게이지의 스타일을 각각 고를 수 있습니다(1.4.0부터).</span></p>
+  <ul>
+    <li><span class="en"><b>Dots</b> (default): clean little squares with a gap around each.</span><span class="ko" lang="ko"><b>도트</b>(기본): 작은 정사각형 점을 간격을 두고 찍습니다.</span></li>
+    <li><span class="en"><b>Scanline</b>: each row of dots joins into a line.</span><span class="ko" lang="ko"><b>스캔라인</b>: 점이 가로로 이어져 선이 됩니다.</span></li>
+    <li><span class="en"><b>Bold</b>: solid blocks.</span><span class="ko" lang="ko"><b>볼드</b>: 빈틈없이 꽉 찬 블록입니다.</span></li>
+  </ul>
+  <p><span class="en">In Scanline and Bold the meter's two columns become one bar.</span><span class="ko" lang="ko">스캔라인과 볼드에서는 게이지의 두 줄이 하나의 막대로 합쳐집니다.</span></p>
   <div class="shots">
     <figure class="shot"><img src="assets/dm/look_dots.png" alt="" loading="lazy"><figcaption><span class="en">Dots</span><span class="ko" lang="ko">도트</span></figcaption></figure>
     <figure class="shot"><img src="assets/dm/look_scanline.png" alt="" loading="lazy"><figcaption><span class="en">Scanline</span><span class="ko" lang="ko">스캔라인</span></figcaption></figure>
@@ -93,8 +99,8 @@ gtag('config', 'G-DQCKEGTHSQ');
   <p><span class="en"><b>Battery</b> (default): green from the bottom for the charge left, red above for what is used.</span><span class="ko" lang="ko"><b>배터리</b>(기본): 아래쪽 초록은 남은 양, 위쪽 빨강은 사용한 양입니다.</span></p>
   <p><span class="en"><b>Daylight</b> (1.4.0): the 56 rows become 24 hours, midnight at the top. Yellow from sunrise to sunset, cobalt blue at night, pink around sunrise, and orange around sunset, the same colours as the YC faces' daylight ring. The time now is one bright row. Until the phone has sent today's sun times, 06:00 and 18:00 are used.</span><span class="ko" lang="ko"><b>일광</b>(1.4.0): 게이지의 56줄이 24시간을 나타내고, 맨 위가 자정입니다. 낮은 노란색, 밤은 코발트 블루, 일출 무렵은 분홍색, 일몰 무렵은 주황색입니다. 지금 시각은 밝은 줄로 표시합니다. 휴대폰에서 오늘의 일출·일몰 시각을 받기 전에는 06:00과 18:00을 기준으로 합니다.</span></p>
   <div class="shots">
-    <figure class="shot"><img src="assets/dm/default.png" alt="" loading="lazy"><figcaption><span class="en">Battery, 72 %</span><span class="ko" lang="ko">배터리, 72 %</span></figcaption></figure>
-    <figure class="shot"><img src="assets/dm/meter_15.png" alt="" loading="lazy"><figcaption><span class="en">Battery, 15 %</span><span class="ko" lang="ko">배터리, 15 %</span></figcaption></figure>
+    <figure class="shot"><img src="assets/dm/default.png" alt="" loading="lazy"><figcaption><span class="en">Battery, 72%</span><span class="ko" lang="ko">배터리, 72%</span></figcaption></figure>
+    <figure class="shot"><img src="assets/dm/meter_15.png" alt="" loading="lazy"><figcaption><span class="en">Battery, 15%</span><span class="ko" lang="ko">배터리, 15%</span></figcaption></figure>
     <figure class="shot"><img src="assets/dm/meter_day.png" alt="" loading="lazy"><figcaption><span class="en">Daylight, 10:09</span><span class="ko" lang="ko">일광, 10:09</span></figcaption></figure>
   </div>
 </section>

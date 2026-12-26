@@ -432,3 +432,8 @@ body { overflow-x: clip; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
 ::view-transition-group(navpill) { z-index: 1; animation-duration: .4s; animation-timing-function: cubic-bezier(.3, .7, .2, 1); }
 ::view-transition-group(topnav) { z-index: 2; }
+.log .when { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--dim); }
+.lget .need { flex-basis: 100%; text-align: center; font-size: 14px; color: var(--dim); }
+@media (max-width: 820px) { section[id] { scroll-margin-top: 96px; } }
+@media (max-width: 560px) { .log li > div { display: flex; align-items: baseline; gap: 12px; } .log .when { margin: 0; } }
+@media (max-width: 560px) { .hero.small .links { gap: 8px; } .hero.small .links .btn { padding: 9px 11px; font-size: 13.5px; } }
