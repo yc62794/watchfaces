@@ -410,6 +410,6 @@ body { overflow-x: clip; }
 .tstep { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; padding: 14px 18px 0; }
 .tn { font-size: 13px; line-height: 23px; color: var(--accent); }
 .term pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.65 Consolas, Menlo, monospace; color: #cfcfd4; }
-.term .ps { color: #8a8a92; } .term .mine { font-weight: 400; } .term .ok { color: #4ade80; }
+.term .ps { color: #8a8a92; } .term .mine { font-weight: 400; } .term .exe { color: #f9f1a5; } .term .ok { color: #4ade80; }
 .term figcaption { margin: 18px 0 0; padding: 12px 18px 14px; border-top: 1px solid #2f2f34; text-align: left; font-size: 14px; color: var(--dim); }
 @media (max-width: 560px) { .tstep { grid-template-columns: 1fr; gap: 2px; padding: 12px 14px 0; } .term figcaption { padding: 12px 14px 14px; } .term pre { font-size: 13px; } }

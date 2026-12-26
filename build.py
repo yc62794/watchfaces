@@ -69,7 +69,7 @@ def page(fname, title, body, desc, top=""):
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preload" href="assets/fonts/YCDot-Scanline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261227b">
+<link rel="stylesheet" href="site.css?v=20261227c">
 <script>try{{var l=localStorage.getItem("yc-wf-lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");document.documentElement.dataset.lang=l;}}catch(e){{document.documentElement.dataset.lang="en";}}try{{document.documentElement.dataset.look=localStorage.getItem("yc-wf-look")||"";}}catch(e){{}}</script>
 </head>
 <body>
@@ -763,7 +763,7 @@ def galaxy_watch():
         (T("Install", "설치하기"),
          "<p>" + T("Use the <b>same address as in step 4</b>. It tells the computer which device to install on:", "<b>4단계와 같은 주소</b>를 넣으세요. 어느 기기에 설치할지 알려 주는 부분입니다.") + "</p>" + cmd(f"./adb -s {{192.168.0.10:41567}} install yc-round-watchface-{GW_VERSION}.apk")
          + "<p>" + T("When it says <b>Success</b>, the face is installed.", "<b>Success</b>가 나오면 설치된 것입니다.") + "</p>"
-         + '<p class="note">' + T("If it says <b>more than one device/emulator</b>, the address after <b>-s</b> is missing. If it says <b>No such file or directory</b>, the APK isn't in the platform-tools folder: move it there, next to adb, and check that its name matches.", "<b>more than one device/emulator</b>라고 나오면 <b>-s</b>와 그 뒤의 주소가 빠진 것입니다. <b>No such file or directory</b>라고 나오면 APK가 platform-tools 폴더에 없는 것입니다. adb가 있는 그 폴더로 옮기고 파일 이름이 같은지 확인하세요.") + "</p>"),
+         + '<p class="note">' + T("If it says <b>more than one device/emulator</b>, the address after <b>-s</b> is missing. If it says <b>No such file or directory</b>, the APK isn't in the platform-tools folder: move it there, next to adb, and check that its name matches. If it says <b>failed to install</b> with no reason after it, the connection probably dropped: keep the watch's screen on and repeat steps 4 and 5.", "<b>more than one device/emulator</b>라고 나오면 <b>-s</b>와 그 뒤의 주소가 빠진 것입니다. <b>No such file or directory</b>라고 나오면 APK가 platform-tools 폴더에 없는 것입니다. adb가 있는 그 폴더로 옮기고 파일 이름이 같은지 확인하세요. 이유 없이 <b>failed to install</b>이라고만 나오면 연결이 끊겼을 가능성이 큽니다. 시계 화면을 켜 둔 채로 4단계와 5단계를 다시 하세요.") + "</p>"),
         (T("Put it on", "적용하기"),
          "<p>" + T("Long-press the current watch face, swipe to the end, and add <b>YC Round Watchface</b>. Then turn <b>ADB debugging</b> and <b>Wireless debugging</b> back off.",
                    "지금 사용 중인 워치페이스를 길게 누르고 끝까지 넘겨 <b>YC Round Watchface</b>를 추가하세요. 그다음 <b>ADB 디버깅</b>과 <b>무선 디버깅</b>을 다시 끄세요.") + "</p>"),
@@ -775,14 +775,15 @@ def galaxy_watch():
     step_html = "".join(f'<li><h3>{h}</h3>{b}</li>' for h, b in steps)
     # what the terminal looks like after steps 3 to 5, with the guide's example numbers (drawn as text, so it is sharp and follows the version)
     ps = '<span class="ps">PS C:\\…\\platform-tools&gt;</span> '
+    adb = '<span class="exe">./adb</span>'      # PowerShell's own colours
     shots = [
-        (3, ps + mine("./adb pair {192.168.0.10:37123}"), mine("Enter pairing code: {482913}") + "\nSuccessfully paired to 192.168.0.10:37123 [guid=adb-…]"),
-        (4, ps + mine("./adb connect {192.168.0.10:41567}"), "connected to 192.168.0.10:41567"),
-        (5, ps + mine(f"./adb -s {{192.168.0.10:41567}} install yc-round-watchface-{GW_VERSION}.apk"), 'Performing Streamed Install\n<b class="ok">Success</b>'),
+        (3, ps + adb + mine(" pair {192.168.0.10:37123}"), mine("Enter pairing code: {482913}") + "\nSuccessfully paired to 192.168.0.10:37123 [guid=adb-…]"),
+        (4, ps + adb + mine(" connect {192.168.0.10:41567}"), "connected to 192.168.0.10:41567"),
+        (5, ps + adb + ' <span class="ps">-s</span>' + mine(f" {{192.168.0.10:41567}} install yc-round-watchface-{GW_VERSION}.apk"), 'Performing Streamed Install\n<b class="ok">Success</b>'),
     ]
     term = "".join(f'<div class="tstep"><span class="tn">{T(f"Step {n}", f"{n}단계")}</span><pre><code>{c}\n{r}</code></pre></div>' for n, c, r in shots)
     term = (f'<figure class="term"><div class="tbar"><i></i><i></i><i></i><span>{T("Terminal: a sample", "터미널 예시")}</span></div>{term}'
-            f'<figcaption>{T("After steps 3 to 5, your terminal should look like this. The blue parts will be your own numbers, and the wording can differ a little between adb versions.", "3~5단계를 마치면 터미널이 이렇게 보입니다. 파란색 부분에는 자신의 번호가 나오고, adb 버전에 따라 문구가 조금 다를 수 있습니다.")}</figcaption></figure>')
+            f'<figcaption>{T("After steps 3 to 5, your terminal should look like this. The blue parts will be your own numbers, and <b>already connected to</b> in step 4 is fine too.", "3~5단계를 마치면 터미널이 이렇게 보입니다. 파란색 부분에는 자신의 번호가 나옵니다. 4단계에서 <b>already connected to</b>라고 나와도 괜찮습니다.")}</figcaption></figure>')
     comps = [("heart", ("Heart rate", "심박수"), ("The latest reading from the watch's sensor.", "시계 센서로 가장 최근에 잰 값입니다.")),
              ("steps", ("Steps", "걸음 수"), ("Steps today: 842, 3457, 12K …", "오늘 걸음 수: 842, 3457, 12K …")),
              ("weather", ("Weather", "날씨"), ("Icon and temperature, from the watch's own weather.", "시계의 날씨 정보를 사용한 아이콘과 기온입니다.")),
