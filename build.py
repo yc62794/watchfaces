@@ -69,7 +69,7 @@ def page(fname, title, body, desc, top=""):
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preload" href="assets/fonts/YCDot-Scanline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261227e">
+<link rel="stylesheet" href="site.css?v=20261227g">
 <script>try{{var l=localStorage.getItem("yc-wf-lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");document.documentElement.dataset.lang=l;}}catch(e){{document.documentElement.dataset.lang="en";}}try{{document.documentElement.dataset.look=localStorage.getItem("yc-wf-look")||"";}}catch(e){{}}</script>
 </head>
 <body>
@@ -97,7 +97,7 @@ def page(fname, title, body, desc, top=""):
 </footer>
 <script src="assets/vendor/paper-shaders-0.0.84.js"></script>
 {'<script src="assets/live/gw.js?v=20261226"></script>' if fname == "galaxy-watch.html" else ""}
-<script src="site.js?v=20261227d"></script>
+<script src="site.js?v=20261227g"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "4e5f0f21d9114865952fa65a0bcf9203"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -536,8 +536,8 @@ def dot_matrix():
 
 <section>
   <h2>{T("Looks", "스타일")}</h2>
-  <p>{T("Since 1.4.0 the clock digits, the complications, and the meter can each be drawn as Dots (default, as designed: a small core with a soft halo), Scanline (each row of dots joins into a line) or Bold (solid blocks), like the YC faces. In Scanline and Bold the meter's two columns become one bar.",
-        "1.4.0부터 시계 숫자, 컴플리케이션, 게이지의 스타일을 각각 고를 수 있습니다. 도트(기본)는 작은 점으로 그린 원래 디자인이고, 스캔라인은 점이 가로로 이어진 선, 볼드는 꽉 찬 블록입니다. 스캔라인과 볼드에서는 게이지의 두 줄이 하나의 막대로 합쳐집니다.")}</p>
+  <p>{T("Since 1.4.0 the clock digits, the complications, and the meter can each be drawn as Dots (default: clean little squares with a gap around each), Scanline (each row of dots joins into a line) or Bold (solid blocks), like the YC faces. In Scanline and Bold the meter's two columns become one bar.",
+        "1.4.0부터 시계 숫자, 컴플리케이션, 게이지의 스타일을 각각 고를 수 있습니다. 도트(기본)는 작은 정사각형 점을 간격을 두고 찍은 것이고, 스캔라인은 점이 가로로 이어진 선, 볼드는 꽉 찬 블록입니다. 스캔라인과 볼드에서는 게이지의 두 줄이 하나의 막대로 합쳐집니다.")}</p>
   <div class="shots">
     {shot("assets/dm/look_dots.png", T("Dots", "도트"))}
     {shot("assets/dm/look_scanline.png", T("Scanline", "스캔라인"))}

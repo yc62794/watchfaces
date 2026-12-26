@@ -246,7 +246,7 @@ var YC = (function () {
     }).catch(function () {});
   } else {
     var none = new Proxy({}, { get: function () { return function () { return 0; }; } });
-    fetch('assets/live/' + face + '.wasm?v=3').then(function (r) { return r.arrayBuffer(); }).then(function (b) { return WebAssembly.instantiate(b, { wasi_snapshot_preview1: none }); }).then(function (r) {
+    fetch('assets/live/' + face + '.wasm?v=4').then(function (r) { return r.arrayBuffer(); }).then(function (b) { return WebAssembly.instantiate(b, { wasi_snapshot_preview1: none }); }).then(function (r) {
       var x = r.instance.exports, off = document.createElement('canvas'), o, px, enc = new TextEncoder();
       off.width = NW; off.height = NH; o = off.getContext('2d'); px = o.createImageData(NW, NH); if (x._initialize) x._initialize();
       g.imageSmoothingEnabled = false;
