@@ -69,7 +69,7 @@ def page(fname, title, body, desc, top=""):
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preload" href="assets/fonts/YCDot-Scanline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261226g">
+<link rel="stylesheet" href="site.css?v=20261226h">
 <script>try{{var l=localStorage.getItem("yc-wf-lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");document.documentElement.dataset.lang=l;}}catch(e){{document.documentElement.dataset.lang="en";}}try{{document.documentElement.dataset.look=localStorage.getItem("yc-wf-look")||"";}}catch(e){{}}</script>
 </head>
 <body>
@@ -97,7 +97,7 @@ def page(fname, title, body, desc, top=""):
 </footer>
 <script src="assets/vendor/paper-shaders-0.0.84.js"></script>
 {'<script src="assets/live/gw.js?v=20261226"></script>' if fname == "galaxy-watch.html" else ""}
-<script src="site.js?v=20261226g"></script>
+<script src="site.js?v=20261226h"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "4e5f0f21d9114865952fa65a0bcf9203"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -249,8 +249,8 @@ def looks(face):
     en = "This clock is live: your time, " + ("the daylight where you are, " if face == "dm" else "") + "and the weather in your time zone's main city."
     ko = "실제로 움직이는 시계입니다. 지금 시각" + (", 낮과 밤의 길이, 그리고 " if face == "dm" else "과 ") + "시간대 대표 도시의 날씨를 보여 줍니다."
     if face in ("t2", "r2"):
-        en += " The calendar events are made up, and always close to your time: one on now, the next one in the top row, and one later."
-        ko += " 일정은 예시이며 언제나 지금 시각에 맞춰 나옵니다. 지금 하는 일정, 윗줄에 표시되는 다음 일정, 그리고 나중 일정입니다."
+        en += " The calendar events are made up, and always close to your time: one on now, one next, and one later. The top row shows the next one, or the battery with the battery ring."
+        ko += " 일정은 예시이며 언제나 지금 시각에 맞춰 나옵니다. 지금 하는 일정, 다음 일정, 그리고 나중 일정입니다. 윗줄에는 다음 일정이 나오고, 배터리 링에서는 배터리 잔량이 나옵니다."
     en += (" Steps and heart rate go up" if heart else " Steps go up") + " when you move the mouse or scroll."
     ko += (" 마우스를 움직이거나 스크롤하면 걸음 수와 심박수가 올라갑니다." if heart else " 마우스를 움직이거나 스크롤하면 걸음 수가 올라갑니다.")
     if face != "dm":

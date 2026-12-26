@@ -168,10 +168,10 @@ var YC = (function () {
   try { steps = +sessionStorage.getItem('yc-steps') || 0; } catch (e) {}
   // battery: drains while you move, and charges again when you stop.
   // steps: how far the pointer and the page have moved. Heart rate: goes up while you move, and calms down again.
-  function walk(px) { px = Math.min(400, px); steps += px / 10; push = Math.min(88, push + px / 90); power = Math.max(3, power - px / 150); rest = 0; }
+  function walk(px) { px = Math.min(400, px); steps += px / 10; push = Math.min(88, push + px / 90); power = Math.max(3, power - px / 600); rest = 0; }
   document.body.addEventListener('pointermove', function (e) { walk(Math.hypot(e.movementX || 0, e.movementY || 0)); });
   var sy = scrollY; addEventListener('scroll', function () { walk(Math.abs(scrollY - sy)); sy = scrollY; }, { passive: true });
-  var rest = 0; setInterval(function () { push *= .94; if (++rest > 1) power = Math.min(100, power + 2); try { sessionStorage.setItem('yc-steps', Math.floor(steps)); } catch (e) {} }, 1000);
+  var rest = 0; setInterval(function () { push *= .94; if (++rest > 1) power = Math.min(100, power + 1); try { sessionStorage.setItem('yc-steps', Math.floor(steps)); } catch (e) {} }, 1000);
   function stepText(n) { n = Math.floor(n); return n < 1000 ? '' + n : n < 10000 ? Math.floor(n / 1000) + '.' + Math.floor(n % 1000 / 100) + 'K' : Math.min(99, Math.floor(n / 1000)) + 'K'; }
   // weather for the main city of the visitor's time zone (no location asked), from Open-Meteo like the watch; kept for 30 minutes
   (function () {
@@ -230,7 +230,7 @@ var YC = (function () {
         if (h12) z[0] = two(z[0] % 12 || 12);
         var key = s.hh + s.m; if (face === 'dm' && key !== was) { if (was && !still) from = now; was = key; }       // Dot Matrix scrolls its digits when they change
         if (now - from < 560) { prog = 1000 - Math.pow(1 - (now - from) / 560, 2) * 1000 | 0; }
-        var nx = cal ? Math.floor(events(s.h)[1][0]) % 24 : -1;                                  // the next event starts at half past
+        var nx = cal && ring === 'day' ? Math.floor(events(s.h)[1][0]) % 24 : -1;                                  // top row: the next event, at half past; the battery with the battery ring
         var m = new Uint8Array(x.memory.buffer), at = x.input();
         [s.hh, two(s.m), stepText(steps), '' + s.bpm, zone === 'Asia/Seoul' ? 'SEL' : 'NYC', z[0], z[1], '' + s.temp, s.w[1], s.mon, s.wd, '' + s.d.getDate(),
           [s.d.getMonth(), s.d.getDay(), s.d.getDate(), Math.floor(steps), wx ? Math.round(wx.t) : 0, us ? 1 : 0].join(' '), nx < 0 ? '' : two(h12 ? nx % 12 || 12 : nx) + ':30', nx + (root.dataset.lang === 'ko' ? ' 1' : ' 0')].forEach(function (t, i) { m.fill(0, at + i * 24, at + i * 24 + 24); m.set(enc.encode(t).subarray(0, 23), at + i * 24); });
