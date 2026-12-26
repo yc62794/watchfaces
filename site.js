@@ -11,6 +11,12 @@
   document.documentElement.lang = document.documentElement.dataset.lang || 'en';
 })();
 
+// Top bar on phones: keep the current page's button in view.
+(function () {
+  var n = document.querySelector('.top nav'), a = n && n.querySelector('a.on');
+  if (a) n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2;
+})();
+
 // The sun where the visitor is: worked out from the date and the time zone, like the Galaxy Watch face does (no location asked).
 // The colours are the daylight ring's: night, sunrise, day, sunset.
 var YC = (function () {

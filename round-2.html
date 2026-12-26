@@ -13,9 +13,9 @@ gtag('config', 'G-DQCKEGTHSQ');
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQCKEGTHSQ"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>YC Round 2 Watchface — YC Watchfaces</title>
-<meta name="description" content="YC Round 2 Watchface: features, complications and settings.">
+<meta name="description" content="YC Round 2 Watchface: features, complications, and settings.">
 <meta property="og:title" content="YC Round 2 Watchface — YC Watchfaces">
-<meta property="og:description" content="YC Round 2 Watchface: features, complications and settings.">
+<meta property="og:description" content="YC Round 2 Watchface: features, complications, and settings.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YC Watchfaces">
 <meta property="og:url" content="https://yc62794.github.io/watchfaces/round-2.html">
@@ -27,13 +27,13 @@ gtag('config', 'G-DQCKEGTHSQ');
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preload" href="assets/fonts/YCDot-Scanline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261227c">
+<link rel="stylesheet" href="site.css?v=20261227d">
 <script>try{var l=localStorage.getItem("yc-wf-lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");document.documentElement.dataset.lang=l;}catch(e){document.documentElement.dataset.lang="en";}try{document.documentElement.dataset.look=localStorage.getItem("yc-wf-look")||"";}catch(e){}</script>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="index.html">YC <b>Watchfaces</b></a>
-  <nav><a href="index.html"><span class="en">Home</span><span class="ko" lang="ko">홈</span></a><a href="time-2.html"><span class="en">Time 2</span><span class="ko" lang="ko">Time 2</span></a><a href="round-2.html" class="on"><span class="en">Round 2</span><span class="ko" lang="ko">Round 2</span></a><a href="dot-matrix.html"><span class="en">Dot Matrix</span><span class="ko" lang="ko">도트 매트릭스</span></a><a href="galaxy-watch.html"><span class="en">Galaxy Watch</span><span class="ko" lang="ko">갤럭시 워치</span></a><a href="how-it-works.html"><span class="en">How it's made</span><span class="ko" lang="ko">제작 과정</span></a><a href="changelog.html"><span class="en">Changelog</span><span class="ko" lang="ko">변경 내역</span></a></nav>
+  <nav><a href="index.html"><span class="en">Home</span><span class="ko" lang="ko">홈</span></a><a href="time-2.html"><span class="en">Time 2</span><span class="ko" lang="ko">Time 2</span></a><a href="round-2.html" class="on" aria-current="page"><i class="pill"></i><span class="en">Round 2</span><span class="ko" lang="ko">Round 2</span></a><a href="dot-matrix.html"><span class="en">Dot Matrix</span><span class="ko" lang="ko">도트 매트릭스</span></a><a href="galaxy-watch.html"><span class="en">Galaxy Watch</span><span class="ko" lang="ko">갤럭시 워치</span></a><a href="how-it-works.html"><span class="en">How it's made</span><span class="ko" lang="ko">제작 과정</span></a><a href="changelog.html"><span class="en">Changelog</span><span class="ko" lang="ko">변경 내역</span></a></nav>
   <button class="lang" type="button" aria-label="Language / 언어"><span class="en">한국어</span><span class="ko" lang="ko">English</span></button>
 </header>
 <section class="live live-r2">
@@ -67,7 +67,7 @@ gtag('config', 'G-DQCKEGTHSQ');
     <figure class="shot"><img src="assets/r2/look_light.png" alt="" loading="lazy"><figcaption><span class="en">Light background</span><span class="ko" lang="ko">밝은 배경</span></figcaption></figure>
     <figure class="shot"><img src="assets/r2/colours.png" alt="" loading="lazy"><figcaption><span class="en">Your colours</span><span class="ko" lang="ko">원하는 색상</span></figcaption></figure>
   </div>
-  <p class="note"><span class="en">Colours: Hour, Minute and each slot can be Auto (white on dark, black on light) or any of the 64 Pebble colours. Icons such as the runner, heart and arrows keep their own colours.</span><span class="ko" lang="ko">시와 분, 각 칸의 색은 자동으로 두거나 페블의 64가지 색 중에서 고를 수 있습니다. 자동일 때는 어두운 배경에서 흰색, 밝은 배경에서 검은색입니다. 달리는 사람, 하트, 화살표 같은 아이콘의 색은 바뀌지 않습니다.</span></p>
+  <p class="note"><span class="en">Colours: Hour, Minute, and each slot can be Auto (white on dark, black on light) or any of the 64 Pebble colours. Icons such as the runner, heart, and arrows keep their own colours.</span><span class="ko" lang="ko">시와 분, 각 칸의 색은 자동으로 두거나 페블의 64가지 색 중에서 고를 수 있습니다. 자동일 때는 어두운 배경에서 흰색, 밝은 배경에서 검은색입니다. 달리는 사람, 하트, 화살표 같은 아이콘의 색은 바뀌지 않습니다.</span></p>
 </section>
 
 <section>
@@ -79,14 +79,14 @@ gtag('config', 'G-DQCKEGTHSQ');
 
 <section>
   <h2><span class="en">Outer ring: battery or daylight</span><span class="ko" lang="ko">바깥 링: 배터리 또는 일광</span></h2>
-  <p><span class="en"><b>Battery</b> (default): the ring fills with the charge. Green down to 70 %, fading to yellow at 30 % and to red at 10 %. The battery icon, % and centre dot use the same colour.</span><span class="ko" lang="ko"><b>배터리</b>(기본): 남은 배터리만큼 링이 채워집니다. 70 %까지는 초록이고, 30 %에서 노랑, 10 %에서 빨강이 됩니다. 배터리 아이콘과 숫자, 가운데 점도 같은 색으로 바뀝니다.</span></p>
+  <p><span class="en"><b>Battery</b> (default): the ring fills with the charge. Green down to 70 %, fading to yellow at 30 %, and to red at 10 %. The battery icon, %, and centre dot use the same colour.</span><span class="ko" lang="ko"><b>배터리</b>(기본): 남은 배터리만큼 링이 채워집니다. 70 %까지는 초록이고, 30 %에서 노랑, 10 %에서 빨강이 됩니다. 배터리 아이콘과 숫자, 가운데 점도 같은 색으로 바뀝니다.</span></p>
   <p><span class="en">Turn on <b>Background ring</b> (off by default) and the used part stays as a grey ring, so you can see how much is gone as well as how much is left. It is only for the battery ring.</span><span class="ko" lang="ko"><b>Background ring</b>(기본 꺼짐)를 켜면 사용한 부분이 회색으로 남아, 남은 양과 사용한 양을 함께 볼 수 있습니다. 배터리 링에서만 작동합니다.</span></p>
   <div class="shots round">
     <figure class="shot"><img src="assets/r2/bgring_off.png" alt="" loading="lazy"><figcaption><span class="en">45 %, background ring off</span><span class="ko" lang="ko">45 %, 배경 링 끔</span></figcaption></figure>
     <figure class="shot"><img src="assets/r2/bgring_on.png" alt="" loading="lazy"><figcaption><span class="en">Background ring on</span><span class="ko" lang="ko">배경 링 켬</span></figcaption></figure>
     <figure class="shot"><img src="assets/r2/bgring_light.png" alt="" loading="lazy"><figcaption><span class="en">On the light background</span><span class="ko" lang="ko">밝은 배경에서</span></figcaption></figure>
   </div>
-  <p><span class="en"><b>Daylight</b>: the ring becomes the whole day, noon at the top. Golden from sunrise to sunset, cobalt blue at night, pink around sunrise and orange around sunset.</span><span class="ko" lang="ko"><b>일광</b>: 링 전체가 하루 24시간을 나타내고, 맨 위가 정오입니다. 낮은 금색, 밤은 코발트 블루, 일출 무렵은 분홍색, 일몰 무렵은 주황색으로 표시합니다.</span></p>
+  <p><span class="en"><b>Daylight</b>: the ring becomes the whole day, noon at the top. Golden from sunrise to sunset, cobalt blue at night, pink around sunrise, and orange around sunset.</span><span class="ko" lang="ko"><b>일광</b>: 링 전체가 하루 24시간을 나타내고, 맨 위가 정오입니다. 낮은 금색, 밤은 코발트 블루, 일출 무렵은 분홍색, 일몰 무렵은 주황색으로 표시합니다.</span></p>
   <p class="keynote ringnote"><span class="en"><b>With the daylight ring, the hour marker (sun or moon) goes round once in 24 hours, not 12.</b> Noon is at the top, 6 PM on the right, midnight at the bottom, and 6 AM on the left. With the battery ring it moves like a normal 12-hour hand. The minute dot and the seconds comet are the same with both.</span><span class="ko" lang="ko"><b>일광 링에서는 시 표시(해나 달)가 12시간이 아니라 24시간에 한 바퀴 돕니다.</b> 정오가 맨 위, 오후 6시가 오른쪽, 자정이 맨 아래, 오전 6시가 왼쪽입니다. 배터리 링에서는 일반 시침처럼 12시간에 한 바퀴 돕니다. 분 점과 초침 혜성은 두 링에서 똑같이 움직입니다.</span></p>
   <div class="shots round">
     <figure class="shot"><img src="assets/r2/daylight_0.png" alt="" loading="lazy"><figcaption><span class="en">07:31, just after sunrise</span><span class="ko" lang="ko">07:31, 일출 직후</span></figcaption></figure>
@@ -98,7 +98,7 @@ gtag('config', 'G-DQCKEGTHSQ');
 <section>
   <h2><span class="en">Rows above and below the time</span><span class="ko" lang="ko">시간 위아래 줄</span></h2>
   <p><span class="en">Each row shows the battery icon and %, the weather in words, the date (WED 16 DEC or 16 DEC 2026), your next calendar event, your own text, or nothing.</span><span class="ko" lang="ko">줄마다 배터리 아이콘과 잔량, 날씨 설명, 날짜(WED 16 DEC 또는 16 DEC 2026), 다음 일정, 나만의 문구 중 하나를 넣거나 비워 둘 수 있습니다.</span></p>
-  <p><span class="en">Your text can be static (up to 12 characters always fit) or scroll (up to 64): it glides once round and stops where it started, when the backlight turns on, on a wrist flick, all the time, or every 1 / 5 / 10 minutes. Korean, Japanese and emoji work too.</span><span class="ko" lang="ko">문구는 고정하거나 흐르게 할 수 있습니다. 고정하면 12자까지, 흐르게 하면 64자까지 넣을 수 있습니다. 흐르는 문구는 백라이트가 켜질 때나 손목을 흔들 때, 또는 1 / 5 / 10분마다 한 번 지나간 뒤 처음 자리에 멈춥니다. 계속 흐르게 할 수도 있습니다. 한글, 일본어, 이모지도 사용할 수 있습니다.</span></p>
+  <p><span class="en">Your text can be static (up to 12 characters always fit) or scroll (up to 64): it glides once round and stops where it started, when the backlight turns on, on a wrist flick, all the time, or every 1 / 5 / 10 minutes. Korean, Japanese, and emoji work too.</span><span class="ko" lang="ko">문구는 고정하거나 흐르게 할 수 있습니다. 고정하면 12자까지, 흐르게 하면 64자까지 넣을 수 있습니다. 흐르는 문구는 백라이트가 켜질 때나 손목을 흔들 때, 또는 1 / 5 / 10분마다 한 번 지나간 뒤 처음 자리에 멈춥니다. 계속 흐르게 할 수도 있습니다. 한글, 일본어, 이모지도 사용할 수 있습니다.</span></p>
   <p><span class="en">Your text follows the edge of the screen: along the top, and along the bottom like a smile. Every letter turns to face the centre, and about 1.75 times as much fits as on a straight line. The battery, weather, and date stay straight.</span><span class="ko" lang="ko">나만의 문구는 화면 가장자리를 따라 둥글게 나옵니다. 위쪽 문구는 위로, 아래쪽 문구는 아래로 휘어집니다. 직선일 때보다 글자가 약 1.75배 더 들어갑니다. 배터리, 날씨, 날짜는 직선으로 표시됩니다.</span></p>
   <div class="shots round">
     <figure class="shot"><img src="assets/r2/rows_date.png" alt="" loading="lazy"><figcaption><span class="en">Date above and below</span><span class="ko" lang="ko">위아래에 날짜</span></figcaption></figure>
@@ -159,22 +159,22 @@ gtag('config', 'G-DQCKEGTHSQ');
     <li><span class="en">Celsius or Fahrenheit</span><span class="ko" lang="ko">섭씨 또는 화씨</span></li>
   </ul>
   <p class="note"><span class="en"><b>Permissions:</b> the Pebble app asks for Location and Internet (weather and tide, and the settings page's Korean font), Health (steps), and Calendar (only for the event options). If the weather or steps stop after updating to 1.18.0, allow them on the face's page in the Pebble app.</span><span class="ko" lang="ko"><b>권한:</b> 페블 앱이 위치와 인터넷(날씨와 조석, 설정 화면의 한글 글꼴), 건강(걸음 수), 캘린더(일정 옵션에만 사용) 권한을 요청합니다. 1.18.0으로 업데이트한 뒤 날씨나 걸음 수가 나오지 않으면, 페블 앱의 워치페이스 화면에서 권한을 허용해 주세요.</span></p>
-  <p class="note"><span class="en">The weather, high / low, sun times and tide come from Open-Meteo (free, no account) using your phone's location. The tide is only fetched while a slot shows it, and is not for navigation.</span><span class="ko" lang="ko">날씨, 최고/최저 기온, 일출·일몰, 조석은 휴대폰 위치를 기준으로 Open-Meteo에서 받아옵니다(무료, 계정 불필요). 조석은 화면에 표시할 때만 받아옵니다. 항해용으로는 사용하지 마세요.</span></p>
+  <p class="note"><span class="en">The weather, high / low, sun times, and tide come from Open-Meteo (free, no account) using your phone's location. The tide is only fetched while a slot shows it, and is not for navigation.</span><span class="ko" lang="ko">날씨, 최고/최저 기온, 일출·일몰, 조석은 휴대폰 위치를 기준으로 Open-Meteo에서 받아옵니다(무료, 계정 불필요). 조석은 화면에 표시할 때만 받아옵니다. 항해용으로는 사용하지 마세요.</span></p>
 </section>
 
 </main>
 <div class="pattern" aria-hidden="true"></div>
 <footer>
 <div class="fwrap">
-  <p><span class="en">Designed by Ye-Chan Jeoung. Code written with an AI coding assistant (Claude) from his designs and specs.</span><span class="ko" lang="ko">디자인: 정예찬. 코드는 이 디자인과 사양을 바탕으로 AI 코딩 도우미(Claude)가 작성했습니다.</span></p>
-  <p><span class="en">Fonts: PixelFonts by mcer12 (MIT; the clock font, also the titles on this site), NanumSquare and NanumSquareRound by Naver, Galmuri by quiple (SIL OFL). Weather, sunrise / sunset and tide: Open-Meteo. Moving background: Paper Shaders.</span><span class="ko" lang="ko">글꼴: PixelFonts (mcer12, MIT, 시계 숫자와 이 사이트의 제목), 나눔스퀘어·나눔스퀘어라운드 (네이버), 갈무리 (quiple, SIL OFL). 날씨, 일출·일몰, 조석: Open-Meteo. 움직이는 배경: Paper Shaders.</span></p>
+  <p><span class="en">Designed by Ye-Chan Jeoung. Code written with an AI coding assistant (Claude) from my designs and specs.</span><span class="ko" lang="ko">디자인: 정예찬. 코드는 제 디자인과 사양을 바탕으로 AI 코딩 도우미(Claude)가 작성했습니다.</span></p>
+  <p><span class="en">Fonts: PixelFonts by mcer12 (MIT; the clock font, also the titles on this site), NanumSquare and NanumSquareRound by Naver, Galmuri by quiple (SIL OFL). Weather, sunrise / sunset, and tide: Open-Meteo. Moving background: Paper Shaders.</span><span class="ko" lang="ko">글꼴: PixelFonts (mcer12, MIT, 시계 숫자와 이 사이트의 제목), 나눔스퀘어·나눔스퀘어라운드 (네이버), 갈무리 (quiple, SIL OFL). 날씨, 일출·일몰, 조석: Open-Meteo. 움직이는 배경: Paper Shaders.</span></p>
   <p><a href="https://yc62794.github.io/"><span class="en">Ye-Chan Jeoung — portfolio ↗</span><span class="ko" lang="ko">정예찬 포트폴리오 ↗</span></a></p>
   <p class="sign"><span>© 2026 <span class="en">Ye-Chan Jeoung</span><span class="ko" lang="ko">정예찬</span></span><span><span class="en">Industrial Designer · South Korea</span><span class="ko" lang="ko">산업디자이너 · 대한민국</span></span></p>
 </div>
 </footer>
 <script src="assets/vendor/paper-shaders-0.0.84.js"></script>
 
-<script src="site.js?v=20261226i"></script>
+<script src="site.js?v=20261227d"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4e5f0f21d9114865952fa65a0bcf9203"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

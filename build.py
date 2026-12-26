@@ -47,7 +47,7 @@ def page(fname, title, body, desc, top=""):
     og = OG.get(fname, "home")
     ow, oh = (1120, 720) if og == "home" else (1440, 640)
     nav = "".join(
-        f'<a href="{href}"{" class=\"on\"" if href == fname else ""}>{T(*lab)}</a>' for href, lab in NAV)
+        f'<a href="{href}"{" class=\"on\" aria-current=\"page\"" if href == fname else ""}>{"<i class=\"pill\"></i>" if href == fname else ""}{T(*lab)}</a>' for href, lab in NAV)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -69,7 +69,7 @@ def page(fname, title, body, desc, top=""):
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preload" href="assets/fonts/YCDot-Scanline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261227c">
+<link rel="stylesheet" href="site.css?v=20261227d">
 <script>try{{var l=localStorage.getItem("yc-wf-lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");document.documentElement.dataset.lang=l;}}catch(e){{document.documentElement.dataset.lang="en";}}try{{document.documentElement.dataset.look=localStorage.getItem("yc-wf-look")||"";}}catch(e){{}}</script>
 </head>
 <body>
@@ -87,9 +87,9 @@ def page(fname, title, body, desc, top=""):
 <div class="pattern" aria-hidden="true"></div>
 <footer>
 <div class="fwrap">
-  <p>{T("Designed by Ye-Chan Jeoung. Code written with an AI coding assistant (Claude) from his designs and specs.",
-        "디자인: 정예찬. 코드는 이 디자인과 사양을 바탕으로 AI 코딩 도우미(Claude)가 작성했습니다.")}</p>
-  <p>{T("Fonts: PixelFonts by mcer12 (MIT; the clock font, also the titles on this site), NanumSquare and NanumSquareRound by Naver, Galmuri by quiple (SIL OFL). Weather, sunrise / sunset and tide: Open-Meteo. Moving background: Paper Shaders.",
+  <p>{T("Designed by Ye-Chan Jeoung. Code written with an AI coding assistant (Claude) from my designs and specs.",
+        "디자인: 정예찬. 코드는 제 디자인과 사양을 바탕으로 AI 코딩 도우미(Claude)가 작성했습니다.")}</p>
+  <p>{T("Fonts: PixelFonts by mcer12 (MIT; the clock font, also the titles on this site), NanumSquare and NanumSquareRound by Naver, Galmuri by quiple (SIL OFL). Weather, sunrise / sunset, and tide: Open-Meteo. Moving background: Paper Shaders.",
         "글꼴: PixelFonts (mcer12, MIT, 시계 숫자와 이 사이트의 제목), 나눔스퀘어·나눔스퀘어라운드 (네이버), 갈무리 (quiple, SIL OFL). 날씨, 일출·일몰, 조석: Open-Meteo. 움직이는 배경: Paper Shaders.")}</p>
   <p><a href="{PORTFOLIO}">{T("Ye-Chan Jeoung — portfolio ↗", "정예찬 포트폴리오 ↗")}</a></p>
   <p class="sign"><span>© 2026 {T("Ye-Chan Jeoung", "정예찬")}</span><span>{T("Industrial Designer · South Korea", "산업디자이너 · 대한민국")}</span></p>
@@ -97,7 +97,7 @@ def page(fname, title, body, desc, top=""):
 </footer>
 <script src="assets/vendor/paper-shaders-0.0.84.js"></script>
 {'<script src="assets/live/gw.js?v=20261226"></script>' if fname == "galaxy-watch.html" else ""}
-<script src="site.js?v=20261226i"></script>
+<script src="site.js?v=20261227d"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "4e5f0f21d9114865952fa65a0bcf9203"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -125,10 +125,10 @@ def home():
          T("Rows above and below the time for the battery, weather, date, your next calendar event, or your own text. Korean, Japanese, and emoji are drawn as pixel pictures.",
            "시간 위아래 줄에 배터리, 날씨, 날짜, 다음 일정, 원하는 문구를 넣을 수 있습니다. 한글, 일본어, 이모지도 픽셀 글꼴로 표시됩니다.")),
         (T("Colours", "색상"),
-         T("Hour, minute and each complication can take any of the 64 Pebble colours.",
+         T("Hour, minute, and each complication can take any of the 64 Pebble colours.",
            "시와 분, 컴플리케이션마다 페블의 64가지 색 중에서 원하는 색을 고를 수 있습니다.")),
         (T("Made from user requests", "사용자 의견으로 만든 기능"),
-         T("High / low, sun times, the daylight ring, moon, tide and the text rows all came from people using the faces.",
+         T("High / low, sun times, the daylight ring, moon, tide, and the text rows all came from people using the faces.",
            "최고/최저 기온, 일출·일몰, 일광 링, 달, 조석, 문구 줄은 모두 사용자들이 요청해 주신 기능입니다.")
          + f' <a href="how-it-works.html#asked">{T("What they asked for →", "요청 내용 보기 →")}</a>'),
     ]
@@ -152,7 +152,7 @@ def home():
     <a href="time-2.html"><img src="assets/banner-t2.webp?v=1181" width="1440" height="640" alt="YC Time 2 Watchface"></a>
     <h2>YC Time 2 Watchface</h2>
     <p class="meta">Pebble Time 2 · 200 × 228 · v{VERSION}</p>
-    <p>{T("The round design laid out for the rectangular Time 2: the ring, sun and comet follow its rounded corners. Has heart rate.",
+    <p>{T("The round design laid out for the rectangular Time 2: the ring, sun, and comet follow its rounded corners. It also shows your heart rate.",
           "원형 디자인을 사각형인 Time 2에 맞게 다시 배치했습니다. 링과 해, 초침 혜성이 화면의 둥근 모서리를 따라 움직입니다. 심박수도 볼 수 있습니다.")}</p>
     <p class="links"><a class="btn" href="time-2.html">{T("Details", "자세히")}</a><a class="btn ghost" href="{STORE_T2}" target="_blank" rel="noopener">{T("Pebble app store ↗", "페블 앱 스토어 ↗")}</a></p>
   </article>
@@ -174,7 +174,7 @@ def home():
   </article>
   <article class="face">
     <a href="galaxy-watch.html"><img src="assets/banner-gw.webp?v=1181" width="1440" height="640" alt="YC Round Watchface for Galaxy Watch"></a>
-    <h2>YC Round Watchface</h2>
+    <h2>{T("YC Round Watchface for Galaxy&nbsp;Watch", "갤럭시 워치용 YC Round Watchface")}</h2>
     <p class="meta">{T("Galaxy Watch 4 and later, with One UI 8 Watch or later", "갤럭시 워치 4 이상, One UI 8 Watch 이상")} · v{GW_VERSION} · {T("Tested on Galaxy Watch 8", "갤럭시 워치 8에서 테스트 완료")}</p>
     <p>{T("The round design back on the Galaxy Watch, with a daylight ring, calendar events, and an always-on display. Tested and working on a Galaxy Watch 8. You install it from a computer.",
           "원형 디자인을 다시 갤럭시 워치용으로 만들었습니다. 일광 링, 일정, 항상 켜짐 화면을 지원하며, 갤럭시 워치 8에서 잘 작동하는 것을 확인했습니다. 설치하려면 컴퓨터가 필요합니다.")}</p>
@@ -191,7 +191,7 @@ def home():
 <section class="story">
   <h2>{T("Where it came from", "시작")}</h2>
   <a class="path" href="how-it-works.html">
-    <ol><li><img src="assets/origin/2018-screen.png" alt="" loading="lazy"><b>2018</b></li><li><img src="assets/origin/2023-rounded.webp" alt="" loading="lazy"><b>2023</b></li><li class="rect"><img src="assets/dm/default.png" alt="" loading="lazy"><b>2026</b></li><li><img src="assets/r2/hero.png" alt="" loading="lazy"><b>2026</b></li><li class="rect"><img src="assets/t2/hero.png" alt="" loading="lazy"><b>2026</b></li><li><img src="assets/gw/hero.webp" alt="" loading="lazy"><b>2026</b></li></ol>
+    <ol><li><img src="assets/origin/2018-screen.png" alt="" loading="lazy"><b>2018</b><span>{T("School project", "학교 과제")}</span></li><li><img src="assets/origin/2023-rounded.webp" alt="" loading="lazy"><b>2023</b><span>{T("Galaxy Watch&nbsp;4", "갤럭시 워치&nbsp;4")}</span></li><li class="rect"><img src="assets/dm/default.png" alt="" loading="lazy"><b>2026</b><span>{T("Dot Matrix", "도트 매트릭스")}</span></li><li><img src="assets/r2/hero.png" alt="" loading="lazy"><b>2026</b><span>{T("Round 2", "Round 2")}</span></li><li class="rect"><img src="assets/t2/hero.png" alt="" loading="lazy"><b>2026</b><span>{T("Time 2", "Time 2")}</span></li><li><img src="assets/gw/hero.webp" alt="" loading="lazy"><b>2026</b><span>{T("Galaxy Watch", "갤럭시 워치")}</span></li></ol>
     <p>{T("One layout, from a 2018 school assignment to four watchfaces.", "2018년 학교 과제로 만든 레이아웃 하나가 네 개의 워치페이스로 이어졌습니다.")} <span class="go">{T("See how it's made →", "제작 과정 보기 →")}</span></p>
   </a>
 </section>
@@ -377,7 +377,7 @@ def face_page(key):
     {shot(a + "look_light.png", T("Light background", "밝은 배경"))}
     {shot(a + "colours.png", T("Your colours", "원하는 색상"))}
   </div>
-  <p class="note">{T("Colours: Hour, Minute and each slot can be Auto (white on dark, black on light) or any of the 64 Pebble colours. Icons such as the runner, heart and arrows keep their own colours.",
+  <p class="note">{T("Colours: Hour, Minute, and each slot can be Auto (white on dark, black on light) or any of the 64 Pebble colours. Icons such as the runner, heart, and arrows keep their own colours.",
                      "시와 분, 각 칸의 색은 자동으로 두거나 페블의 64가지 색 중에서 고를 수 있습니다. 자동일 때는 어두운 배경에서 흰색, 밝은 배경에서 검은색입니다. 달리는 사람, 하트, 화살표 같은 아이콘의 색은 바뀌지 않습니다.")}</p>
 </section>
 
@@ -391,7 +391,7 @@ def face_page(key):
 
 <section>
   <h2>{T("Outer ring: battery or daylight", "바깥 링: 배터리 또는 일광")}</h2>
-  <p>{T("<b>Battery</b> (default): the ring fills with the charge. Green down to 70 %, fading to yellow at 30 % and to red at 10 %. The battery icon, % and centre dot use the same colour.",
+  <p>{T("<b>Battery</b> (default): the ring fills with the charge. Green down to 70 %, fading to yellow at 30 %, and to red at 10 %. The battery icon, %, and centre dot use the same colour.",
         "<b>배터리</b>(기본): 남은 배터리만큼 링이 채워집니다. 70 %까지는 초록이고, 30 %에서 노랑, 10 %에서 빨강이 됩니다. 배터리 아이콘과 숫자, 가운데 점도 같은 색으로 바뀝니다.")}</p>
   <p>{T("Turn on <b>Background ring</b> (off by default) and the used part stays as a grey ring, so you can see how much is gone as well as how much is left. It is only for the battery ring.",
         "<b>Background ring</b>(기본 꺼짐)를 켜면 사용한 부분이 회색으로 남아, 남은 양과 사용한 양을 함께 볼 수 있습니다. 배터리 링에서만 작동합니다.")}</p>
@@ -400,7 +400,7 @@ def face_page(key):
     {shot(a + "bgring_on.png", T("Background ring on", "배경 링 켬"))}
     {shot(a + "bgring_light.png", T("On the light background", "밝은 배경에서"))}
   </div>
-  <p>{T("<b>Daylight</b>: the ring becomes the whole day, noon at the top. Golden from sunrise to sunset, cobalt blue at night, pink around sunrise and orange around sunset.",
+  <p>{T("<b>Daylight</b>: the ring becomes the whole day, noon at the top. Golden from sunrise to sunset, cobalt blue at night, pink around sunrise, and orange around sunset.",
         "<b>일광</b>: 링 전체가 하루 24시간을 나타내고, 맨 위가 정오입니다. 낮은 금색, 밤은 코발트 블루, 일출 무렵은 분홍색, 일몰 무렵은 주황색으로 표시합니다.")}</p>
   <p class="keynote ringnote">{T("<b>With the daylight ring, the hour marker (sun or moon) goes round once in 24 hours, not 12.</b> Noon is at the top, 6 PM on the right, midnight at the bottom, and 6 AM on the left. With the battery ring it moves like a normal 12-hour hand. The minute dot and the seconds comet are the same with both.",
         "<b>일광 링에서는 시 표시(해나 달)가 12시간이 아니라 24시간에 한 바퀴 돕니다.</b> 정오가 맨 위, 오후 6시가 오른쪽, 자정이 맨 아래, 오전 6시가 왼쪽입니다. 배터리 링에서는 일반 시침처럼 12시간에 한 바퀴 돕니다. 분 점과 초침 혜성은 두 링에서 똑같이 움직입니다.")}</p>
@@ -415,7 +415,7 @@ def face_page(key):
   <h2>{T("Rows above and below the time", "시간 위아래 줄")}</h2>
   <p>{T("Each row shows the battery icon and %, the weather in words, the date (WED 16 DEC or 16 DEC 2026), your next calendar event, your own text, or nothing.",
         "줄마다 배터리 아이콘과 잔량, 날씨 설명, 날짜(WED 16 DEC 또는 16 DEC 2026), 다음 일정, 나만의 문구 중 하나를 넣거나 비워 둘 수 있습니다.")}</p>
-  <p>{T(f"Your text can be static (up to {'13' if t2 else '12'} characters always fit) or scroll (up to 64): it glides once round and stops where it started, when the backlight turns on, on a wrist flick, all the time, or every 1 / 5 / 10 minutes. Korean, Japanese and emoji work too.",
+  <p>{T(f"Your text can be static (up to {'13' if t2 else '12'} characters always fit) or scroll (up to 64): it glides once round and stops where it started, when the backlight turns on, on a wrist flick, all the time, or every 1 / 5 / 10 minutes. Korean, Japanese, and emoji work too.",
         f"문구는 고정하거나 흐르게 할 수 있습니다. 고정하면 {'13' if t2 else '12'}자까지, 흐르게 하면 64자까지 넣을 수 있습니다. 흐르는 문구는 백라이트가 켜질 때나 손목을 흔들 때, 또는 1 / 5 / 10분마다 한 번 지나간 뒤 처음 자리에 멈춥니다. 계속 흐르게 할 수도 있습니다. 한글, 일본어, 이모지도 사용할 수 있습니다.")}</p>
   {curve}
   <div class="{cls}">
@@ -484,18 +484,18 @@ def face_page(key):
   </ul>
   <p class="note">{T("<b>Permissions:</b> the Pebble app asks for Location and Internet (weather and tide, and the settings page's Korean font), Health (HEALTH_EN), and Calendar (only for the event options). If the weather or steps stop after updating to 1.18.0, allow them on the face's page in the Pebble app.".replace("HEALTH_EN", "steps and heart rate" if t2 else "steps"),
                      "<b>권한:</b> 페블 앱이 위치와 인터넷(날씨와 조석, 설정 화면의 한글 글꼴), 건강(HEALTH_KO), 캘린더(일정 옵션에만 사용) 권한을 요청합니다. 1.18.0으로 업데이트한 뒤 날씨나 걸음 수가 나오지 않으면, 페블 앱의 워치페이스 화면에서 권한을 허용해 주세요.".replace("HEALTH_KO", "걸음 수와 심박수" if t2 else "걸음 수"))}</p>
-  <p class="note">{T("The weather, high / low, sun times and tide come from Open-Meteo (free, no account) using your phone's location. The tide is only fetched while a slot shows it, and is not for navigation.",
+  <p class="note">{T("The weather, high / low, sun times, and tide come from Open-Meteo (free, no account) using your phone's location. The tide is only fetched while a slot shows it, and is not for navigation.",
                      "날씨, 최고/최저 기온, 일출·일몰, 조석은 휴대폰 위치를 기준으로 Open-Meteo에서 받아옵니다(무료, 계정 불필요). 조석은 화면에 표시할 때만 받아옵니다. 항해용으로는 사용하지 마세요.")}</p>
 </section>
 '''
     fname = "time-2.html" if t2 else "round-2.html"
-    return page(fname, f"{name} — YC Watchfaces", body, f"{name}: features, complications and settings.", live(key, f"<h1>{name}</h1>", f'<a class="btn" href="{store}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a>'))
+    return page(fname, f"{name} — YC Watchfaces", body, f"{name}: features, complications, and settings.", live(key, f"<h1>{name}</h1>", f'<a class="btn" href="{store}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a>'))
 
 
 # ---------------------------------------------------------------------------------------------
 # Dot Matrix Face
 COMPS_DM = [
-    (("Date", "날짜"), ("Month, day and weekday (only the first Date slot shows the weekday).", "월, 일, 요일입니다. 요일은 첫 번째 날짜 칸에만 나옵니다.")),
+    (("Date", "날짜"), ("Month, day, and weekday (only the first Date slot shows the weekday).", "월, 일, 요일입니다. 요일은 첫 번째 날짜 칸에만 나옵니다.")),
     (("Steps", "걸음 수"), ("Steps today: 842, 8.4K, 12K …", "오늘 걸음 수: 842, 8.4K, 12K …")),
     (("Heart rate", "심박수"), ("The latest reading from the Time 2's sensor. While shown, the face asks for a reading every 10 minutes.", "Time 2 센서로 가장 최근에 잰 값입니다. 화면에 표시하는 동안에는 10분마다 새로 측정합니다.")),
     (("Battery", "배터리"), ("Charge left in %.", "남은 배터리를 %로 표시합니다.")),
@@ -536,7 +536,7 @@ def dot_matrix():
 
 <section>
   <h2>{T("Looks", "스타일")}</h2>
-  <p>{T("Since 1.4.0 the clock digits, the complications and the meter can each be drawn as Dots (default, as designed: a small core with a soft halo), Scanline (each row of dots joins into a line) or Bold (solid blocks), like the YC faces. In Scanline and Bold the meter's two columns become one bar.",
+  <p>{T("Since 1.4.0 the clock digits, the complications, and the meter can each be drawn as Dots (default, as designed: a small core with a soft halo), Scanline (each row of dots joins into a line) or Bold (solid blocks), like the YC faces. In Scanline and Bold the meter's two columns become one bar.",
         "1.4.0부터 시계 숫자, 컴플리케이션, 게이지의 스타일을 각각 고를 수 있습니다. 도트(기본)는 작은 점으로 그린 원래 디자인이고, 스캔라인은 점이 가로로 이어진 선, 볼드는 꽉 찬 블록입니다. 스캔라인과 볼드에서는 게이지의 두 줄이 하나의 막대로 합쳐집니다.")}</p>
   <div class="shots">
     {shot("assets/dm/look_dots.png", T("Dots", "도트"))}
@@ -565,7 +565,7 @@ def dot_matrix():
   <h2>{T("Meter: battery or daylight", "게이지: 배터리 또는 일광")}</h2>
   <p>{T("<b>Battery</b> (default): green from the bottom for the charge left, red above for what is used.",
         "<b>배터리</b>(기본): 아래쪽 초록은 남은 양, 위쪽 빨강은 사용한 양입니다.")}</p>
-  <p>{T("<b>Daylight</b> (1.4.0): the 56 rows become 24 hours, midnight at the top. Yellow from sunrise to sunset, cobalt blue at night, pink around sunrise and orange around sunset, the same colours as the YC faces' daylight ring. The time now is one bright row. Until the phone has sent today's sun times, 06:00 and 18:00 are used.",
+  <p>{T("<b>Daylight</b> (1.4.0): the 56 rows become 24 hours, midnight at the top. Yellow from sunrise to sunset, cobalt blue at night, pink around sunrise, and orange around sunset, the same colours as the YC faces' daylight ring. The time now is one bright row. Until the phone has sent today's sun times, 06:00 and 18:00 are used.",
         "<b>일광</b>(1.4.0): 게이지의 56줄이 24시간을 나타내고, 맨 위가 자정입니다. 낮은 노란색, 밤은 코발트 블루, 일출 무렵은 분홍색, 일몰 무렵은 주황색입니다. 지금 시각은 밝은 줄로 표시합니다. 휴대폰에서 오늘의 일출·일몰 시각을 받기 전에는 06:00과 18:00을 기준으로 합니다.")}</p>
   <div class="shots">
     {shot("assets/dm/default.png", T("Battery, 72 %", "배터리, 72 %"))}
@@ -591,13 +591,13 @@ def dot_matrix():
     <li>{T("Number of complications (2 or 3) and what each slot shows", "컴플리케이션 수(2개 또는 3개)와 칸마다 표시할 정보")}</li>
     <li>{T("Second clock city (28 cities, daylight saving included)", "세계 시계 도시 (28개 도시, 서머타임 포함)")}</li>
     <li>{T("Meter: battery or daylight", "게이지: 배터리 또는 일광")}</li>
-    <li>{T("Dots, Scanline or Bold for the clock, complications and meter", "시계, 컴플리케이션, 게이지의 스타일: 도트, 스캔라인, 볼드")}</li>
+    <li>{T("Dots, Scanline or Bold for the clock, complications, and meter", "시계, 컴플리케이션, 게이지의 스타일: 도트, 스캔라인, 볼드")}</li>
     <li>{T("Left and right panels: black or white", "왼쪽, 오른쪽 패널: 검정 또는 흰색")}</li>
     <li>{T("Change animation: scroll, dissolve or off", "바뀔 때 애니메이션: 스크롤, 디졸브, 끄기")}</li>
     <li>{T("12 / 24 hour, leading zero", "12 / 24시간, 시 앞의 0")}</li>
     <li>{T("Celsius or Fahrenheit", "섭씨 또는 화씨")}</li>
   </ul>
-  <p class="note">{T("The weather, high / low, sun times and tide come from Open-Meteo (free, no account) using your phone's location, and are only fetched while a slot (or the daylight meter) shows them. The moon is worked out on the watch. The tide is not for navigation.",
+  <p class="note">{T("The weather, high / low, sun times, and tide come from Open-Meteo (free, no account) using your phone's location, and are only fetched while a slot (or the daylight meter) shows them. The moon is worked out on the watch. The tide is not for navigation.",
                      "날씨, 최고/최저 기온, 일출·일몰, 조석은 휴대폰 위치를 기준으로 Open-Meteo에서 받아옵니다(무료, 계정 불필요). 화면에 표시할 때만 받아오며, 달의 위상은 시계가 직접 계산합니다. 조석 정보는 항해용으로 사용하지 마세요.")}</p>
 </section>
 
@@ -607,7 +607,7 @@ def dot_matrix():
         "같은 도트 글꼴이 <a href=\"round-2.html\">YC Round 2 Watchface</a>와 <a href=\"time-2.html\">YC Time 2 Watchface</a>로 이어졌고, 여기에서 스캔라인과 볼드 스타일이 추가되었습니다.")}</p>
 </section>
 '''
-    return page("dot-matrix.html", "Dot Matrix Face — YC Watchfaces", body, "Dot Matrix Face: the first YC Pebble watchface, where the dot-matrix font started. Features, complications and settings.", live("dm", "<h1>Dot Matrix Face</h1>", f'<a class="btn" href="{STORE_DM}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a>'))
+    return page("dot-matrix.html", "Dot Matrix Face — YC Watchfaces", body, "Dot Matrix Face: the first YC Pebble watchface, where the dot-matrix font started. Features, complications, and settings.", live("dm", "<h1>Dot Matrix Face</h1>", f'<a class="btn" href="{STORE_DM}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a>'))
 
 
 # ---------------------------------------------------------------------------------------------
@@ -615,11 +615,11 @@ def dot_matrix():
 def how():
     items = [
         (T("Where the dot-matrix font came from", "도트 매트릭스 글꼴의 시작"),
-         T("The first Pebble face started with a layout drawn in InDesign for the Time 2: big stacked digits made of dots, a red / green battery stripe and space for complications. The digits came from PixelFonts by mcer12, a 3D 21 × 11 bold dot font. Each glyph was turned into a grid of cells in C, so the watch draws every dot itself instead of using a font file, and the dot size, spacing and look are all up to the code. The Dot Matrix Face was built on it first; the same glyph data now runs in all three faces.",
+         T("The first Pebble face started with a layout drawn in InDesign for the Time 2: big stacked digits made of dots, a red / green battery stripe, and space for complications. The digits came from PixelFonts by mcer12, a 3D 21 × 11 bold dot font. Each glyph was turned into a grid of cells in C, so the watch draws every dot itself instead of using a font file, and the dot size, spacing, and look are all up to the code. The Dot Matrix Face was built on it first; the same glyph data now runs in all three faces.",
            "첫 페블 워치페이스는 InDesign으로 그린 Time 2 레이아웃에서 시작했습니다. 큰 도트 숫자를 위아래로 쌓고, 빨강과 초록으로 된 배터리 줄과 컴플리케이션 자리를 넣었습니다. 숫자는 mcer12의 PixelFonts 중 3D 21 × 11 볼드 도트 글꼴을 바탕으로 했습니다. 글자를 격자 데이터로 바꿔 C 코드에 넣었기 때문에, 시계가 글꼴 파일 없이 점을 하나씩 직접 그립니다. 점의 크기와 간격, 모양도 코드에서 바꿀 수 있습니다. 도트 매트릭스 워치페이스에 처음 사용했고, 지금은 세 페블 워치페이스에서 모두 같은 데이터를 사용합니다."),
          "assets/dm/layout.png", "assets/dm/default.png"),
         (T("From one design to two screens", "디자인 하나를 두 가지 화면에"),
-         T("The Round 2 face is the original round layout. For the Time 2, everything that went round the edge (the ring, the sun and moon, the minute dot and the comet) follows a rounded rectangle instead: a clock angle is turned into the point where a hand at that angle would cross the track, so 3 o'clock is still the middle of the right edge. The screen's corners are rounded a little tighter than the ring.",
+         T("The Round 2 face is the original round layout. For the Time 2, everything that went round the edge (the ring, the sun and moon, the minute dot, and the comet) follows a rounded rectangle instead: a clock angle is turned into the point where a hand at that angle would cross the track, so 3 o'clock is still the middle of the right edge. The screen's corners are rounded a little tighter than the ring.",
            "원래의 원형 레이아웃은 Round 2에 사용했습니다. Time 2에서는 가장자리를 도는 링, 해와 달, 분 점, 혜성이 모두 둥근 사각형을 따라 움직입니다. 시곗바늘을 테두리까지 길게 늘였을 때 닿는 자리에 표시하기 때문에, 3시는 그대로 오른쪽 가운데입니다. 화면 모서리는 링보다 조금 덜 둥글게 했습니다."),
          "assets/t2/hero.png", "assets/r2/hero.png"),
         (T("Dot-matrix digits in three looks", "세 가지 스타일의 도트 매트릭스 숫자"),
@@ -627,7 +627,7 @@ def how():
            "숫자와 글자는 모두 격자 데이터입니다. 같은 격자를 떨어진 점으로 그리면 도트, 가로로 이어 그리면 옛날 LCD 같은 스캔라인, 빈틈없이 채우면 볼드가 됩니다. 글꼴 하나로 세 가지 스타일을 만들 수 있고, 스타일을 바꿔도 숫자의 위치는 그대로입니다. 작은 글씨는 높이가 9도트와 5도트인 픽셀 글꼴입니다."),
          "assets/t2/look_dots.png", "assets/t2/look_bold.png"),
         (T("Korean and emoji on a watch with English-only fonts", "영문 글꼴만 있는 시계에 한글과 이모지 표시하기"),
-         T("The watch fonts only have English letters, numbers and symbols. So when your text has anything else, the settings page (running in the phone's browser) draws it with the Galmuri pixel font into a small one-bit picture, column by column, and the phone sends it to the watch in 192-byte parts. The watch stores it and draws it in the chosen text look, like any other text.",
+         T("The watch fonts only have English letters, numbers, and symbols. So when your text has anything else, the settings page (running in the phone's browser) draws it with the Galmuri pixel font into a small one-bit picture, column by column, and the phone sends it to the watch in 192-byte parts. The watch stores it and draws it in the chosen text look, like any other text.",
            "시계에 넣은 글꼴에는 영문, 숫자, 기호만 있습니다. 문구에 다른 글자가 있으면 휴대폰의 설정 페이지에서 갈무리 픽셀 글꼴을 사용해 작은 흑백 그림으로 바꿉니다. 휴대폰은 이 그림을 192바이트씩 나눠 시계로 보냅니다. 시계는 받은 그림을 저장해 두고, 다른 글씨와 같은 스타일로 표시합니다."),
          "assets/t2/rows_korean.png", "assets/r2/rows_korean.png"),
         (T("The daylight ring", "일광 링"),
@@ -643,7 +643,7 @@ def how():
            "화면을 그리는 코드는 일반 컴퓨터에서도 실행할 수 있습니다. 코드를 바꿀 때마다 테스트 화면을 그려 수백 가지 항목을 확인합니다. 글자가 링을 가리지 않는지, 시간이 가운데에 있는지, 가장 긴 날짜와 값도 들어가는지, 색이 제대로 바뀌는지, 조석 상태가 구분되는지, 휴대폰이 올바른 메시지를 보내는지 등입니다. 설정 페이지는 실제 브라우저에서 테스트하고, 마지막으로 에뮬레이터와 실제 시계에서 확인합니다."),
          None, None),
         (T("Back to the Galaxy Watch", "다시 갤럭시 워치로"),
-         T("Someone with a Galaxy Watch 8 saw the Pebble faces and wanted one. A Pebble face is a C program, but Wear OS doesn't let a face run its own code: it is a layout described in XML, and the watch draws it. So the round design was written again from scratch in that format. The dot-matrix glyphs became small font files, one set for each look, made from the same grid of cells. The seconds comet went back to the edge of the screen, with its length, thickness and fade measured from the 2018 Illustrator file.",
+         T("Someone with a Galaxy Watch 8 saw the Pebble faces and wanted one. A Pebble face is a C program, but Wear OS doesn't let a face run its own code: it is a layout described in XML, and the watch draws it. So the round design was written again from scratch in that format. The dot-matrix glyphs became small font files, one set for each look, made from the same grid of cells. The seconds comet went back to the edge of the screen, with its length, thickness, and fade measured from the 2018 Illustrator file.",
            "페블 워치페이스를 본 갤럭시 워치 8 사용자의 요청으로 시작했습니다. 페블 워치페이스는 C로 만든 프로그램이지만, Wear OS 워치페이스는 코드를 실행할 수 없고 XML로 작성한 레이아웃을 시계가 대신 그립니다. 그래서 원형 디자인을 이 형식에 맞춰 처음부터 다시 만들었습니다. 도트 매트릭스 글자는 같은 격자를 사용해 스타일마다 작은 글꼴 파일로 만들었습니다. 초침 혜성은 원래대로 화면 맨 가장자리에 두고, 길이와 두께, 흐려지는 정도를 2018년 Illustrator 파일에 맞췄습니다."),
          "assets/gw/hero.webp", "assets/gw/mixed.webp"),
         (T("Sunrise without the phone", "휴대폰 없이 일출·일몰 계산하기"),
@@ -693,7 +693,7 @@ def how():
     # What people asked for on Reddit and by email, retold without names. ver None = not changed.
     asks = [
         ("t2/colours", "1.9.0", T("A different colour for the hour", "시 숫자만 다른 색으로"),
-         T("Went further than the hour: the hour, the minute and every complication now each take any of the 64 Pebble colours.",
+         T("Went further than the hour: the hour, the minute, and every complication now each take any of the 64 Pebble colours.",
            "시뿐 아니라 분과 모든 컴플리케이션에 각각 페블의 64가지 색을 지정할 수 있게 했습니다.")),
         ("t2/sun_set", "1.10.0", T("High / low, sun times, and time to sunset", "최고/최저 기온, 일출·일몰 시각, 일몰까지 남은 시간"),
          T("I asked what the sun times were for. The answer was photography: planning around golden hour. All three became complications, including the countdown.",
@@ -839,9 +839,9 @@ def galaxy_watch():
 
 <section>
   <h2>{T("Outer ring: battery or daylight", "바깥 링: 배터리 또는 일광")}</h2>
-  <p>{T("<b>Battery</b> (default): the ring fills with the charge. Green down to 70 %, fading to yellow at 30 % and to red at 10 %. The battery icon, % and centre dot use the same colour.",
+  <p>{T("<b>Battery</b> (default): the ring fills with the charge. Green down to 70 %, fading to yellow at 30 %, and to red at 10 %. The battery icon, %, and centre dot use the same colour.",
         "<b>배터리</b>(기본): 남은 배터리만큼 링이 채워집니다. 70 %까지는 초록이고, 30 %에서 노랑, 10 %에서 빨강이 됩니다. 배터리 아이콘과 숫자, 가운데 점도 같은 색으로 바뀝니다.")}</p>
-  <p>{T("<b>Daylight</b>: the ring becomes the whole day, noon at the top. Golden from sunrise to sunset, cobalt blue at night, pink around sunrise and orange around sunset.",
+  <p>{T("<b>Daylight</b>: the ring becomes the whole day, noon at the top. Golden from sunrise to sunset, cobalt blue at night, pink around sunrise, and orange around sunset.",
         "<b>일광</b>: 링 전체가 하루 24시간을 나타내고, 맨 위가 정오입니다. 낮은 금색, 밤은 코발트 블루, 일출 무렵은 분홍색, 일몰 무렵은 주황색으로 표시합니다.")}</p>
   <p class="keynote ringnote">{T("<b>With the daylight ring, the hour marker (sun or moon) goes round once in 24 hours, not 12.</b> Noon is at the top, 6 PM on the right, midnight at the bottom, and 6 AM on the left. With the battery ring it moves like a normal 12-hour hand. The minute dot and the seconds comet are the same with both.",
         "<b>일광 링에서는 시 표시(해나 달)가 12시간이 아니라 24시간에 한 바퀴 돕니다.</b> 정오가 맨 위, 오후 6시가 오른쪽, 자정이 맨 아래, 오전 6시가 왼쪽입니다. 배터리 링에서는 일반 시침처럼 12시간에 한 바퀴 돕니다. 분 점과 초침 혜성은 두 링에서 똑같이 움직입니다.")}</p>
@@ -914,7 +914,7 @@ def galaxy_watch():
   <h2>{T("Settings", "설정")}</h2>
   <p>{T("Long-press the watch face and tap <b>Customize</b>, then swipe sideways to move between the settings. Or use the Galaxy Wearable app on your phone: the built-in information is under <b>Style</b>, and the complications from your watch have their own tab.", "워치페이스를 길게 누르고 <b>꾸미기</b>를 누른 다음, 옆으로 넘기며 설정을 고르세요. 휴대폰의 Galaxy Wearable 앱에서도 바꿀 수 있습니다. 기본 정보는 <b>스타일</b> 탭에, 시계의 컴플리케이션은 <b>컴플리케이션</b> 탭에 있습니다.")}</p>
   <ul class="cols">
-    <li>{T("Look, theme and clock color", "스타일, 테마 및 시계 색상")}</li>
+    <li>{T("Look, theme, and clock color", "스타일, 테마 및 시계 색상")}</li>
     <li>{T("Seconds comet and its style", "초 표시와 혜성 모양")}</li>
     <li>{T("Time change animation", "시간이 바뀔 때 애니메이션")}</li>
     <li>{T("Ring, background ring, and the city for sunrise and sunset", "바깥 링, 배경 링, 일출·일몰 도시")}</li>
@@ -1007,18 +1007,18 @@ def changelog():
                     "24시간을 보여 주는 일광 링, 위아래 줄의 날짜, 달의 위상과 조석 컴플리케이션을 추가했습니다. 배터리 색을 바꿨고(70 %까지 초록), 기본 스타일은 스캔라인으로 바뀌었습니다.")),
         ("1.12.2", ("Scrolling text also starts when the backlight turns on, however it is woken (double tap, button).",
                     "백라이트가 켜질 때(두 번 탭, 버튼)에도 흐르는 문구가 움직입니다.")),
-        ("1.12.1", ("Korean, Japanese and other text drawn with the Galmuri pixel font: sharp, one dot per stroke.",
+        ("1.12.1", ("Korean, Japanese, and other text drawn with the Galmuri pixel font: sharp, one dot per stroke.",
                     "한글과 일본어 등을 갈무리 픽셀 글꼴로 그려 더 또렷해졌습니다.")),
-        ("1.12.0", ("Korean, Japanese and emoji in your text, drawn by the settings page as pictures.",
+        ("1.12.0", ("Korean, Japanese, and emoji in your text, drawn by the settings page as pictures.",
                     "나만의 문구에 한글, 일본어, 이모지를 사용할 수 있습니다. 설정 페이지에서 그림으로 바꿔 시계로 보냅니다.")),
         ("1.11.0", ("Rows above and below the time: battery, weather in words, your own text (static or scrolling) or empty. Battery and weather can swap.",
                     "시간 위아래 줄에 배터리, 날씨 설명, 나만의 문구(고정 또는 흐르게)를 넣거나 비워 둘 수 있습니다. 배터리와 날씨의 위치도 바꿀 수 있습니다.")),
-        ("1.10.0", ("High / low, sunrise / sunset and time to sunrise / sunset complications. The Round 2 gets four selectable slots like the Time 2.",
+        ("1.10.0", ("High / low, sunrise / sunset, and time to sunrise / sunset complications. The Round 2 gets four selectable slots like the Time 2.",
                     "최고/최저 기온, 일출·일몰, 일출·일몰까지 남은 시간 컴플리케이션을 추가했습니다. Round 2에서도 Time 2처럼 네 칸의 정보를 고를 수 있습니다.")),
-        ("1.9.0", ("Colours for the hour, minute and each complication. Store names: YC Time 2 Watchface and YC Round 2 Watchface.",
+        ("1.9.0", ("Colours for the hour, minute, and each complication. Store names: YC Time 2 Watchface and YC Round 2 Watchface.",
                    "시와 분, 컴플리케이션의 색을 각각 바꿀 수 있습니다. 스토어 이름을 YC Time 2 Watchface, YC Round 2 Watchface로 바꿨습니다.")),
         ("1.8.0", ("Clock digit looks: Dots, Scanline or Bold.", "시계 숫자 스타일로 도트, 스캔라인, 볼드를 고를 수 있습니다.")),
-        ("1.0 – 1.7", ("The first releases: dot-matrix and rounded styles, battery ring, sun and moon hour marker, seconds comet, second clock, steps, heart rate (Time 2), weather, date, light theme and text looks. From 1.9.0 the two faces share version numbers.",
+        ("1.0 – 1.7", ("The first releases: dot-matrix and rounded styles, battery ring, sun and moon hour marker, seconds comet, second clock, steps, heart rate (Time 2), weather, date, light theme, and text looks. From 1.9.0 the two faces share version numbers.",
                        "초기 버전들: 도트 매트릭스와 라운드 스타일, 배터리 링, 해와 달 시침 표시, 초침 혜성, 세계 시계, 걸음 수, 심박수(Time 2), 날씨, 날짜, 밝은 테마, 글씨 스타일. 1.9.0부터 두 워치페이스의 버전 번호가 같습니다.")),
     ]
     li = "".join(f'<li><span class="ver">{v}</span><p>{T(*t)}</p></li>' for v, t in rows)
@@ -1029,7 +1029,7 @@ def changelog():
 </section>
 <section><h2>YC Time 2 &amp; YC Round 2</h2><ol class="log">{li}</ol></section>
 <section><h2>{T("Galaxy Watch", "갤럭시 워치")}</h2><ol class="log"><li><span class="ver">0.1.19</span><p>{T("Clearer Korean names for the settings. The theme names are now in Korean too.", "한국어 설정 이름을 더 알기 쉽게 다듬었습니다. 테마 이름도 이제 한국어로 나옵니다.")}</p></li><li><span class="ver">0.1.18</span><p>{T("New option: When the time changes. The big digits can slide up or dissolve, like on the Pebble faces (off by default).", "새 설정: 시간이 바뀔 때. 페블 워치페이스처럼 큰 숫자가 위로 올라가거나 점이 하나씩 바뀝니다(기본 꺼짐).")}</p></li><li><span class="ver">0.1.17</span><p>{T("Complication text in the top and bottom rows follows the edge of the screen, like on the Round 2, so more of it fits. The built-in battery, weather, and date stay straight.", "위아래 줄의 컴플리케이션 글자가 Round 2처럼 화면 가장자리를 따라 휘어지고, 더 길게 들어갑니다. 기본 배터리, 날씨, 날짜는 그대로 직선입니다.")}</p></li><li><span class="ver">0.1.16</span><p>{T("Korean text in complications now fits: long names go onto two or three lines, and nothing is clipped in the top and bottom rows. Korean letters are now built in, NanumSquare in Scanline, Dots, and Bold, and NanumSquareRound in Rounded.", "컴플리케이션의 한글이 이제 잘리지 않습니다. 긴 이름은 두세 줄로 나뉘고, 위아래 줄에서도 글자가 잘리지 않습니다. 한글 글꼴을 넣었습니다. 스캔라인, 도트, 볼드는 나눔스퀘어, 라운드는 나눔스퀘어라운드입니다.")}</p></li><li><span class="ver">0.1.13</span><p>{T("New option: Background ring. The used part of the battery ring stays visible in grey (off by default). The clock dots now tighten right after updating; before, some watches kept the old ones until a restart.", "새 설정: 배경 링. 배터리 링에서 사용한 부분이 회색으로 남습니다 (기본 꺼짐). 업데이트하면 시간의 점 간격이 바로 바뀝니다. 전에는 재시작해야 바뀌는 시계가 있었습니다.")}</p></li><li><span class="ver">0.1.12</span><p>{T("The Dots look has smaller gaps, so the clock, icons, and small text are easier to read. The always-on display now switches to the simple screen on the Galaxy Watch 8 that had the problem.", "도트 스타일의 점 간격을 좁혀 시간, 아이콘, 작은 글자가 더 잘 읽힙니다. 문제가 있던 갤럭시 워치 8에서 항상 켜짐 화면이 이제 간단한 화면으로 바뀝니다.")}</p></li><li><span class="ver">0.1.11</span><p>{T("Complications can be changed on the watch again; tapping a slot did nothing before. Shorter setting titles that fit the round screen. Now needs Wear OS 6 (One UI 8 Watch). The always-on display dims but still shows the full face; that is not fixed yet.", "시계에서 컴플리케이션을 바꿀 수 있습니다. 전에는 칸을 눌러도 아무 반응이 없었습니다. 둥근 화면에서 잘리던 설정 제목을 줄였습니다. 이제 Wear OS 6 (One UI 8 Watch)이 필요합니다. 항상 켜짐 화면은 어두워지지만 전체 화면이 그대로 나오며, 아직 고치는 중입니다.")}</p></li><li><span class="ver">0.1.8</span><p>{T("The battery turned red and empty just below 75%; its colors are right again. A fix to test for the always-on display, which could stay bright and frozen on Wear OS 6. Clearer theme pictures in the settings.", "배터리가 75% 아래로 내려가면 빨갛고 비어 보이던 문제를 고쳤습니다. Wear OS 6에서 항상 켜짐 화면으로 바뀌지 않고 밝은 채로 멈추던 문제의 수정안을 넣었습니다(테스트 중). 설정의 테마 그림도 알아보기 쉽게 바꿨습니다.")}</p></li><li><span class="ver">0.1.7</span><p>{T("Every setting option now has a picture; in the phone app they were empty circles. Sharper small text. The city list is last in the settings.", "모든 설정 항목에 그림을 넣었습니다. 휴대폰 앱에서 빈 원으로 보이던 문제를 고쳤습니다. 작은 글씨가 더 또렷해졌고, 도시 목록은 설정의 맨 끝으로 옮겼습니다.")}</p></li><li><span class="ver">0.1.6</span><p>{T("First public test version, for the Galaxy Watch 4 and later: four looks, dark and light themes, battery or daylight ring, the 2018 design's seconds comet in dots or as a gradient, six complication slots, and an always-on screen.", "갤럭시 워치 4 이상을 위한 첫 공개 테스트 버전: 네 가지 스타일, 어두운 테마와 밝은 테마, 배터리 링 또는 일광 링, 2018년 디자인의 초침 혜성(도트 또는 그라데이션), 컴플리케이션 여섯 칸, 항상 켜짐 화면.")}</p></li></ol></section>
-<section><h2>Dot Matrix Face</h2><ol class="log"><li><span class="ver">1.4.1</span><p>{T("Heart rate now shows a number most of the time: a reading every 10 minutes while shown, the latest one from the past hour in between, updated as soon as a new reading arrives. Daylight meter in the new colours: cobalt blue night, pink sunrise.", "심박수가 비어 보이는 일이 줄었습니다. 표시하는 동안 10분마다 측정하고, 그 사이에는 지난 1시간 안에 잰 가장 최근 값을 보여 줍니다. 일광 게이지의 색도 바꿨습니다. 밤은 코발트 블루, 일출은 분홍색입니다.")}</p></li><li><span class="ver">1.4.0</span><p>{T("Dots, Scanline or Bold for the clock digits, the complications and the meter, each on its own. New complications: sunrise / sunset, time to sunrise / sunset, high, low, moon phase, tide and a second clock. All complication text short and even, centred; 2 or 3 complications with even spacing. Daylight meter as an option.", "시계 숫자, 컴플리케이션, 게이지의 스타일을 각각 도트, 스캔라인, 볼드 중에서 고를 수 있습니다. 일출·일몰, 일출·일몰까지 남은 시간, 최고·최저 기온, 달의 위상, 조석, 세계 시계 컴플리케이션을 추가했습니다. 컴플리케이션은 2개나 3개를 고를 수 있고, 글자 높이와 간격을 고르게 맞췄습니다. 일광 게이지도 선택할 수 있습니다.")}</p></li><li><span class="ver">1.3.0</span><p>{T("Up to three complications (date, steps, heart rate, battery, temperature, weather with icon, sleep), change animation (scroll or dissolve), black or white panels, 12 / 24 hour.",
+<section><h2>Dot Matrix Face</h2><ol class="log"><li><span class="ver">1.4.1</span><p>{T("Heart rate now shows a number most of the time: a reading every 10 minutes while shown, the latest one from the past hour in between, updated as soon as a new reading arrives. Daylight meter in the new colours: cobalt blue night, pink sunrise.", "심박수가 비어 보이는 일이 줄었습니다. 표시하는 동안 10분마다 측정하고, 그 사이에는 지난 1시간 안에 잰 가장 최근 값을 보여 줍니다. 일광 게이지의 색도 바꿨습니다. 밤은 코발트 블루, 일출은 분홍색입니다.")}</p></li><li><span class="ver">1.4.0</span><p>{T("Dots, Scanline or Bold for the clock digits, the complications, and the meter, each on its own. New complications: sunrise / sunset, time to sunrise / sunset, high, low, moon phase, tide, and a second clock. All complication text short and even, centred; 2 or 3 complications with even spacing. Daylight meter as an option.", "시계 숫자, 컴플리케이션, 게이지의 스타일을 각각 도트, 스캔라인, 볼드 중에서 고를 수 있습니다. 일출·일몰, 일출·일몰까지 남은 시간, 최고·최저 기온, 달의 위상, 조석, 세계 시계 컴플리케이션을 추가했습니다. 컴플리케이션은 2개나 3개를 고를 수 있고, 글자 높이와 간격을 고르게 맞췄습니다. 일광 게이지도 선택할 수 있습니다.")}</p></li><li><span class="ver">1.3.0</span><p>{T("Up to three complications (date, steps, heart rate, battery, temperature, weather with icon, sleep), change animation (scroll or dissolve), black or white panels, 12 / 24 hour.",
   "컴플리케이션을 세 개까지 넣을 수 있습니다(날짜, 걸음 수, 심박수, 배터리, 기온, 아이콘이 있는 날씨, 수면). 바뀔 때 애니메이션(스크롤 또는 디졸브), 검은색과 흰색 패널, 12 / 24시간 설정도 추가했습니다.")}</p></li></ol></section>
 '''
     return page("changelog.html", "Changelog — YC Watchfaces", body, "What changed in each version of the YC Pebble watchfaces.")
