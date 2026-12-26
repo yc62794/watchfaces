@@ -365,7 +365,7 @@ body { overflow-x: clip; }
 @media (max-width: 560px) { .looks { display: grid; grid-template-columns: 1fr 1fr; padding: 0 12px; } }
 /* Face pages: the live clock. The middle is the face itself; the ring, sun, minute dot and comet go round the box:
    a real circle for the round faces, the shape of the screen for the Time 2. Dot Matrix has no ring. */
-.live { height: calc(100svh - 60px); min-height: 660px; max-height: 1020px; max-width: 1080px; margin: 0 auto; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; justify-items: center; align-items: center; gap: 14px; padding: 26px 24px 22px; text-align: center; }
+.live { height: calc(100svh - 60px); min-height: 660px; max-height: 1020px; max-width: 1080px; margin: 0 auto; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; justify-items: center; align-items: center; gap: 14px; padding: 26px 24px 22px; text-align: center; }
 .live h1 { font-size: clamp(24px, 3vw, 38px); margin: 0; }
 .live h1 span { white-space: nowrap; }
 .lring { position: relative; width: 100%; height: 100%; display: grid; place-items: center; container-type: size; }
@@ -379,6 +379,12 @@ body { overflow-x: clip; }
 .screen-live.ready { opacity: 1; }
 .live-t2 { --ar: 168 / 200; --fit: .837; } .live-r2 { --ar: 1; --fit: .87; } .live-gw { --ar: 1; --fit: .879; } .live-dm { --ar: 200 / 228; --fit: 1; }
 .live .looks { margin: 0; }
+.modes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.modes div { display: flex; border: 1px solid #4a4a51; border-radius: 999px; padding: 3px; background: #1d1d20; }
+.modes button { border: 0; border-radius: 999px; padding: 7px 14px; background: none; color: #cfcfd4; font: 600 13px/1.2 "Pretendard", "Segoe UI", sans-serif; white-space: nowrap; cursor: pointer; }
+.modes button:hover { color: #fff; }
+.modes button[aria-pressed="true"] { background: var(--accent); color: #101012; }
+@media (max-width: 380px) { .modes button { padding: 7px 10px; } }
 .livenote + main { padding-top: 0; }
 .livenote + main .ighead { padding-top: 28px; }
 @media (max-width: 760px) {

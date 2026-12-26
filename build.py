@@ -69,7 +69,7 @@ def page(fname, title, body, desc, top=""):
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preload" href="assets/fonts/YCDot-Scanline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261226f">
+<link rel="stylesheet" href="site.css?v=20261226g">
 <script>try{{var l=localStorage.getItem("yc-wf-lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");document.documentElement.dataset.lang=l;}}catch(e){{document.documentElement.dataset.lang="en";}}try{{document.documentElement.dataset.look=localStorage.getItem("yc-wf-look")||"";}}catch(e){{}}</script>
 </head>
 <body>
@@ -97,7 +97,7 @@ def page(fname, title, body, desc, top=""):
 </footer>
 <script src="assets/vendor/paper-shaders-0.0.84.js"></script>
 {'<script src="assets/live/gw.js?v=20261226"></script>' if fname == "galaxy-watch.html" else ""}
-<script src="site.js?v=20261226f"></script>
+<script src="site.js?v=20261226g"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "4e5f0f21d9114865952fa65a0bcf9203"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -242,14 +242,22 @@ def looks(face):
     names = [("dots", "Dots", "점", "'YC Dot Dots'"), ("scan", "Scanline", "스캔라인", "'YC Dot Scanline'"), ("bold", "Bold", "볼드", "'YC Dot Bold'"), ("round", "Rounded", "라운드", "'YC Rounded'")]
     bs = "".join(f'<button type="button" data-look="{k}"><b style="font-family:{f}" aria-hidden="true">10</b>{T(en, ko)}</button>' for k, en, ko, f in names if k != "round" or face != "dm")
     heart = {"t2": 1, "gw": 1}.get(face)
-    bat = ("the daylight where you are", "낮과 밤의 길이") if face == "dm" else ("your battery", "기기의 배터리")
-    note = (T(f"This clock is live: your time, {bat[0]}, and the weather in your time zone's main city. " + ("Steps and heart rate come from your mouse and scrolling." if heart else "Steps come from your mouse and scrolling."),
-              f"실제로 움직이는 시계입니다. 지금 시각, {bat[1]}, 시간대 대표 도시의 날씨를 보여 줍니다. " + ("걸음 수와 심박수는 마우스와 스크롤 움직임으로 올라갑니다." if heart else "걸음 수는 마우스와 스크롤 움직임으로 올라갑니다.")))
+    mode = lambda k, v, en, ko: f'<button type="button" data-{k}="{v}">{T(en, ko)}</button>'
+    ring = "" if face == "dm" else f'<div role="group" aria-label="Ring / 링">{mode("ring", "day", "Daylight ring", "일광 링")}{mode("ring", "batt", "Battery ring", "배터리 링")}</div>'
+    clock = f'<div role="group" aria-label="Clock / 시간제">{mode("clock", "24", "24h", "24시간")}{mode("clock", "12", "12h", "12시간")}</div>'
+    # what the clock shows, and what moving does to it
+    en = "This clock is live: your time, " + ("the daylight where you are, " if face == "dm" else "") + "and the weather in your time zone's main city."
+    ko = "실제로 움직이는 시계입니다. 지금 시각" + (", 낮과 밤의 길이, 그리고 " if face == "dm" else "과 ") + "시간대 대표 도시의 날씨를 보여 줍니다."
     if face in ("t2", "r2"):
-        extra = ("Steps and heart rate come" if heart else "Steps come")
-        note = (T(f"This clock is live: your time, and the weather in your time zone's main city. The calendar events are made up, and always close to your time: one on now, the next one in the top row, and one later. {extra} from your mouse and scrolling.",
-                  "실제로 움직이는 시계입니다. 지금 시각과 시간대 대표 도시의 날씨를 보여 줍니다. 일정은 예시이며 언제나 지금 시각에 맞춰 나옵니다. 지금 하는 일정, 윗줄에 표시되는 다음 일정, 그리고 나중 일정입니다. " + ("걸음 수와 심박수는 마우스와 스크롤 움직임으로 올라갑니다." if heart else "걸음 수는 마우스와 스크롤 움직임으로 올라갑니다.")))
-    return f'<div class="looks" role="group" aria-label="Look / 스타일">{bs}</div>', f'<p class="livenote">{note}</p>'
+        en += " The calendar events are made up, and always close to your time: one on now, the next one in the top row, and one later."
+        ko += " 일정은 예시이며 언제나 지금 시각에 맞춰 나옵니다. 지금 하는 일정, 윗줄에 표시되는 다음 일정, 그리고 나중 일정입니다."
+    en += (" Steps and heart rate go up" if heart else " Steps go up") + " when you move the mouse or scroll."
+    ko += (" 마우스를 움직이거나 스크롤하면 걸음 수와 심박수가 올라갑니다." if heart else " 마우스를 움직이거나 스크롤하면 걸음 수가 올라갑니다.")
+    if face != "dm":
+        en += " The battery drains as you move, and charges when you stop."
+        ko += " 움직이는 동안 배터리가 줄고, 멈추면 다시 충전됩니다."
+    note = T(en, ko)
+    return f'<div class="looks" role="group" aria-label="Look / 스타일">{bs}</div>\n  <div class="modes">{ring}{clock}</div>', f'<p class="livenote">{note}</p>'
 
 
 # The live clock at the top of a face page. The middle is drawn by the face's own code (site.js, assets/live).

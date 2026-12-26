@@ -150,17 +150,28 @@ var YC = (function () {
   }); });
   show();
 
+  // --- the modes: which ring, and 12 or 24-hour digits. The daylight ring is a 24-hour dial and the battery ring a 12-hour one,
+  // so picking a ring also picks the digits that go with it; the digits can still be changed after that.
+  var ring = 'day', h12 = false, modes = document.querySelectorAll('.modes button'), hkey = dm ? 'yc-wf-clock-dm' : 'yc-wf-clock';
+  if (dm) try { h12 = /h1[12]/.test(new Intl.DateTimeFormat(navigator.language, { hour: 'numeric' }).resolvedOptions().hourCycle); } catch (e) {}   // no ring: as the visitor's device has it
+  try { if (!dm && localStorage.getItem('yc-wf-ring') === 'batt') { ring = 'batt'; h12 = true; } var hs = localStorage.getItem(hkey); if (hs) h12 = hs === '12'; } catch (e) {}
+  function showModes() { modes.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.ring ? b.dataset.ring === ring : (b.dataset.clock === '12') === h12); }); }
+  modes.forEach(function (b) { b.addEventListener('click', function () {
+    if (b.dataset.ring) { ring = b.dataset.ring; h12 = ring === 'batt'; } else h12 = b.dataset.clock === '12';
+    showModes(); draw(); edge();
+    try { if (!dm) localStorage.setItem('yc-wf-ring', ring); localStorage.setItem(hkey, h12 ? '12' : '24'); } catch (e) {}
+  }); });
+  showModes();
+
   // --- what the watch would know
-  var h12 = false, us = /^en-US/.test(navigator.language || '') && /^(America|Pacific)/.test(YC.zone), batt = 82, wx = null, steps = 0, push = 0;
-  // 24-hour digits with the daylight ring, which is a 24-hour dial. Dot Matrix has no ring: as the visitor's device has it.
-  if (dm) try { h12 = /h1[12]/.test(new Intl.DateTimeFormat(navigator.language, { hour: 'numeric' }).resolvedOptions().hourCycle); } catch (e) {}
-  if (navigator.getBattery) navigator.getBattery().then(function (b) { function f() { batt = Math.round(b.level * 100); } f(); b.addEventListener('levelchange', f); }).catch(function () {});
+  var us = /^en-US/.test(navigator.language || '') && /^(America|Pacific)/.test(YC.zone), power = 82, shown = 82, batt = 82, wx = null, steps = 0, push = 0;
   try { steps = +sessionStorage.getItem('yc-steps') || 0; } catch (e) {}
+  // battery: drains while you move, and charges again when you stop.
   // steps: how far the pointer and the page have moved. Heart rate: goes up while you move, and calms down again.
-  function walk(px) { px = Math.min(400, px); steps += px / 10; push = Math.min(88, push + px / 90); }
+  function walk(px) { px = Math.min(400, px); steps += px / 10; push = Math.min(88, push + px / 90); power = Math.max(3, power - px / 150); rest = 0; }
   document.body.addEventListener('pointermove', function (e) { walk(Math.hypot(e.movementX || 0, e.movementY || 0)); });
   var sy = scrollY; addEventListener('scroll', function () { walk(Math.abs(scrollY - sy)); sy = scrollY; }, { passive: true });
-  setInterval(function () { push *= .94; try { sessionStorage.setItem('yc-steps', Math.floor(steps)); } catch (e) {} }, 1000);
+  var rest = 0; setInterval(function () { push *= .94; if (++rest > 1) power = Math.min(100, power + 2); try { sessionStorage.setItem('yc-steps', Math.floor(steps)); } catch (e) {} }, 1000);
   function stepText(n) { n = Math.floor(n); return n < 1000 ? '' + n : n < 10000 ? Math.floor(n / 1000) + '.' + Math.floor(n % 1000 / 100) + 'K' : Math.min(99, Math.floor(n / 1000)) + 'K'; }
   // weather for the main city of the visitor's time zone (no location asked), from Open-Meteo like the watch; kept for 30 minutes
   (function () {
@@ -252,10 +263,16 @@ var YC = (function () {
     ec.width = W * d; ec.height = H * d; e.setTransform(d, 0, 0, d, 0, 0); pts = []; len = [0];           // the comet's track, with the distance along it
     for (var i = 0; i <= N; i++) { pts.push(at(i / N, IN.comet)); if (i) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); }
   }
-  function arc(h0, h1, col, inset) {                    // hours; noon is at the top
+  function span(t0, t1, col, inset) {                   // part of the ring, in turns from the top
     e.strokeStyle = col; e.beginPath();
-    for (var n = Math.max(2, Math.ceil((h1 - h0) * 60)), i = 0; i <= n; i++) { var p = at((h0 + (h1 - h0) * i / n - 12) / 24, inset || IN.ring); e.lineTo(p[0], p[1]); }
+    for (var n = Math.max(2, Math.ceil((t1 - t0) * 1440)), i = 0; i <= n; i++) { var p = at(t0 + (t1 - t0) * i / n, inset || IN.ring); e.lineTo(p[0], p[1]); }
     e.stroke();
+  }
+  function dial(h) { return ring === 'batt' ? h / 12 : (h - 12) / 24; }      // battery ring: 12 hours; daylight ring: 24, noon at the top
+  function arc(h0, h1, col, inset) { span(dial(h0), dial(h1), col, inset); }
+  function charge(v) {                                  // the faces' battery colours: green, to yellow at 30 %, to red at 10 %
+    var G = gw ? [40, 225, 0] : [0, 255, 0], Y = gw ? [245, 200, 0] : [255, 255, 0], R = [255, 0, 0], a = v >= 30 ? G : Y, b = v >= 30 ? Y : R, t = v >= 70 ? 0 : v >= 30 ? (70 - v) / 40 : Math.min(1, (30 - v) / 20);
+    return 'rgb(' + a.map(function (c, i) { c = c + (b[i] - c) * t; return gw ? Math.round(c) : Math.floor(c / 64) * 85; }) + ')';
   }
   function edge() {
     if (dm) return;
@@ -266,7 +283,9 @@ var YC = (function () {
       e.fillStyle = '#fff'; e.beginPath(); e.arc(p[0], p[1], (gw ? 6 : 7) * Z, 0, 7); e.fill();
     }
     e.clearRect(0, 0, W, H); e.lineWidth = 6 * Z; e.lineJoin = 'round';
-    arc(YC.set, YC.rise + 24, '#0055aa'); arc(YC.rise, YC.set, '#ffaa00'); arc(YC.rise - .5, YC.rise + .5, '#ffaaff'); arc(YC.set - .5, YC.set + .5, '#ff5500');
+    shown = still ? power : shown + (power - shown) * .08; batt = Math.round(shown);
+    if (ring === 'batt') span(0, shown / 100, charge(batt)); else {
+    arc(YC.set, YC.rise + 24, '#0055aa'); arc(YC.rise, YC.set, '#ffaa00'); arc(YC.rise - .5, YC.rise + .5, '#ffaaff'); arc(YC.set - .5, YC.set + .5, '#ff5500'); }
     if (cal) { e.lineWidth = 3.5 * Z; events(h).forEach(function (v) { arc(v[0], v[1] - .06, '#00ffff', 34); }); }        // (the watch leaves out what has passed; here the sun always sits on an event)
     // seconds comet: dots behind the hand, evenly spaced along the edge (three rows on the Galaxy Watch)
     var f = s.ms / 6e4 * N, k = Math.floor(f), L = len[k] + (len[Math.min(N, k + 1)] - len[k]) * (f - k), T = len[N], tail = Math.min(420, T * (round ? .2 : .16)), gap = (gw ? 7 : 8) * Z;
@@ -279,7 +298,7 @@ var YC = (function () {
       e.fill();
     }
     if (gw) minute();
-    p = at((h - 12) / 24, IN.sun); e.fillStyle = '#1a1a1c'; e.beginPath(); e.arc(p[0], p[1], (gw ? 14 : 19) * Z, 0, 7); e.fill();
+    p = at(dial(h), IN.sun); e.fillStyle = '#1a1a1c'; e.beginPath(); e.arc(p[0], p[1], (gw ? 14 : 19) * Z, 0, 7); e.fill();
     if (s.day) {
       e.fillStyle = e.strokeStyle = gw ? '#ffaa00' : '#ffff00'; e.lineWidth = (gw ? 2 : 3) * Z; var z = (gw ? .78 : 1) * Z; e.beginPath(); e.arc(p[0], p[1], 8 * z, 0, 7); e.fill();
       for (i = 0; i < 8; i++) { var a = i * Math.PI / 4; e.beginPath(); e.moveTo(p[0] + 11.5 * z * Math.cos(a), p[1] + 11.5 * z * Math.sin(a)); e.lineTo(p[0] + 15.5 * z * Math.cos(a), p[1] + 15.5 * z * Math.sin(a)); e.stroke(); }
