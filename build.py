@@ -788,7 +788,7 @@ def galaxy_watch():
 
 <section class="showsec">
   <div class="showcard">
-  <video class="showcase gwvideo" src="{a}showcase.mp4" poster="{a}showcase-poster.jpg" width="1200" height="720" autoplay muted loop playsinline aria-label="YC Round Watchface: 24 hours in 60 seconds"></video>
+  <video class="showcase gwvideo" src="{a}showcase.mp4?v=1182" poster="{a}showcase-poster.jpg?v=1182" width="1200" height="720" autoplay muted loop playsinline aria-label="YC Round Watchface: 24 hours in 60 seconds"></video>
   <p class="note gwcap">{T("24 hours in 60 seconds: the default look on the left, and one with its own settings on the right.", "60초로 보는 24시간. 왼쪽은 기본 스타일, 오른쪽은 설정을 바꾼 모습입니다.")}</p>
   </div>
 </section>
