@@ -69,7 +69,7 @@ def page(fname, title, body, desc, top=""):
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preload" href="assets/fonts/YCDot-Scanline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261227d">
+<link rel="stylesheet" href="site.css?v=20261227e">
 <script>try{{var l=localStorage.getItem("yc-wf-lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");document.documentElement.dataset.lang=l;}}catch(e){{document.documentElement.dataset.lang="en";}}try{{document.documentElement.dataset.look=localStorage.getItem("yc-wf-look")||"";}}catch(e){{}}</script>
 </head>
 <body>
@@ -489,7 +489,7 @@ def face_page(key):
 </section>
 '''
     fname = "time-2.html" if t2 else "round-2.html"
-    return page(fname, f"{name} — YC Watchfaces", body, f"{name}: features, complications, and settings.", live(key, f"<h1>{name}</h1>", f'<a class="btn" href="{store}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a>'))
+    return page(fname, f"{name} — YC Watchfaces", body, f"{name}: features, complications, and settings.", live(key, "<h1>" + name.replace("Time 2", '<span class="hl">Time 2</span>').replace("Round 2", '<span class="hl">Round 2</span>') + "</h1>", f'<a class="btn" href="{store}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a>'))
 
 
 # ---------------------------------------------------------------------------------------------
@@ -607,7 +607,7 @@ def dot_matrix():
         "같은 도트 글꼴이 <a href=\"round-2.html\">YC Round 2 Watchface</a>와 <a href=\"time-2.html\">YC Time 2 Watchface</a>로 이어졌고, 여기에서 스캔라인과 볼드 스타일이 추가되었습니다.")}</p>
 </section>
 '''
-    return page("dot-matrix.html", "Dot Matrix Face — YC Watchfaces", body, "Dot Matrix Face: the first YC Pebble watchface, where the dot-matrix font started. Features, complications, and settings.", live("dm", "<h1>Dot Matrix Face</h1>", f'<a class="btn" href="{STORE_DM}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a>'))
+    return page("dot-matrix.html", "Dot Matrix Face — YC Watchfaces", body, "Dot Matrix Face: the first YC Pebble watchface, where the dot-matrix font started. Features, complications, and settings.", live("dm", '<h1><span class="hl">Dot Matrix</span> Face</h1>', f'<a class="btn" href="{STORE_DM}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a>'))
 
 
 # ---------------------------------------------------------------------------------------------
@@ -725,7 +725,7 @@ def how():
         for im, ver, q, a in asks)
     body = f'''
 <section class="hero small">
-  <h1>{T("How it's made", "제작 과정")}</h1>
+  <h1 class="hl">{T("How it's made", "제작 과정")}</h1>
   <p class="lead">{T("Where the faces came from, and how the problems along the way were solved.", "워치페이스가 어떻게 시작됐는지, 만들면서 생긴 문제를 어떻게 해결했는지 정리했습니다.")}</p>
 </section>
 {"".join(out)}
@@ -983,7 +983,7 @@ def galaxy_watch():
   </div>
 </section>
 '''
-    return page("galaxy-watch.html", "Galaxy Watch — YC Watchfaces", body, "YC Round Watchface for the Galaxy Watch 4 and later, tested on a Galaxy Watch 8: download, install guide, and settings.", live("gw", "<h1>YC Round Watchface <span>for Galaxy&nbsp;Watch</span></h1>", f'<a class="btn" href="{GW_APK}" download>{T("Download APK (3.4 MB)", "APK 받기 (3.4 MB)")}</a><a class="btn ghost" href="#install">{T("How to install", "설치 방법")}</a>'))
+    return page("galaxy-watch.html", "Galaxy Watch — YC Watchfaces", body, "YC Round Watchface for the Galaxy Watch 4 and later, tested on a Galaxy Watch 8: download, install guide, and settings.", live("gw", "<h1>YC <span class=\"hl\">Round Watchface</span> <span>for <span class=\"hl\">Galaxy&nbsp;Watch</span></span></h1>", f'<a class="btn" href="{GW_APK}" download>{T("Download APK (3.4 MB)", "APK 받기 (3.4 MB)")}</a><a class="btn ghost" href="#install">{T("How to install", "설치 방법")}</a>'))
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1024,7 +1024,7 @@ def changelog():
     li = "".join(f'<li><span class="ver">{v}</span><p>{T(*t)}</p></li>' for v, t in rows)
     body = f'''
 <section class="hero small">
-  <h1>{T("Changelog", "변경 내역")}</h1>
+  <h1 class="hl">{T("Changelog", "변경 내역")}</h1>
   <p class="lead">{T("The two YC faces are updated together with the same version numbers.", "두 YC 워치페이스는 같은 버전 번호로 함께 업데이트합니다.")}</p>
 </section>
 <section><h2>YC Time 2 &amp; YC Round 2</h2><ol class="log">{li}</ol></section>
