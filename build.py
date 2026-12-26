@@ -115,9 +115,9 @@ def home():
         (T("Dot matrix, scanline, rounded", "도트 매트릭스, 스캔라인, 라운드"),
          T("Big dot-matrix digits drawn as dots, scanlines or solid blocks, or a clean rounded font. Dark or light background.",
            "큰 도트 매트릭스 숫자를 도트, 스캔라인, 볼드로 표시하거나, 깔끔한 라운드 글꼴을 고를 수 있습니다. 배경은 어둡게도 밝게도 바꿀 수 있습니다.")),
-        (T("Four slots, ten complications", "네 칸, 열 가지 컴플리케이션"),
-         T("Second clock, steps, heart rate, weather, date, high / low, sunrise / sunset, time to sunrise / sunset, moon phase and tide, in any slot.",
-           "세계 시계, 걸음 수, 심박수, 날씨, 날짜, 최고/최저 기온, 일출·일몰, 일출·일몰까지 남은 시간, 달의 위상, 조석 중에서 원하는 정보를 네 칸에 골라 넣을 수 있습니다.")),
+        (T("Four slots, up to ten complications", "네 칸, 최대 열 가지 컴플리케이션"),
+         T("Second clock, steps, heart rate, weather, date, high / low, sunrise / sunset, time to sunrise / sunset, moon phase, and tide, in any slot. The Round 2 has no heart rate sensor, so it has nine.",
+           "컴플리케이션은 시계 화면에 표시하는 작은 정보입니다. 세계 시계, 걸음 수, 심박수, 날씨, 날짜, 최고/최저 기온, 일출·일몰, 일출·일몰까지 남은 시간, 달의 위상, 조석 중에서 원하는 것을 네 칸에 골라 넣을 수 있습니다. Round 2는 심박 센서가 없어 아홉 가지입니다.")),
         (T("Battery or daylight ring", "배터리 링 또는 일광 링"),
          T("The outer ring shows the battery, fading green to yellow to red, or the whole day as a 24-hour dial with the sun riding across it.",
            "바깥 링에는 배터리나 낮 시간을 표시합니다. 배터리는 줄어들수록 초록, 노랑, 빨강으로 바뀌고, 일광 링에서는 해가 24시간 동안 링을 한 바퀴 돕니다.")),
@@ -137,12 +137,12 @@ def home():
                         for pic, (h, p) in zip(pics, feats))
     body = f'''
 <section class="hero">
-  <h1>{T('YC <span class="hl">Watchfaces</span> for <span class="hl">Pebble</span> Smartwatches', '<span class="hl">페블</span> 스마트워치용 YC <span class="hl">워치페이스</span>')}</h1>
-  <p class="lead">{T("YC Time 2 Watchface and YC Round 2 Watchface: dot-matrix time with complications you choose. Free on the Pebble app store.",
-                    "도트 매트릭스 숫자로 시간을 보여 주는 워치페이스입니다. 화면에 표시할 정보는 직접 고를 수 있습니다. YC Time 2 Watchface와 YC Round 2 Watchface 모두 페블 앱 스토어에서 무료로 받을 수 있습니다.")}</p>
+  <h1>{T('YC <span class="hl">Watchfaces</span> for <span class="hl">Pebble</span> and <span class="hl">Galaxy&nbsp;Watch</span>', '<span class="hl">페블</span>과 <span class="hl">갤럭시 워치</span>용 YC <span class="hl">워치페이스</span>')}</h1>
+  <p class="lead">{T("Dot-matrix time with complications you choose. Three faces are free on the Pebble app store, and one is for Galaxy Watch, installed from a computer.",
+                    "도트 매트릭스 숫자로 시간을 보여 주고, 화면에 표시할 정보는 직접 고를 수 있습니다. 페블용 세 가지는 페블 앱 스토어에서 무료로 받을 수 있고, 갤럭시 워치용은 컴퓨터로 설치합니다.")}</p>
   <div class="showcard">
   <video class="showcase" src="assets/showcase.mp4?v=1181" poster="assets/showcase-poster.jpg?v=1181" autoplay muted loop playsinline></video>
-  <p class="get"><a class="btn" href="{STORE_T2}" target="_blank" rel="noopener">{T("Get it for Time 2 ↗", "Time 2용 받기 ↗")}</a><a class="btn" href="{STORE_R2}" target="_blank" rel="noopener">{T("Get it for Round 2 ↗", "Round 2용 받기 ↗")}</a></p>
+  <p class="get"><a class="btn" href="{STORE_T2}" target="_blank" rel="noopener">{T("Get it for Time 2 ↗", "Time 2용 받기 ↗")}</a><a class="btn" href="{STORE_R2}" target="_blank" rel="noopener">{T("Get it for Round 2 ↗", "Round 2용 받기 ↗")}</a><a class="btn ghost" href="galaxy-watch.html">{T("For Galaxy Watch", "갤럭시 워치용")}</a></p>
   </div>
 </section>
 
@@ -175,7 +175,7 @@ def home():
   <article class="face">
     <a href="galaxy-watch.html"><img src="assets/banner-gw.webp?v=1181" width="1440" height="640" alt="YC Round Watchface for Galaxy Watch"></a>
     <h2>YC Round Watchface</h2>
-    <p class="meta">{T("Galaxy Watch 4 and later", "갤럭시 워치 4 이상")} · v{GW_VERSION} · {T("Tested on Galaxy Watch 8", "갤럭시 워치 8에서 테스트 완료")}</p>
+    <p class="meta">{T("Galaxy Watch 4 and later, with One UI 8 Watch or later", "갤럭시 워치 4 이상, One UI 8 Watch 이상")} · v{GW_VERSION} · {T("Tested on Galaxy Watch 8", "갤럭시 워치 8에서 테스트 완료")}</p>
     <p>{T("The round design back on the Galaxy Watch, with a daylight ring, calendar events, and an always-on display. Tested and working on a Galaxy Watch 8. You install it from a computer.",
           "원형 디자인을 다시 갤럭시 워치용으로 만들었습니다. 일광 링, 일정, 항상 켜짐 화면을 지원하며, 갤럭시 워치 8에서 잘 작동하는 것을 확인했습니다. 설치하려면 컴퓨터가 필요합니다.")}</p>
     <p class="links"><a class="btn" href="galaxy-watch.html">{T("Details", "자세히")}</a><a class="btn ghost" href="galaxy-watch.html#install">{T("How to install", "설치 방법")}</a></p>
@@ -196,7 +196,7 @@ def home():
   </a>
 </section>
 '''
-    return page("index.html", "YC Watchfaces for Pebble Smartwatches", body,
+    return page("index.html", "YC Watchfaces for Pebble and Galaxy Watch", body,
                 "Documentation for YC Time 2 Watchface and YC Round 2 Watchface, dot-matrix Pebble watchfaces by Ye-Chan Jeoung.")
 
 
@@ -245,17 +245,13 @@ def looks(face):
     mode = lambda k, v, en, ko: f'<button type="button" data-{k}="{v}">{T(en, ko)}</button>'
     ring = "" if face == "dm" else f'<div role="group" aria-label="Ring / 링">{mode("ring", "day", "Daylight ring", "일광 링")}{mode("ring", "batt", "Battery ring", "배터리 링")}</div>'
     clock = f'<div role="group" aria-label="Clock / 시간제">{mode("clock", "24", "24h", "24시간")}{mode("clock", "12", "12h", "12시간")}</div>'
-    # what the clock shows, and what moving does to it
-    en = "This clock is live: your time, " + ("the daylight where you are, " if face == "dm" else "") + "and the weather in your time zone's main city."
-    ko = "실제로 움직이는 시계로, 지금 시각" + (", 낮과 밤의 길이, 그리고 " if face == "dm" else "과 ") + "시간대 대표 도시의 날씨를 보여 줍니다."
-    if face in ("t2", "r2"):
-        en += " The calendar events are made up, and always close to your time: one on now, one next, and one later. The top row shows the next one, or the battery with the battery ring."
-        ko += " 일정은 지금 시각에 맞춰 만든 예시로, 진행 중인 일정과 다음 일정, 그 이후의 일정이 나옵니다. 윗줄에는 다음 일정이, 배터리 링으로 바꾸면 배터리 잔량이 표시됩니다."
-    en += (" Steps and heart rate go up" if heart else " Steps go up") + " when you move the mouse or scroll."
-    ko += (" 마우스를 움직이거나 스크롤하면 걸음 수와 심박수가 올라갑니다." if heart else " 마우스를 움직이거나 스크롤하면 걸음 수가 올라갑니다.")
-    if face != "dm":
-        en += " The battery drains as you move, and charges when you stop."
-        ko += " 움직이는 동안 배터리가 줄고, 멈추면 다시 충전됩니다."
+    # which values are real, and which are only there to show the face
+    en = ("<b>Real:</b> your time, " + ("the daylight where you are, " if face == "dm" else "") + "and the weather in your time zone's main city. <b>Just for show:</b> "
+          + {"t2": "calendar events, steps, heart rate, and battery.", "r2": "calendar events, steps, and battery.", "gw": "steps, heart rate, and battery.", "dm": "steps."}[face]
+          + (" Move the mouse or scroll to change the steps" + (", heart rate, and battery." if heart else "." if face == "dm" else " and battery.")))
+    ko = ("<b>실제 값:</b> 지금 시각" + (", 낮과 밤의 길이" if face == "dm" else "") + ", 해당 시간대의 대표 도시 날씨. <b>예시:</b> "
+          + ("일정, " if face in ("t2", "r2") else "") + "걸음 수" + (", 심박수" if heart else "") + ("" if face == "dm" else ", 배터리") + ". 마우스를 움직이거나 스크롤하면 "
+          + ("걸음 수와 심박수가 올라가고 배터리가 줄어듭니다." if heart else "걸음 수가 올라갑니다." if face == "dm" else "걸음 수가 올라가고 배터리가 줄어듭니다."))
     note = T(en, ko)
     return f'<div class="looks" role="group" aria-label="Look / 스타일">{bs}</div>\n  <div class="modes">{ring}{clock}</div>', f'<p class="livenote">{note}</p>'
 
@@ -355,7 +351,7 @@ def face_page(key):
     curve = "" if t2 else "<p>" + T("Your text follows the edge of the screen: along the top, and along the bottom like a smile. Every letter turns to face the centre, and about 1.75 times as much fits as on a straight line. The battery, weather, and date stay straight.",
                                     "나만의 문구는 화면 가장자리를 따라 둥글게 나옵니다. 위쪽 문구는 위로, 아래쪽 문구는 아래로 휘어집니다. 직선일 때보다 글자가 약 1.75배 더 들어갑니다. 배터리, 날씨, 날짜는 직선으로 표시됩니다.") + "</p>"
     curve_shot = "" if t2 else shot(a + "rows_curve.png", T("Long text, top and bottom", "긴 문구, 위와 아래"))
-    intro = (T("Made for the Pebble Time 2 (200 × 228, colour). The round design with its ring, sun and seconds comet following the screen's rounded corners.",
+    intro = (T("Made for the Pebble Time 2 (200 × 228, colour). I adapted the round design to the rectangular screen, with the ring, sun, and seconds comet following its rounded corners.",
                "Pebble Time 2(200 × 228, 컬러)용입니다. 원형 디자인을 사각 화면에 맞게 옮겨, 링과 해, 초침 혜성이 둥근 모서리를 따라 움직입니다.")
              if t2 else
              T("Made for the Pebble Round 2 (260 × 260, colour). The original round design, from the 2018 smartwatch and the Galaxy Watch 4 face.",
@@ -711,12 +707,12 @@ def how():
         ("t2/moon_tide", "1.13.0", T("The date above the time, a moon phase, a tide", "시간 위의 날짜, 달의 위상, 조석"),
          T("The date comes in two formats, above or below the time. The moon shows its real phase. The tide stays simple on purpose: low, mid or high, and which way it is going.",
            "날짜는 두 가지 형식으로 시간 위나 아래에 넣을 수 있습니다. 달은 그날의 실제 모양으로 나옵니다. 조석은 한눈에 알아볼 수 있도록 낮음·중간·높음과 방향만 표시합니다.")),
-        ("t2/hero", "1.15.0", T("Battery life dropped", "배터리가 빨리 닳아요"),
-         T("One user's battery stats pointed to the heart rate, so it is now read every 10 minutes, not 5. Later I found something bigger: the gliding seconds comet redrew the whole face 10 times a second, all day. Now it glides only while you are looking.",
-           "한 사용자의 배터리 통계를 보니 심박수 측정이 원인 같아서, 측정 간격을 5분에서 10분으로 늘렸습니다. 나중에 더 큰 원인을 찾았습니다. 초침 혜성을 부드럽게 움직이려고 하루 종일 1초에 10번씩 화면 전체를 다시 그리고 있었습니다. 지금은 시계를 볼 때만 움직입니다.")),
         ("t2/look_bold", "1.14.0", T("Make every complication the same size", "컴플리케이션 크기 맞추기"),
          T("At first I said no: they already share the same box. Looking again, I found the real problem. The numbers inside sat at slightly different heights, 3 px off on the Time 2 and up to 6 px on the Round 2. Now they line up.",
            "칸의 크기가 이미 모두 같아서 처음에는 바꾸지 않았습니다. 그런데 다시 살펴보니 칸 안의 숫자 높이가 Time 2에서는 3 px, Round 2에서는 최대 6 px씩 어긋나 있었습니다. 지금은 모두 나란히 맞췄습니다.")),
+        ("t2/hero", "1.15.0", T("Battery life dropped", "배터리가 빨리 닳아요"),
+         T("One user's battery stats pointed to the heart rate, so it is now read every 10 minutes, not 5. Later I found something bigger: the gliding seconds comet redrew the whole face 10 times a second, all day. Now it glides only while you are looking.",
+           "한 사용자의 배터리 통계를 보니 심박수 측정이 원인 같아서, 측정 간격을 5분에서 10분으로 늘렸습니다. 나중에 더 큰 원인을 찾았습니다. 초침 혜성을 부드럽게 움직이려고 하루 종일 1초에 10번씩 화면 전체를 다시 그리고 있었습니다. 지금은 시계를 볼 때만 움직입니다.")),
         ("r2/hero", None, T("The phone's battery on the watch", "시계에 휴대폰 배터리 표시"),
          T("The watch can't read it by itself, and I wasn't sure it would work reliably, so I left it out.",
            "시계가 휴대폰의 배터리를 직접 읽을 수 없고, 안정적으로 작동하기도 어려워 넣지 않았습니다.")),
@@ -759,7 +755,7 @@ def galaxy_watch():
                    f'구글의 <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">SDK Platform-Tools ↗</a>를 받아 압축을 푸세요. <a href="{GW_APK}" download>YC Round Watch Face APK</a>를 받아 같은 <b>platform-tools</b> 폴더로 옮기세요. 압축 파일처럼 보여도 <b>APK는 압축을 풀거나 열지 마세요.</b> 그 폴더에서 터미널을 여세요. Windows에서는 폴더 안을 마우스 오른쪽 버튼으로 누르고 <b>터미널에서 열기</b>를 고르면 됩니다.') + "</p>"),
         (T("Pair", "페어링하기"),
          "<p>" + T("On the watch, open <b>Wireless debugging → Pair new device</b>. It shows a <b>6-digit code</b> and an <b>IP address and port</b>. Keep that screen open, and type this with the IP address and port from your watch:",
-                   "시계에서 <b>무선 디버깅 → 새 기기 등록</b>을 여세요. <b>6자리 코드</b>와 <b>IP 주소 및 포트</b>가 나옵니다. 그 화면을 켜 둔 채로, 시계에 나온 IP 주소와 포트를 넣어 입력하세요.") + "</p>" + cmd("./adb pair {192.168.0.10:37123}")
+                   "시계에서 <b>무선 디버깅 → 새 기기 등록</b>을 여세요. <b>6자리 코드</b>와 <b>IP 주소 및 포트</b>가 나옵니다. 그 화면을 켜 둔 채로, 시계 화면에 표시된 IP 주소와 포트로 바꿔 아래 명령을 실행하세요.") + "</p>" + cmd("./adb pair {192.168.0.10:37123}")
          + "<p>" + T("It then asks for the code. Type the 6 digits from the same screen:", "그러면 코드를 물어봅니다. 같은 화면에 있는 6자리 숫자를 입력하세요.") + "</p>" + cmd("Enter pairing code: {482913}")),
         (T("Connect", "연결하기"),
          "<p>" + T("On the watch, go back one screen to <b>Wireless debugging</b>. It shows an IP address and port here too, but the <b>number after the colon is different</b> from step 3. Use this new one:",
@@ -790,7 +786,7 @@ def galaxy_watch():
   <div class="igcard">
     {infographic(a + "watch.webp", (500, 700), "YC Round Watchface", gw_calls(), (-40, -90, -90, -135, 90, 90, 90, 135))}
     <p class="links"><a class="btn" href="{GW_APK}" download>{T("Download APK (3.4 MB)", "APK 받기 (3.4 MB)")}</a><a class="btn ghost" href="#install">{T("How to install", "설치 방법")}</a></p>
-    <p class="meta igmeta">{T("Galaxy Watch 4 and later", "갤럭시 워치 4 이상")} · v{GW_VERSION} · {T("Tested on Galaxy Watch 8", "갤럭시 워치 8에서 테스트 완료")}</p>
+    <p class="meta igmeta">{T("Galaxy Watch 4 and later, with One UI 8 Watch or later", "갤럭시 워치 4 이상, One UI 8 Watch 이상")} · v{GW_VERSION} · {T("Tested on Galaxy Watch 8", "갤럭시 워치 8에서 테스트 완료")}</p>
   </div>
 </section>
 
@@ -824,8 +820,8 @@ def galaxy_watch():
 
 <section>
   <h2>{T("Complications", "컴플리케이션")}</h2>
-  <p>{T("Each of the four slots (left and right, upper and lower) can show one of the built-in complications, one from your watch, or nothing. The same one can go in more than one slot.",
-        "네 칸(왼쪽·오른쪽, 위·아래)마다 기본 컴플리케이션이나 시계에서 제공하는 컴플리케이션을 고르거나 비워 둘 수 있습니다. 같은 정보를 여러 칸에 넣어도 됩니다.")}</p>
+  <p>{T("Complications are the small pieces of information on a watchface. Each of the four slots (left and right, upper and lower) can show one of the built-in ones, one from your watch, or nothing. The same one can go in more than one slot.",
+        "컴플리케이션은 시계 화면에 표시하는 작은 정보입니다. 네 칸(왼쪽·오른쪽, 위·아래)마다 기본 컴플리케이션이나 시계에서 제공하는 컴플리케이션을 고르거나 비워 둘 수 있습니다. 같은 정보를 여러 칸에 넣어도 됩니다.")}</p>
   <div class="comps">{comp_html}</div>
   <p class="note gwnote">{T("One from your watch covers the built-in one in that slot. Set it back to empty to see the built-in one again.", "시계에서 제공하는 컴플리케이션을 고르면 그 칸의 기본 컴플리케이션 대신 표시됩니다. 다시 비우면 기본 컴플리케이션이 나옵니다.")}</p>
 </section>
