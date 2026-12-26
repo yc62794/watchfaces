@@ -203,6 +203,15 @@ var YC = (function () {
   var cal = face === 't2' || face === 'r2';
   function events(h) { var o = Math.floor(h); return [[o, o + 1.3], [o + 1.5, o + 2.5], [o + 4, o + 5.5]]; }
 
+  // The digits slide up when they change, like on the watch. -> how far, 0..1000; old = what was there before.
+  var was = '', old = '', from = -1e9, SLIDE = dm ? 560 : 500;
+  function turn(s) {
+    var key = s.hh + ' ' + two(s.m), now = performance.now();
+    if (key !== was) { if (was && !still) { from = now; old = was; } was = key; }
+    return now - from < SLIDE ? 1000 - Math.pow(1 - (now - from) / SLIDE, 2) * 1000 | 0 : 1000;
+  }
+  function sliding() { return performance.now() - from < SLIDE + 60; }
+
   var draw = function () {};
   if (gw) {
     Promise.all(window.YCGW.fonts.map(function (f) { var x = new FontFace(f, 'url(assets/live/' + f + '.woff2)'); return x.load().then(function (l) { document.fonts.add(l); }); })).then(function () {
@@ -210,32 +219,41 @@ var YC = (function () {
         g.font = size + 'px ' + f; g.fillStyle = c; g.textAlign = 'left'; var m = g.measureText(t), a = m.fontBoundingBoxAscent, b = m.fontBoundingBoxDescent;
         g.fillText(t, al === 'CENTER' ? x + (w - m.width) / 2 : al === 'END' ? x + w - m.width : x, y + (h - a - b) / 2 + a);
       };
+      // the big digits, while they change: each one that differs moves up and out of its row, and the new one follows
+      var D = function (f, size, c, t, x, y, w, h, al) {
+        var o = y > 200 ? old.slice(3) : old.slice(0, 2);        // minutes are the lower row
+        if (slid >= 1000 || !/^yc_clock_(scan|dots|bold)$/.test(f) || o === t) return X(f, size, c, t, x, y, w, h, al);
+        g.font = size + 'px ' + f; var cw = g.measureText('0').width, up = h * slid / 1000;
+        g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+        for (var i = 0; i < 2; i++) { var dx = x + w / 2 + (i - 1) * cw;
+          if (o[i] === t[i]) X(f, size, c, t[i], dx, y, cw, h, 'CENTER');
+          else { X(f, size, c, o[i], dx, y - up, cw, h, 'CENTER'); X(f, size, c, t[i], dx, y + h - up, cw, h, 'CENTER'); } }
+        g.restore();
+      }, slid = 1000;
       draw = function () {
-        var s = state(), L = look; g.setTransform(K, 0, 0, K, -X0 * K, -Y0 * K); g.clearRect(0, 0, 480, 480);
+        var s = state(), L = look; slid = turn(s); g.setTransform(K, 0, 0, K, -X0 * K, -Y0 * K); g.clearRect(0, 0, 480, 480);
         window.YCGW(g, { H: s.hh, M: two(s.m), IS_24_HOUR_MODE: !h12, AMPM_STATE: s.h < 12 ? 0 : 1, BATTERY_PERCENT: batt, HEART_RATE: s.bpm,
           STEP_COUNT: Math.floor(steps), MONTH_S: s.mon, DAY: s.d.getDate(), DAY_OF_WEEK_S: s.wd, WEATHER_IS_AVAILABLE: !!wx, WEATHER_CONDITION: s.w[2],
-          WEATHER_IS_DAY: s.day, WEATHER_TEMPERATURE: s.temp }, L, X);
+          WEATHER_IS_DAY: s.day, WEATHER_TEMPERATURE: s.temp }, L, D);
       };
       start();
     }).catch(function () {});
   } else {
     var none = new Proxy({}, { get: function () { return function () { return 0; }; } });
-    fetch('assets/live/' + face + '.wasm').then(function (r) { return r.arrayBuffer(); }).then(function (b) { return WebAssembly.instantiate(b, { wasi_snapshot_preview1: none }); }).then(function (r) {
-      var x = r.instance.exports, off = document.createElement('canvas'), o, px, enc = new TextEncoder(), was = '', from = -1e9;
+    fetch('assets/live/' + face + '.wasm?v=3').then(function (r) { return r.arrayBuffer(); }).then(function (b) { return WebAssembly.instantiate(b, { wasi_snapshot_preview1: none }); }).then(function (r) {
+      var x = r.instance.exports, off = document.createElement('canvas'), o, px, enc = new TextEncoder();
       off.width = NW; off.height = NH; o = off.getContext('2d'); px = o.createImageData(NW, NH); if (x._initialize) x._initialize();
       g.imageSmoothingEnabled = false;
       draw = function () {
-        var s = state(), zone = YC.zone === 'Asia/Seoul' ? 'America/New_York' : 'Asia/Seoul', prog = 1000, now = performance.now();
+        var s = state(), zone = YC.zone === 'Asia/Seoul' ? 'America/New_York' : 'Asia/Seoul', prog = turn(s);
         var z = new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(s.d).split(':');
         if (h12) z[0] = two(z[0] % 12 || 12);
-        var key = s.hh + s.m; if (face === 'dm' && key !== was) { if (was && !still) from = now; was = key; }       // Dot Matrix scrolls its digits when they change
-        if (now - from < 560) { prog = 1000 - Math.pow(1 - (now - from) / 560, 2) * 1000 | 0; }
         var nx = cal && ring === 'day' ? Math.floor(events(s.h)[1][0]) % 24 : -1;                                  // top row: the next event, at half past; the battery with the battery ring
         var m = new Uint8Array(x.memory.buffer), at = x.input();
         [s.hh, two(s.m), stepText(steps), '' + s.bpm, zone === 'Asia/Seoul' ? 'SEL' : 'NYC', z[0], z[1], '' + s.temp, s.w[1], s.mon, s.wd, '' + s.d.getDate(),
-          [s.d.getMonth(), s.d.getDay(), s.d.getDate(), Math.floor(steps), wx ? Math.round(wx.t) : 0, us ? 1 : 0].join(' '), nx < 0 ? '' : two(h12 ? nx % 12 || 12 : nx) + ':30', nx + (root.dataset.lang === 'ko' ? ' 1' : ' 0')].forEach(function (t, i) { m.fill(0, at + i * 24, at + i * 24 + 24); m.set(enc.encode(t).subarray(0, 23), at + i * 24); });
+          [s.d.getMonth(), s.d.getDay(), s.d.getDate(), Math.floor(steps), wx ? Math.round(wx.t) : 0, us ? 1 : 0].join(' '), nx < 0 ? '' : two(h12 ? nx % 12 || 12 : nx) + ':30', nx + (root.dataset.lang === 'ko' ? ' 1' : ' 0'), old].forEach(function (t, i) { m.fill(0, at + i * 24, at + i * 24 + 24); m.set(enc.encode(t).subarray(0, 23), at + i * 24); });
         // (Time 2: its own sun and minute dot go to the bottom, where they are cut off; the top is cut less, a Korean event starts high up)
-        x.draw(LOOKS.indexOf(look), face === 't2' ? 6 : s.h, face === 't2' ? 30 : s.m, s.ampm, batt, -1, s.sky, Math.round(s.moon * 65536), wx ? s.w[0] : 1, Math.round(YC.rise * 60), Math.round(YC.set * 60), from === now ? 0 : Math.max(1, prog));
+        x.draw(LOOKS.indexOf(look), face === 't2' ? 6 : s.h, face === 't2' ? 30 : s.m, s.ampm, batt, -1, s.sky, Math.round(s.moon * 65536), wx ? s.w[0] : 1, Math.round(YC.rise * 60), Math.round(YC.set * 60), prog);
         var f = new Uint8Array(x.memory.buffer, x.frame(), NW * NH), p = px.data;
         for (var i = 0, k = 0; i < f.length; i++, k += 4) { var v = f[i]; p[k] = (v >> 4 & 3) * 85; p[k + 1] = (v >> 2 & 3) * 85; p[k + 2] = (v & 3) * 85; var x2 = i % NW, y2 = i / NW | 0, r2 = (x2 - 129.5) * (x2 - 129.5) + (y2 - 129.5) * (y2 - 129.5);
           p[k + 3] = v !== 192 && (face === 'r2' ? r2 < 12544 : x2 >= X0 && y2 >= Y0 && x2 < NW - X0 && y2 < NH - X0) ? 255 : 0; }
@@ -316,7 +334,7 @@ var YC = (function () {
     var a = 0, b = 0;
     (function loop(t) {
       if (seen && t - a > (still ? 990 : 30)) { a = t; edge(); }
-      if (seen && t - b > (dm ? 40 : 100)) { b = t; draw(); }
+      if (seen && t - b > (dm || sliding() ? 40 : 100)) { b = t; draw(); }
       requestAnimationFrame(loop);
     })(0);
   }
