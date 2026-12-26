@@ -141,7 +141,7 @@ def home():
   <p class="lead">{T("YC Time 2 Watchface and YC Round 2 Watchface: dot-matrix time with complications you choose. Free on the Pebble app store.",
                     "YC Time 2 Watchface와 YC Round 2 Watchface: 직접 고르는 컴플리케이션과 도트 매트릭스 시계. 페블 앱 스토어에서 무료.")}</p>
   <div class="showcard">
-  <video class="showcase" src="assets/showcase.mp4?v=1180" poster="assets/showcase-poster.jpg?v=1180" autoplay muted loop playsinline></video>
+  <video class="showcase" src="assets/showcase.mp4?v=1181" poster="assets/showcase-poster.jpg?v=1181" autoplay muted loop playsinline></video>
   <p class="get"><a class="btn" href="{STORE_T2}" target="_blank" rel="noopener">{T("Get it for Time 2 ↗", "Time 2용 받기 ↗")}</a><a class="btn" href="{STORE_R2}" target="_blank" rel="noopener">{T("Get it for Round 2 ↗", "Round 2용 받기 ↗")}</a></p>
   </div>
 </section>
