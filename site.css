@@ -377,7 +377,7 @@ body { overflow-x: clip; }
 .lface { display: grid; place-items: center; }
 .screen-live { display: block; width: min(var(--fit) * 100cqw, var(--fit) * 100cqh * var(--ar)); aspect-ratio: var(--ar); opacity: 0; transition: opacity .5s; }
 .screen-live.ready { opacity: 1; }
-.live-t2 { --ar: 168 / 196; --fit: .82; } .live-r2 { --ar: 1; --fit: .87; } .live-gw { --ar: 1; --fit: .879; } .live-dm { --ar: 200 / 228; --fit: 1; }
+.live-t2 { --ar: 168 / 200; --fit: .837; } .live-r2 { --ar: 1; --fit: .87; } .live-gw { --ar: 1; --fit: .879; } .live-dm { --ar: 200 / 228; --fit: 1; }
 .live .looks { margin: 0; }
 .livenote + main { padding-top: 0; }
 .livenote + main .ighead { padding-top: 28px; }

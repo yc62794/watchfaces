@@ -136,7 +136,7 @@ var YC = (function () {
 (function () {
   var cv = document.querySelector('.screen-live'); if (!cv) return;
   var face = cv.dataset.face, gw = face === 'gw', NW = gw ? 480 : face === 'r2' ? 260 : 200, NH = gw ? 480 : face === 'r2' ? 260 : 228, K = gw ? 2 : 5, dm = face === 'dm';
-  var X0 = gw ? 29 : face === 'r2' ? 17 : dm ? 0 : 16, Y0 = X0, CW = NW - 2 * X0, CH = NH - 2 * Y0;    // the part of the face inside its ring
+  var X0 = gw ? 29 : face === 'r2' ? 17 : dm ? 0 : 16, Y0 = face === 't2' ? 14 : X0, CW = NW - 2 * X0, CH = NH - 2 * Y0;    // the part of the face inside its ring
   var root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches, g = cv.getContext('2d'), seen = true;
   cv.width = CW * K; cv.height = CH * K;
 
@@ -152,7 +152,8 @@ var YC = (function () {
 
   // --- what the watch would know
   var h12 = false, us = /^en-US/.test(navigator.language || '') && /^(America|Pacific)/.test(YC.zone), batt = 82, wx = null, steps = 0, push = 0;
-  try { h12 = /h1[12]/.test(new Intl.DateTimeFormat(navigator.language, { hour: 'numeric' }).resolvedOptions().hourCycle); } catch (e) {}
+  // 24-hour digits with the daylight ring, which is a 24-hour dial. Dot Matrix has no ring: as the visitor's device has it.
+  if (dm) try { h12 = /h1[12]/.test(new Intl.DateTimeFormat(navigator.language, { hour: 'numeric' }).resolvedOptions().hourCycle); } catch (e) {}
   if (navigator.getBattery) navigator.getBattery().then(function (b) { function f() { batt = Math.round(b.level * 100); } f(); b.addEventListener('levelchange', f); }).catch(function () {});
   try { steps = +sessionStorage.getItem('yc-steps') || 0; } catch (e) {}
   // steps: how far the pointer and the page have moved. Heart rate: goes up while you move, and calms down again.
@@ -222,10 +223,11 @@ var YC = (function () {
         var m = new Uint8Array(x.memory.buffer), at = x.input();
         [s.hh, two(s.m), stepText(steps), '' + s.bpm, zone === 'Asia/Seoul' ? 'SEL' : 'NYC', z[0], z[1], '' + s.temp, s.w[1], s.mon, s.wd, '' + s.d.getDate(),
           [s.d.getMonth(), s.d.getDay(), s.d.getDate(), Math.floor(steps), wx ? Math.round(wx.t) : 0, us ? 1 : 0].join(' '), nx < 0 ? '' : two(h12 ? nx % 12 || 12 : nx) + ':30', nx + (root.dataset.lang === 'ko' ? ' 1' : ' 0')].forEach(function (t, i) { m.fill(0, at + i * 24, at + i * 24 + 24); m.set(enc.encode(t).subarray(0, 23), at + i * 24); });
-        x.draw(LOOKS.indexOf(look), s.h, s.m, s.ampm, batt, -1, s.sky, Math.round(s.moon * 65536), wx ? s.w[0] : 1, Math.round(YC.rise * 60), Math.round(YC.set * 60), from === now ? 0 : Math.max(1, prog));
+        // (Time 2: its own sun and minute dot go to the bottom, where they are cut off; the top is cut less, a Korean event starts high up)
+        x.draw(LOOKS.indexOf(look), face === 't2' ? 6 : s.h, face === 't2' ? 30 : s.m, s.ampm, batt, -1, s.sky, Math.round(s.moon * 65536), wx ? s.w[0] : 1, Math.round(YC.rise * 60), Math.round(YC.set * 60), from === now ? 0 : Math.max(1, prog));
         var f = new Uint8Array(x.memory.buffer, x.frame(), NW * NH), p = px.data;
         for (var i = 0, k = 0; i < f.length; i++, k += 4) { var v = f[i]; p[k] = (v >> 4 & 3) * 85; p[k + 1] = (v >> 2 & 3) * 85; p[k + 2] = (v & 3) * 85; var x2 = i % NW, y2 = i / NW | 0, r2 = (x2 - 129.5) * (x2 - 129.5) + (y2 - 129.5) * (y2 - 129.5);
-          p[k + 3] = v !== 192 && (face === 'r2' ? r2 < 12544 : x2 >= X0 && y2 >= Y0 && x2 < NW - X0 && y2 < NH - Y0) ? 255 : 0; }
+          p[k + 3] = v !== 192 && (face === 'r2' ? r2 < 12544 : x2 >= X0 && y2 >= Y0 && x2 < NW - X0 && y2 < NH - X0) ? 255 : 0; }
         o.putImageData(px, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(off, X0, Y0, CW, CH, 0, 0, CW * K, CH * K);
       };
       start();
