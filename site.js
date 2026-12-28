@@ -315,7 +315,8 @@ var YC = (function () {
     }
     e.clearRect(0, 0, W, H); e.lineWidth = 6 * Z; e.lineJoin = 'round';
     shown = still ? power : shown + (power - shown) * .08; batt = Math.round(shown);
-    if (ring === 'batt') span(0, shown / 100, charge(batt)); else {
+    if (ring === 'batt') {                               // the used part stays as a gray ring: the faces' Background ring option
+      span(0, 1, gw ? 'rgba(255,255,255,.17)' : '#555'); span(0, shown / 100, charge(batt)); } else {
     arc(YC.set, YC.rise + 24, '#0055aa'); arc(YC.rise, YC.set, '#ffaa00'); arc(YC.rise - .5, YC.rise + .5, '#ffaaff'); arc(YC.set - .5, YC.set + .5, '#ff5500'); }
     if (cal) { e.lineWidth = 3.5 * Z; events(h).forEach(function (v) { arc(v[0], v[1] - .06, '#00ffff', 34); }); }        // (the watch leaves out what has passed; here the sun always sits on an event)
     // seconds comet: dots behind the hand, evenly spaced along the edge (three rows on the Galaxy Watch)
