@@ -9,7 +9,7 @@ STORE_T2 = "https://apps.repebble.com/yc-time-2-watchface_bf26cab696034ffaa2dc83
 STORE_DM = "https://apps.repebble.com/dot-matrix-face_2d85bc1e6d8b4e2fbb55435d"
 STORE_R2 = "https://apps.repebble.com/yc-round-2-watchface_e4878fd6a7d349a190c39779"
 PORTFOLIO = "https://yc62794.github.io/"
-VERSION = "1.18.0"
+VERSION = "1.18.1"
 GW_VERSION = "0.1.19"          # Galaxy Watch (Wear OS) version
 GW_APK = f"assets/download/yc-round-watchface-{GW_VERSION}.apk"
 
@@ -501,14 +501,14 @@ def face_page(key):
   <p>{T("Open the face's settings in the Pebble app on your phone.", "휴대폰의 페블 앱에서 워치페이스 설정을 여세요.")}</p>
   <ul class="cols">
     <li>{T("Style, clock digits, time change animation, background, outer ring, background ring, event arcs, seconds comet", "스타일, 시계 숫자, 시간이 바뀔 때의 애니메이션, 배경, 바깥 링, 배경 링, 링의 일정 표시, 초침 혜성")}</li>
-    <li>{T("Four complication slots, their colors, text look, moon text", "컴플리케이션 네 칸과 색상, 글씨 스타일, 달 표시 방식")}</li>
+    <li>{T("Four complication slots, their colors, Complication Text Style, moon text", "컴플리케이션 네 칸과 색상, 글씨 스타일(Complication Text Style), 달 표시 방식")}</li>
     <li>{T("Top and bottom rows, your texts, when scrolling text moves", "위아래 줄, 나만의 문구, 문구가 흐르는 때")}</li>
     <li>{T("Hour and minute colors, 12 / 24 hour, leading zero", "시·분 색상, 12 / 24시간, 시 앞의 0")}</li>
     <li>{T("Second clock city and label", "세계 시계의 도시와 표시 이름")}</li>
     <li>{T("Celsius or Fahrenheit", "섭씨 또는 화씨")}</li>
   </ul>
-  <p class="note">{T("<b>Permissions:</b> the Pebble app asks for Location and Internet (weather and tide, and the settings page's Korean font), Health (HEALTH_EN), and Calendar (only for the event options). If the weather or steps stop after updating to 1.18.0, allow them on the face's page in the Pebble app.".replace("HEALTH_EN", "steps and heart rate" if t2 else "steps"),
-                     "<b>권한:</b> 페블 앱이 위치와 인터넷(날씨와 조석, 설정 화면의 한글 글꼴), 건강(HEALTH_KO), 캘린더(일정 옵션에만 사용) 권한을 요청합니다. 1.18.0으로 업데이트한 뒤 날씨나 걸음 수가 나오지 않으면, 페블 앱의 워치페이스 화면에서 권한을 허용해 주세요.".replace("HEALTH_KO", "걸음 수와 심박수" if t2 else "걸음 수"))}</p>
+  <p class="note">{T("<b>Permissions:</b> the Pebble app asks for Location and Internet (weather and tide, and the settings page's Korean font), Health (HEALTH_EN), and Calendar (only for the event options). If the weather or steps stop after updating to 1.18.0 or later, allow them on the face's page in the Pebble app.".replace("HEALTH_EN", "steps and heart rate" if t2 else "steps"),
+                     "<b>권한:</b> 페블 앱이 위치와 인터넷(날씨와 조석, 설정 화면의 한글 글꼴), 건강(HEALTH_KO), 캘린더(일정 옵션에만 사용) 권한을 요청합니다. 1.18.0 이상으로 업데이트한 뒤 날씨나 걸음 수가 나오지 않으면, 페블 앱의 워치페이스 화면에서 권한을 허용해 주세요.".replace("HEALTH_KO", "걸음 수와 심박수" if t2 else "걸음 수"))}</p>
   <p class="note">{T("The weather, high / low, sun times, and tide come from Open-Meteo (free, no account) using your phone's location. The tide is only fetched while a slot shows it, and is not for navigation.",
                      "날씨, 최고/최저 기온, 일출·일몰, 조석은 휴대폰 위치를 기준으로 Open-Meteo에서 받아옵니다(무료, 계정 불필요). 조석은 화면에 표시할 때만 받아옵니다. 항해용으로는 사용하지 마세요.")}</p>
 </section>
@@ -1021,7 +1021,7 @@ def galaxy_watch():
 # Release dates: the Pebble app store's for the Pebble faces, the day the download went up for the Galaxy Watch.
 # A version that never had its own store release says which one it came with.
 DATES = {
-    "yc": {"1.18.0": "12-25", "1.17.0": "12-25", "1.16.0": "12-24", "1.15.1": "12-22", "1.15.0": "12-22", "1.14.0": "12-22", "1.13.1": "12-19", "1.13.0": "12-15",
+    "yc": {"1.18.1": "12-28", "1.18.0": "12-25", "1.17.0": "12-25", "1.16.0": "12-24", "1.15.1": "12-22", "1.15.0": "12-22", "1.14.0": "12-22", "1.13.1": "12-19", "1.13.0": "12-15",
            "1.12.2": "12-14", "1.12.1": "+1.12.2", "1.12.0": "+1.12.2", "1.11.0": "+1.12.2", "1.10.0": "12-13", "1.9.0": "12-13", "1.8.0": "12-13", "1.0 – 1.7": "11-05/12-13"},
     "gw": {"0.1.19": "12-26", "0.1.18": "12-26", "0.1.17": "12-25", "0.1.16": "12-25", "0.1.13": "12-25", "0.1.12": "12-24", "0.1.11": "12-24", "0.1.8": "12-24", "0.1.7": "12-24", "0.1.6": "12-23"},
     "dm": {"1.4.2": "12-26", "1.4.1": "12-19", "1.4.0": "12-18", "1.3.0": "11-05", "1.0 – 1.2": "10-31"},
@@ -1041,6 +1041,8 @@ def when(face, ver):
 
 def changelog():
     rows = [
+        ("1.18.1", ("The settings page has a new look, in the style of the Pebble app. The setting for the small text is now called Complication Text Style on both faces. American spelling in the settings. The watchface looks the same, and saved settings stay as they are.",
+                    "설정 화면을 페블 앱과 비슷한 모습으로 바꿨습니다. 작은 글씨의 스타일을 고르는 설정은 두 워치페이스 모두 Complication Text Style로 이름을 통일했습니다. 설정의 영어 표기도 미국식으로 바꿨습니다. 워치페이스의 모습과 저장된 설정은 그대로입니다.")),
         ("1.18.0", ("Calendar events: the next event in the row above or below the time, and event arcs inside the ring. Two separate options, both off by default. Round 2: the ring sits a little further out, to make room for the arcs. The face now uses the Pebble app's new permissions, so <b>please allow them again after updating</b> to keep the weather and steps.",
                     "캘린더 일정 추가. 시간 위나 아래 줄에 다음 일정을 표시하거나, 링 안쪽에 일정을 표시할 수 있습니다(둘 다 기본 꺼짐). Round 2에서는 일정이 들어갈 자리를 만들려고 링을 조금 더 바깥으로 옮겼습니다. 페블 앱의 권한 방식이 바뀌어, <b>업데이트한 뒤 권한을 다시 허용</b>해야 날씨와 걸음 수가 계속 나옵니다.")),
         ("1.17.0", ("New option: When the time changes. The big dot-matrix digits can slide up or dissolve (off by default).",
