@@ -370,10 +370,10 @@ var YC = (function () {
     boxes.forEach(function (b) {
       var k = b.dataset.addr, v = val[k], msg = document.querySelector('[data-msg="' + k + '"]');
       ok[k] = valid(v);
-      if (k === 'conn' && ok[k] && v === val.pair) { ok[k] = false; say(msg, 'This is the number from step 4. Go back one screen on the watch and use the one there.', '4단계의 숫자와 같습니다. 시계에서 한 화면 뒤로 가서 거기에 있는 숫자를 입력하세요.', 'bad'); }
-      else if (ok[k]) say(msg, 'Good. The command is ready to copy.', '좋습니다. 이제 명령을 복사하세요.', 'good');
+      if (k === 'conn' && ok[k] && v === val.pair) { ok[k] = false; say(msg, 'This is the IP address and port from step 4. Use the one on the watch\'s main Wireless debugging screen: the number after the colon is different.', '4단계의 IP 주소 및 포트와 같습니다. 시계의 무선 디버깅 첫 화면에 나오는 것을 입력하세요. 콜론 뒤의 숫자가 다릅니다.', 'bad'); }
+      else if (ok[k]) say(msg, 'Good. Now you can copy the command below.', '좋습니다. 이제 아래 명령을 복사할 수 있습니다.', 'good');
       else if (v) say(msg, 'Not complete yet. It should look like ' + b.placeholder + ', with the colon.', '아직 완성되지 않았습니다. ' + b.placeholder + '처럼 콜론(:)까지 입력하세요.', document.activeElement === b ? '' : 'bad');
-      else say(msg, 'The Copy button turns on once this is filled in.', '입력하면 복사 버튼이 켜집니다.');
+      else say(msg, 'The box is still empty: the gray number in it is only an example. The Copy button works after you type your own.', '아직 빈칸입니다. 회색 숫자는 예시입니다. 내 숫자를 입력하면 복사 버튼을 누를 수 있습니다.');
       document.querySelectorAll('[data-fill="' + k + '"]').forEach(function (m) { m.textContent = ok[k] ? v : b.placeholder; });
     });
     document.querySelectorAll('.cmdrow').forEach(function (r) { var m = r.querySelector('[data-fill]'); r.querySelector('.copy').disabled = !!m && !ok[m.dataset.fill]; });

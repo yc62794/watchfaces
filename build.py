@@ -178,7 +178,7 @@ def page(fname, title, body, desc, top=""):
 </footer>
 <script src="assets/vendor/paper-shaders-0.0.84.js"></script>
 {'<script src="assets/live/gw.js?v=20261226"></script>' if fname == "galaxy-watch.html" else ""}
-<script src="site.js?v=20261230e"></script>
+<script src="site.js?v=20261230f"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "4e5f0f21d9114865952fa65a0bcf9203"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -835,7 +835,7 @@ def galaxy_watch():
     m = lambda c: f'<mark class="mine">{c}</mark>'
     do = lambda *items: '<ol class="do">' + "".join(f"<li>{i}</li>" for i in items) + "</ol>"
     # what the terminal answers when it worked, with the guide's example numbers (no real addresses or codes)
-    sees = lambda out: f'<div class="sees"><span>{T("When it works, you see", "잘 되면 이렇게 나옵니다")}</span><pre><code>{out}</code></pre></div>'
+    sees = lambda out: f'<div class="sees"><span>{T("When it works, the terminal shows", "잘 되면 터미널에 이렇게 나옵니다")}</span><pre><code>{out}</code></pre></div>'
     # an address box: whatever is typed here goes into the commands below it
     fill = lambda key, eg, en, ko: (f'<label class="fill" hidden><span>{T(en, ko)}</span>'
                                     f'<input type="text" data-addr="{key}" placeholder="{eg}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24"></label>'
@@ -868,86 +868,87 @@ def galaxy_watch():
         (("View", "보기"), ""), (("Sort by", "정렬 기준"), ""), (("New", "새로 만들기"), ""), (("Properties", "속성"), ""), (("Open in Terminal", "터미널에서 열기"), ' class="on"'), (("Show more options", "추가 옵션 표시"), "")]) + "</div>")
     steps = [
         (T("Turn on developer mode on the watch", "시계에서 개발자 모드 켜기"),
-         "<p>" + T("This unlocks a hidden menu that lets a computer send the face to your watch. You turn it back off at the end.",
-                   "컴퓨터에서 시계로 워치페이스를 보낼 수 있게 숨은 메뉴를 여는 단계입니다. 마지막에 다시 끕니다.") + "</p>"
+         "<p>" + T("This opens a hidden menu on the watch, called Developer options, so your computer can send the watch face to it. In step 7 you turn its two switches back off.",
+                   "컴퓨터에서 시계로 워치페이스를 보낼 수 있게 시계의 숨은 메뉴인 개발자 옵션을 여는 단계입니다. 여기서 켠 스위치 두 개는 7단계에서 다시 끕니다.") + "</p>"
          + do(T("On the watch, open <b>Settings → About watch → Software information</b>.", "시계에서 <b>설정 → 워치 정보 → 소프트웨어 정보</b>를 여세요."),
               T("Tap <b>Software version</b> quickly, again and again, until a message says developer mode is on.", "개발자 모드가 켜졌다는 안내가 나올 때까지 <b>소프트웨어 버전</b>을 빠르게 여러 번 누르세요."),
-              T("Go back to the main <b>Settings</b> list and scroll to the bottom. Open the new <b>Developer options</b> menu.", "<b>설정</b> 첫 화면으로 돌아가 맨 아래로 내리세요. 새로 생긴 <b>개발자 옵션</b>을 여세요."),
-              T("Turn on <b>ADB debugging</b>.", "<b>ADB 디버깅</b>을 켜세요."),
-              T("Check that the watch is on the <b>same Wi-Fi</b> as your computer, then turn on <b>Wireless debugging</b>. If the watch asks for permission, allow it.", "시계가 컴퓨터와 <b>같은 Wi-Fi</b>에 연결되어 있는지 확인한 뒤 <b>무선 디버깅</b>을 켜세요. 허용할지 물으면 허용하세요."))),
-        (T("Download two files on the computer", "컴퓨터에 파일 두 개 받기"),
+              T("On the watch, go back to the first <b>Settings</b> screen and scroll to the very bottom. Tap <b>Developer options</b>, which is new there.", "시계의 <b>설정</b> 첫 화면으로 돌아가 맨 아래까지 내리세요. 새로 생긴 <b>개발자 옵션</b>을 누르세요."),
+              T("In Developer options, turn on the <b>ADB debugging</b> switch.", "개발자 옵션에서 <b>ADB 디버깅</b> 스위치를 켜세요."),
+              T("On the watch, open <b>Settings → Connections → Wi-Fi</b> and connect to the <b>same Wi-Fi as your computer</b>.", "시계에서 <b>설정 → 연결 → Wi-Fi</b>를 열고 <b>컴퓨터와 같은 Wi-Fi</b>에 연결하세요."),
+              T("Go back to <b>Settings → Developer options</b> and turn on the <b>Wireless debugging</b> switch. If the watch asks whether to allow it, tap <b>Allow</b>.", "<b>설정 → 개발자 옵션</b>으로 돌아가 <b>무선 디버깅</b> 스위치를 켜세요. 시계에서 허용할지 물으면 <b>허용</b>을 누르세요."))),
+        (T("Download two files on the computer and put them together", "컴퓨터에 파일 두 개를 받아 한 폴더에 넣기"),
          "<p>" + T("The pictures are drawings of a Windows folder. Your computer may look a little different, and it may hide endings such as <b>.zip</b> and <b>.exe</b>.",
                    "그림은 Windows 폴더를 본떠 그린 것입니다. 실제 화면은 조금 다를 수 있고, <b>.zip</b>이나 <b>.exe</b> 같은 끝부분은 안 보일 수도 있습니다.") + "</p>"
-         + do(T('Open Google\'s <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">SDK Platform-Tools page ↗</a>, choose the download for <b>Windows, Mac, or Linux</b>, and accept the terms. This free tool, called <b>adb</b>, sends the face to the watch. The file goes to your <b>Downloads</b> folder.',
-                '구글의 <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">SDK Platform-Tools 페이지 ↗</a>에서 <b>Windows, Mac, Linux</b> 중 내 컴퓨터에 맞는 것을 고르고 약관에 동의한 뒤 받으세요. 워치페이스를 시계로 보내 주는 무료 도구로, 이름은 <b>adb</b>입니다. 받은 파일은 <b>다운로드</b> 폴더에 있습니다.')
-              + mock(win([DL], [r_zip("on")]), "Platform-Tools, downloaded", "다운로드한 Platform-Tools"),
-              T("Unzip it. On Windows, right-click it, choose <b>Extract All</b>, then <b>Extract</b>. On a Mac, double-click it. You get a normal folder.",
-                "압축을 푸세요. Windows에서는 마우스 오른쪽 버튼으로 누르고 <b>압축 풀기</b>를 고른 다음 다시 <b>압축 풀기</b>를 누르세요. Mac에서는 두 번 클릭하면 됩니다. 그러면 일반 폴더가 생깁니다.")
-              + mock(win([DL], [r_out("on"), r_zip()]), "Unzipped: a new folder in the same place as the zip file. Some unzip programs name it just <b>platform-tools</b>.", "압축을 풀면 zip 파일이 있는 곳에 새 폴더가 생깁니다. 압축 프로그램에 따라 이름이 <b>platform-tools</b>일 수도 있습니다."),
-              T(f'Download the <a href="{GW_APK}" download>YC Round Watch Face APK</a>. This is the watch face. <b>Don\'t open or unzip it</b>, even if your computer shows it as a zip file.',
-                f'<a href="{GW_APK}" download>YC Round Watch Face APK</a>를 받으세요. 이 파일이 워치페이스입니다. 압축 파일처럼 보여도 <b>열거나 압축을 풀지 마세요.</b>')
-              + mock(win([DL], [r_apk("on"), r_out(), r_zip()]), "The watch face, downloaded to the same place", "같은 곳에 다운로드한 워치페이스"),
-              T("Drag the watch face onto the <b>platform-tools-latest-windows</b> folder and drop it. Open that folder, then drag the watch face onto the <b>platform-tools</b> folder inside and drop it again. It has to end up <b>in the same folder as adb</b>. If your unzipped folder is just called <b>platform-tools</b>, one drag is enough.",
-                "워치페이스를 끌어서 <b>platform-tools-latest-windows</b> 폴더 위에 놓으세요. 그 폴더를 열고, 워치페이스를 다시 끌어서 안에 있는 <b>platform-tools</b> 폴더 위에 놓으세요. <b>adb와 같은 폴더</b>에 있어야 합니다. 압축을 푼 폴더 이름이 그냥 <b>platform-tools</b>라면 한 번만 옮기면 됩니다.")
+         + do(T('Open Google\'s <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">SDK Platform-Tools page ↗</a>, click the download link for the computer you are using (<b>Windows, Mac, or Linux</b>), and accept the terms. You get a zip file in your <b>Downloads</b> folder. On Windows it is called <b>platform-tools-latest-windows.zip</b>; on a Mac the name ends in <b>darwin</b>, and on Linux in <b>linux</b>. Inside it is <b>adb</b>, Google\'s free tool that sends the watch face to the watch.',
+                '구글의 <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">SDK Platform-Tools 페이지 ↗</a>에서 <b>Windows, Mac, Linux</b> 중 지금 쓰는 컴퓨터에 맞는 다운로드 링크를 누르고 약관에 동의하세요. <b>다운로드</b> 폴더에 zip 파일이 생깁니다. Windows용 이름은 <b>platform-tools-latest-windows.zip</b>이고, Mac용은 끝이 <b>darwin</b>, Linux용은 <b>linux</b>입니다. 그 안에 워치페이스를 시계로 보내 주는 구글의 무료 도구 <b>adb</b>가 들어 있습니다.')
+              + mock(win([DL], [r_zip("on")]), "The Downloads folder after downloading Platform-Tools", "Platform-Tools를 받은 뒤의 다운로드 폴더"),
+              T("Unzip the Platform-Tools zip file. On Windows, right-click the zip file, choose <b>Extract All</b>, and click <b>Extract</b> in the window that opens. On a Mac, double-click the zip file. On Linux, right-click the zip file and choose <b>Extract</b>.",
+                "받은 Platform-Tools zip 파일의 압축을 푸세요. Windows에서는 zip 파일을 마우스 오른쪽 버튼으로 눌러 <b>압축 풀기</b>를 고르고, 열리는 창에서 <b>압축 풀기</b> 버튼을 누르세요. Mac에서는 zip 파일을 두 번 클릭하세요. Linux에서는 zip 파일을 마우스 오른쪽 버튼으로 눌러 압축 풀기를 고르세요.")
+              + mock(win([DL], [r_out("on"), r_zip()]), "After unzipping, the Downloads folder has a new folder called <b>platform-tools-latest-windows</b>. On a Mac, or with some unzip programs, the new folder is called <b>platform-tools</b>.", "압축을 풀면 다운로드 폴더에 <b>platform-tools-latest-windows</b>라는 새 폴더가 생깁니다. Mac이나 일부 압축 프로그램에서는 새 폴더 이름이 <b>platform-tools</b>입니다."),
+              T(f'Download the <a href="{GW_APK}" download>watch face file</a>. It is called <b>{APKF}</b> and also goes to your <b>Downloads</b> folder. <b>Don\'t open or unzip the watch face file</b>, even if your computer shows it as a zip file.',
+                f'<a href="{GW_APK}" download>워치페이스 파일</a>을 받으세요. 이름은 <b>{APKF}</b>이고, 이 파일도 <b>다운로드</b> 폴더에 생깁니다. 압축 파일처럼 보여도 <b>워치페이스 파일은 열거나 압축을 풀지 마세요.</b>')
+              + mock(win([DL], [r_apk("on"), r_out(), r_zip()]), "The Downloads folder after downloading the watch face file", "워치페이스 파일을 받은 뒤의 다운로드 폴더"),
+              T("Move the watch face file into the <b>platform-tools</b> folder, the folder that has <b>adb</b> in it. First, drag the watch face file onto the <b>platform-tools-latest-windows</b> folder and drop it. Then double-click <b>platform-tools-latest-windows</b> to open it, drag the watch face file onto the <b>platform-tools</b> folder, and drop it. If step b gave you a folder called <b>platform-tools</b> instead, just drag the watch face file onto that folder, and you are done.",
+                "워치페이스 파일을 <b>adb</b>가 들어 있는 <b>platform-tools</b> 폴더로 옮기세요. 먼저 워치페이스 파일을 끌어서 <b>platform-tools-latest-windows</b> 폴더 위에 놓으세요. 그다음 <b>platform-tools-latest-windows</b>를 두 번 클릭해 열고, 워치페이스 파일을 끌어서 <b>platform-tools</b> 폴더 위에 놓으세요. b에서 생긴 폴더 이름이 <b>platform-tools</b>라면, 워치페이스 파일을 그 폴더 위에 한 번만 끌어다 놓으면 끝입니다.")
               + mock(win([DL], [r_apk("gone"), drop(OUTF), r_zip()])
-                     + down("Open platform-tools-latest-windows, and drag again", "platform-tools-latest-windows를 열고 한 번 더 끌기") + win([DL, OUTF], [r_apk("gone"), drop("platform-tools", hop2)])
-                     + down("Open platform-tools: the watch face and adb are in the same folder", "platform-tools를 열면 워치페이스와 adb가 같은 폴더에 있습니다") + win(inside, [r_apk("on")] + tools),
-                     "Two drags: into the first folder, then into <b>platform-tools</b>", "두 번 끌어 옮기기: 첫 번째 폴더로, 그다음 <b>platform-tools</b>로")
-              + "<p>" + T("<b>You can also cut and paste:</b> right-click the watch face and choose <b>Cut</b>, open the <b>platform-tools</b> folder that has <b>adb</b> in it, then right-click an empty spot and choose <b>Paste</b>.",
-                          "<b>잘라내기와 붙여넣기도 됩니다.</b> 워치페이스를 마우스 오른쪽 버튼으로 눌러 <b>잘라내기</b>를 고르고, <b>adb</b>가 있는 <b>platform-tools</b> 폴더를 연 다음, 빈 곳을 마우스 오른쪽 버튼으로 눌러 <b>붙여넣기</b>를 고르세요.") + "</p>")),
-        (T("Open a terminal in that folder", "그 폴더에서 터미널 열기"),
-         "<p>" + T("A terminal is a window where you type a command and press <b>Enter</b>. You only need a few, and you can copy them from here.",
-                   "터미널은 명령을 입력하고 <b>Enter</b>를 눌러 실행하는 창입니다. 명령은 몇 개뿐이고 여기서 복사할 수 있습니다.") + "</p>"
+                     + down("Open platform-tools-latest-windows, then drag the file onto platform-tools", "platform-tools-latest-windows를 열고 파일을 platform-tools로 끌기") + win([DL, OUTF], [r_apk("gone"), drop("platform-tools", hop2)])
+                     + down("Open platform-tools to check: the watch face file and adb are both there", "platform-tools를 열어 확인하기: 워치페이스 파일과 adb가 둘 다 있습니다") + win(inside, [r_apk("on")] + tools),
+                     "Drag twice: first onto <b>platform-tools-latest-windows</b>, then onto <b>platform-tools</b>", "두 번 끌어 옮기기: 먼저 <b>platform-tools-latest-windows</b>로, 그다음 <b>platform-tools</b>로")
+              + "<p>" + T("<b>On Windows you can cut and paste instead of dragging:</b> right-click the watch face file and choose <b>Cut</b>. Open the <b>platform-tools</b> folder that has <b>adb</b> in it, right-click an empty spot in that folder, and choose <b>Paste</b>.",
+                          "<b>Windows에서는 끄는 대신 잘라내서 붙여 넣어도 됩니다.</b> 워치페이스 파일을 마우스 오른쪽 버튼으로 눌러 <b>잘라내기</b>를 고르세요. <b>adb</b>가 있는 <b>platform-tools</b> 폴더를 열고, 그 폴더 안의 빈 곳을 마우스 오른쪽 버튼으로 눌러 <b>붙여넣기</b>를 고르세요.") + "</p>")),
+        (T("Open a terminal in the platform-tools folder", "platform-tools 폴더에서 터미널 열기"),
+         "<p>" + T("A terminal is a window on your computer where you enter a command and press <b>Enter</b> to run it. You can copy every command from this page. Follow the line for your computer:",
+                   "터미널은 컴퓨터에서 명령을 입력하고 <b>Enter</b>를 눌러 실행하는 창입니다. 명령은 모두 이 페이지에서 복사할 수 있습니다. 내 컴퓨터에 맞는 줄을 따라 하세요.") + "</p>"
          + '<ul class="os">'
-         + "<li>" + T("<b>Windows 11:</b> right-click an empty spot inside the platform-tools folder and choose <b>Open in Terminal</b>.", "<b>Windows 11:</b> platform-tools 폴더 안의 빈 곳을 마우스 오른쪽 버튼으로 누르고 <b>터미널에서 열기</b>를 고르세요.")
-         + mock(win(inside, [r_apk()] + tools, menu), "Right-click the empty space, not a file", "파일이 아니라 빈 곳을 누르세요") + "</li>"
-         + "<li>" + T("<b>Windows 10:</b> hold <b>Shift</b>, right-click an empty spot inside the folder, and choose <b>Open PowerShell window here</b>.", "<b>Windows 10:</b> <b>Shift</b>를 누른 채 폴더 안의 빈 곳을 마우스 오른쪽 버튼으로 누르고 <b>여기에 PowerShell 창 열기</b>를 고르세요.") + "</li>"
-         + "<li>" + T("<b>Mac or Linux:</b> open the <b>Terminal</b> app, type <b>cd</b> and a space, drag the platform-tools folder into the window, and press Enter.", "<b>Mac 또는 Linux:</b> <b>터미널</b> 앱을 열고 <b>cd</b>와 띄어쓰기 한 칸을 입력하세요. platform-tools 폴더를 창으로 끌어다 놓고 Enter를 누르세요.") + "</li></ul>"
-         + "<p>" + T("Now check that it works. Paste this and press Enter:", "제대로 열렸는지 확인해 보세요. 아래 명령을 붙여 넣고 Enter를 누르세요.") + "</p>" + cmd("./adb version")
+         + "<li>" + T("<b>Windows 11:</b> open the <b>platform-tools</b> folder that has <b>adb</b> in it. Right-click an empty spot in the folder and choose <b>Open in Terminal</b>.", "<b>Windows 11:</b> <b>adb</b>가 있는 <b>platform-tools</b> 폴더를 여세요. 폴더 안의 빈 곳을 마우스 오른쪽 버튼으로 누르고 <b>터미널에서 열기</b>를 고르세요.")
+         + mock(win(inside, [r_apk()] + tools, menu), "Right-click the empty space below the files, not a file", "파일이 아니라 파일 아래의 빈 곳을 누르세요") + "</li>"
+         + "<li>" + T("<b>Windows 10, or if you don't see Open in Terminal:</b> open the <b>platform-tools</b> folder that has <b>adb</b> in it. Hold the <b>Shift</b> key, right-click an empty spot in the folder, and choose <b>Open PowerShell window here</b>. The PowerShell window is your terminal.", "<b>Windows 10이거나 ‘터미널에서 열기’가 안 보일 때:</b> <b>adb</b>가 있는 <b>platform-tools</b> 폴더를 여세요. <b>Shift</b> 키를 누른 채 폴더 안의 빈 곳을 마우스 오른쪽 버튼으로 누르고 <b>여기에 PowerShell 창 열기</b>를 고르세요. 이때 열리는 PowerShell 창이 터미널입니다.") + "</li>"
+         + "<li>" + T("<b>Mac or Linux:</b> open the <b>Terminal</b> app and type <b>cd</b> and a space. Drag the <b>platform-tools</b> folder that has <b>adb</b> in it into the Terminal window, then press Enter.", "<b>Mac 또는 Linux:</b> <b>터미널</b> 앱을 열고 <b>cd</b>와 띄어쓰기 한 칸을 입력하세요. <b>adb</b>가 있는 <b>platform-tools</b> 폴더를 터미널 창으로 끌어다 놓고 Enter를 누르세요.") + "</li></ul>"
+         + "<p>" + T("Now check that the terminal is in the right folder. Click <b>Copy</b> below, click inside the terminal window, paste, and press Enter. To paste, press <b>Ctrl+V</b> on Windows, <b>Cmd+V</b> on a Mac, or <b>Ctrl+Shift+V</b> on Linux.", "터미널이 맞는 폴더에서 열렸는지 확인해 보세요. 아래의 <b>복사</b>를 누르고, 터미널 창 안을 클릭한 다음, 붙여 넣고 Enter를 누르세요. 붙여 넣기는 Windows에서 <b>Ctrl+V</b>, Mac에서 <b>Cmd+V</b>, Linux에서 <b>Ctrl+Shift+V</b>입니다.") + "</p>" + cmd("./adb version")
          + sees("Android Debug Bridge version …")
-         + '<p class="note">' + T("To paste, press Ctrl+V on Windows, Cmd+V on a Mac, or Ctrl+Shift+V on Linux. Keep this window open for the next steps.", "붙여 넣기는 Windows에서 Ctrl+V, Mac에서 Cmd+V, Linux에서 Ctrl+Shift+V입니다. 이 창은 다음 단계에서도 쓰니 닫지 마세요.") + "</p>"),
+         + '<p class="note">' + T("Keep the terminal window open. Steps 4, 5, and 6 use the same window.", "터미널 창은 닫지 마세요. 4, 5, 6단계에서도 같은 창을 씁니다.") + "</p>"),
         (T("Pair the watch with the computer", "시계와 컴퓨터 페어링하기"),
          '<div class="withscreen"><div>'
-         + do(T("On the watch, open <b>Settings → Developer options → Wireless debugging</b>. Tap the words, not just the switch.", "시계에서 <b>설정 → 개발자 옵션 → 무선 디버깅</b>을 여세요. 스위치가 아니라 글자를 누르세요."),
-              T("Tap <b>Pair new device</b>. The watch shows a <b>6-digit code</b> and an <b>IP address and port</b>: a long number with a colon (:) near the end.", "<b>새 기기 등록</b>을 누르세요. <b>6자리 코드</b>와 <b>IP 주소 및 포트</b>가 나옵니다. IP 주소 및 포트는 끝부분에 콜론(:)이 있는 긴 숫자입니다."),
-              T("<b>Leave that screen open.</b> If it goes dark, tap it to wake it.", "<b>그 화면을 그대로 켜 두세요.</b> 화면이 어두워지면 눌러서 다시 켜세요."))
+         + do(T("On the watch, open <b>Settings → Developer options → Wireless debugging</b>. Tap the words <b>Wireless debugging</b>, not the switch, to open its screen.", "시계에서 <b>설정 → 개발자 옵션 → 무선 디버깅</b>을 여세요. 스위치가 아니라 <b>무선 디버깅</b>이라는 글자를 눌러야 화면이 열립니다."),
+              T("On the Wireless debugging screen, tap <b>Pair new device</b>. The watch shows a <b>6-digit code</b> and an <b>IP address and port</b>: a long number with a colon (:) near the end.", "무선 디버깅 화면에서 <b>새 기기 등록</b>을 누르세요. 시계에 <b>6자리 코드</b>와 <b>IP 주소 및 포트</b>가 나옵니다. IP 주소 및 포트는 끝부분에 콜론(:)이 있는 긴 숫자입니다."),
+              T("<b>Keep the Pair new device screen open on the watch until step 4 is finished.</b> If the watch goes dark, tap its screen. If the Pair new device screen has closed, tap <b>Pair new device</b> again and use the new code and the new IP address and port.", "<b>4단계가 끝날 때까지 시계의 새 기기 등록 화면을 열어 두세요.</b> 시계 화면이 어두워지면 화면을 누르세요. 새 기기 등록 화면이 닫혔다면 <b>새 기기 등록</b>을 다시 누르고, 새로 나온 코드와 IP 주소 및 포트를 쓰세요."))
          + "</div>" + screen([f'<b>{T("Pair new device", "새 기기 등록")}</b>', f'<small>{T("Pairing code", "페어링 코드")}</small>', m("482913"), f'<small>{T("IP address and port", "IP 주소 및 포트")}</small>', m("192.168.0.10:37123")],
-                             "Simplified drawing of the watch screen", "시계 화면을 간단히 그린 그림") + "</div>"
-         + '<p class="keynote">' + T(f"<b>The {m('blue')} numbers on this page are only examples. Don't use them.</b> Use the code and the IP address and port that <b>your own watch</b> shows right now.",
-                                     f"<b>이 페이지의 {m('파란색')} 숫자는 예시일 뿐이니 그대로 쓰지 마세요.</b> 지금 <b>내 시계 화면</b>에 나오는 코드와 IP 주소 및 포트를 쓰세요.") + "</p>"
-         + fill("pair", "192.168.0.10:37123", "Type the IP address and port from this screen, and the command below fills itself in:", "이 화면의 IP 주소 및 포트를 입력하면 아래 명령에 자동으로 들어갑니다.")
-         + "<p>" + T("Paste this into the terminal and press Enter:", "터미널에 붙여 넣고 Enter를 누르세요.") + "</p>" + cmd("./adb pair {192.168.0.10:37123}", "pair")
-         + "<p>" + T("It asks for the pairing code. Type the <b>6 digits</b> from the watch and press Enter.", "페어링 코드를 물어보면 시계에 나온 <b>6자리 숫자</b>를 입력하고 Enter를 누르세요.") + "</p>"
-         + sees(mine("Enter pairing code: {482913}") + "\n" + mine("Successfully paired to {192.168.0.10:37123} …"))),
+                             "Simplified drawing of the watch's Pair new device screen, with example numbers", "시계의 새 기기 등록 화면을 간단히 그린 그림 (예시 숫자)") + "</div>"
+         + '<p class="keynote">' + T(f"<b>The {m('blue')} numbers are only examples. Don't type them.</b> Use the 6-digit code and the IP address and port on <b>your own watch's screen</b>. After you type your IP address and port in the box below, the command shows yours instead of the example.",
+                                     f"<b>{m('파란색')} 숫자는 예시일 뿐이니 그대로 입력하지 마세요.</b> <b>내 시계 화면</b>에 나오는 6자리 코드와 IP 주소 및 포트를 쓰세요. 아래 칸에 내 IP 주소 및 포트를 입력하면 명령의 예시 숫자가 내 숫자로 바뀝니다.") + "</p>"
+         + fill("pair", "192.168.0.10:37123", "Type the IP address and port from your watch's Pair new device screen here, with the dots and the colon. The command below then fills itself in:", "내 시계의 새 기기 등록 화면에 나오는 IP 주소 및 포트를 점과 콜론까지 여기에 입력하세요. 아래 명령에 자동으로 들어갑니다.")
+         + "<p>" + T("Copy the command below, paste it into the terminal, and press Enter:", "아래 명령을 복사해 터미널에 붙여 넣고 Enter를 누르세요.") + "</p>" + cmd("./adb pair {192.168.0.10:37123}", "pair")
+         + "<p>" + T("The terminal then asks for the pairing code. Type the <b>6-digit code</b> from your watch's screen into the terminal and press Enter.", "터미널에서 페어링 코드(pairing code)를 물어봅니다. 내 시계 화면에 나오는 <b>6자리 코드</b>를 터미널에 입력하고 Enter를 누르세요.") + "</p>"
+         + sees(mine("Enter pairing code: {482913}") + "\n" + mine("Successfully paired to {192.168.0.10:37123} …", "pair"))),
         (T("Connect to the watch", "시계에 연결하기"),
-         "<p>" + T("Pairing introduced the two. Now you connect them, with a <b>different number</b>. This is the step people miss most easily.", "페어링은 서로 등록하는 단계였고, 이제 실제로 연결합니다. 이번에는 <b>다른 숫자</b>를 쓰니 주의하세요.") + "</p>"
+         "<p>" + T("Step 4 only registered your computer with the watch. Step 5 connects them. It needs a <b>different IP address and port</b> from the one in step 4.", "4단계에서는 시계에 컴퓨터를 등록하기만 했고, 5단계에서 실제로 연결합니다. 4단계와는 <b>다른 IP 주소 및 포트</b>를 써야 합니다.") + "</p>"
          + '<div class="withscreen"><div>'
-         + do(T("On the watch, go <b>back one screen</b>, to <b>Wireless debugging</b>.", "시계에서 <b>한 화면 뒤로</b> 가서 <b>무선 디버깅</b> 화면을 보세요."),
-              T("Find the <b>IP address and port</b> here. The start is the same as before, but the <b>number after the colon is new</b>.", "여기에 있는 <b>IP 주소 및 포트</b>를 확인하세요. 앞부분은 같지만 <b>콜론(:) 뒤의 숫자가 다릅니다.</b>"))
+         + do(T("On the watch, look at the main <b>Wireless debugging</b> screen. If the <b>Pair new device</b> screen is still open, go back one screen. If you are somewhere else, open <b>Settings → Developer options → Wireless debugging</b>.", "시계에서 <b>무선 디버깅</b> 첫 화면을 보세요. <b>새 기기 등록</b> 화면이 아직 열려 있으면 한 화면 뒤로 가세요. 다른 화면이라면 <b>설정 → 개발자 옵션 → 무선 디버깅</b>을 여세요."),
+              T("Find the <b>IP address and port</b> on the Wireless debugging screen. The part before the colon (:) is the same as in step 4, but the <b>number after the colon is different</b>.", "무선 디버깅 화면에서 <b>IP 주소 및 포트</b>를 찾으세요. 콜론(:) 앞부분은 4단계와 같지만 <b>콜론 뒤의 숫자가 다릅니다.</b>"))
          + "</div>" + screen([f'<b>{T("Wireless debugging", "무선 디버깅")}</b>', f'<small>{T("IP address and port", "IP 주소 및 포트")}</small>', m("192.168.0.10:41567"), f'<small>{T("Pair new device", "새 기기 등록")}</small>'],
-                             "Simplified drawing: note the new number", "간단히 그린 그림: 숫자가 바뀌었습니다") + "</div>"
-         + fill("conn", "192.168.0.10:41567", "Type the new IP address and port:", "새 IP 주소 및 포트를 입력하세요.")
-         + "<p>" + T("Paste this into the terminal and press Enter:", "터미널에 붙여 넣고 Enter를 누르세요.") + "</p>" + cmd("./adb connect {192.168.0.10:41567}", "conn")
-         + sees(mine("connected to {192.168.0.10:41567}"))
-         + '<p class="note">' + T("<b>already connected to</b> is fine too. If the watch asks whether to allow debugging, allow it.", "<b>already connected to</b>라고 나와도 괜찮습니다. 시계에서 디버깅을 허용할지 물으면 허용하세요.") + "</p>"),
+                             "Simplified drawing of the watch's Wireless debugging screen, with example numbers", "시계의 무선 디버깅 화면을 간단히 그린 그림 (예시 숫자)") + "</div>"
+         + fill("conn", "192.168.0.10:41567", "Type the IP address and port from your watch's Wireless debugging screen here, with the dots and the colon. The command below then fills itself in:", "내 시계의 무선 디버깅 화면에 나오는 IP 주소 및 포트를 점과 콜론까지 여기에 입력하세요. 아래 명령에 자동으로 들어갑니다.")
+         + "<p>" + T("Copy the command below, paste it into the terminal, and press Enter:", "아래 명령을 복사해 터미널에 붙여 넣고 Enter를 누르세요.") + "</p>" + cmd("./adb connect {192.168.0.10:41567}", "conn")
+         + sees(mine("connected to {192.168.0.10:41567}", "conn"))
+         + '<p class="note">' + T("If the terminal shows <b>already connected to</b> instead, that is fine too. If the watch asks whether to allow debugging, tap <b>Allow</b> on the watch.", "터미널에 <b>already connected to</b>라고 나와도 괜찮습니다. 시계에서 디버깅을 허용할지 물으면 시계에서 <b>허용</b>을 누르세요.") + "</p>"),
         (T("Install the watch face", "워치페이스 설치하기"),
-         "<p>" + T("Paste this into the terminal and press Enter. It uses the <b>same number as step 5</b>. Then wait for it to finish.", "터미널에 붙여 넣고 Enter를 누르세요. <b>5단계와 같은 숫자</b>를 씁니다. 끝날 때까지 기다리세요.") + "</p>"
+         "<p>" + T("Copy the command below, paste it into the terminal, and press Enter. The IP address and port you typed in step 5 are already in it. If the Copy button is gray, fill in the box in step 5 first. Then wait until the terminal shows <b>Success</b>.", "아래 명령을 복사해 터미널에 붙여 넣고 Enter를 누르세요. 5단계에서 입력한 IP 주소 및 포트가 이미 들어가 있습니다. 복사 버튼이 회색이면 5단계의 칸을 먼저 채우세요. 그다음 터미널에 <b>Success</b>가 나올 때까지 기다리세요.") + "</p>"
          + cmd(f"./adb -s {{192.168.0.10:41567}} install yc-round-watchface-{GW_VERSION}.apk", "conn")
          + sees('Performing Streamed Install\n<b class="ok">Success</b>')),
-        (T("Put it on and clean up", "적용하고 마무리하기"),
-         do(T("On the watch, press and hold the current watch face.", "시계에서 지금 사용 중인 워치페이스를 길게 누르세요."),
-            T("Swipe to the end and add <b>YC Round Watchface</b>.", "끝까지 넘겨 <b>YC Round Watchface</b>를 추가하세요."),
-            T("Go back to <b>Settings → Developer options</b> and turn <b>Wireless debugging</b> and <b>ADB debugging</b> off. The face stays.", "<b>설정 → 개발자 옵션</b>에서 <b>무선 디버깅</b>과 <b>ADB 디버깅</b>을 끄세요. 워치페이스는 그대로 남아 있습니다."))),
+        (T("Choose the watch face and turn developer switches off", "워치페이스를 고르고 개발자 스위치 끄기"),
+         do(T("On the watch, go back to the watch face, the screen that shows the time. Press and hold the middle of that screen.", "시계에서 시간이 나오는 화면으로 돌아간 다음, 화면 가운데를 길게 누르세요."),
+            T("Swipe left until you reach the end, and tap <b>Add watch face</b>. Scroll down the list and tap <b>YC Round Watchface</b>.", "끝까지 왼쪽으로 밀고 <b>시계 화면 추가</b>를 누르세요. 목록을 내려 <b>YC Round Watchface</b>를 찾아 누르세요."),
+            T("On the watch, open <b>Settings → Developer options</b> and turn off <b>Wireless debugging</b> and <b>ADB debugging</b>. YC Round Watchface stays on the watch.", "시계에서 <b>설정 → 개발자 옵션</b>을 열고 <b>무선 디버깅</b>과 <b>ADB 디버깅</b>을 끄세요. YC Round Watchface는 시계에 그대로 남아 있습니다."))),
     ]
     helps = [
-        (("I can't find Developer options", "개발자 옵션이 안 보여요"), ("Go back to Software information and tap <b>Software version</b> more times, quickly. Then look at the very bottom of Settings.", "소프트웨어 정보로 돌아가 <b>소프트웨어 버전</b>을 더 빠르게 여러 번 누르세요. 그다음 설정의 맨 아래를 확인하세요.")),
-        (("“./adb” or “.” is not recognized, or no such file or directory: ./adb", "“./adb” 또는 “.”을(를) 인식할 수 없다고 하거나, no such file or directory: ./adb라고 나와요"), ("The terminal is open in the wrong folder. Close it and repeat step 3 from the folder that has <b>adb</b> in it. If it still happens on Windows, type <b>powershell</b>, press Enter, and try again.", "터미널이 다른 폴더에서 열린 것입니다. 창을 닫고 <b>adb</b>가 있는 폴더에서 3단계를 다시 하세요. Windows에서 계속 그러면 <b>powershell</b>을 입력하고 Enter를 누른 뒤 다시 해 보세요.")),
-        (("Pairing fails", "페어링이 안 돼요"), ("The code and number change every time you open <b>Pair new device</b>. Open it again, use the new ones, and keep that screen on until it finishes.", "<b>새 기기 등록</b>을 열 때마다 코드와 숫자가 바뀝니다. 다시 열어 새 코드와 숫자를 입력하고, 끝날 때까지 그 화면을 켜 두세요.")),
-        (("It can't connect, or it waits and times out", "연결이 안 되거나 시간이 초과돼요"), ("Check three things: the number is from the main <b>Wireless debugging</b> screen, the watch is awake, and the watch and computer are on the same Wi-Fi. Turn off any VPN. Guest, school, and work Wi-Fi often block this, so try home Wi-Fi or a phone hotspot with both connected to it.", "세 가지를 확인하세요. <b>무선 디버깅</b> 첫 화면의 숫자를 썼는지, 시계 화면이 켜져 있는지, 시계와 컴퓨터가 같은 Wi-Fi에 있는지 보세요. VPN은 끄세요. 손님용, 학교, 회사 Wi-Fi에서는 막혀 있는 경우가 많으니 집 Wi-Fi를 쓰거나 휴대폰 핫스팟에 둘 다 연결해 보세요.")),
-        (("The watch keeps dropping Wi-Fi", "시계의 Wi-Fi가 자꾸 끊겨요"), ("Turn off Bluetooth on the watch while you install, and turn it back on afterwards.", "설치하는 동안 시계의 블루투스를 끄고, 끝나면 다시 켜세요.")),
-        (("more than one device/emulator", "more than one device/emulator라고 나와요"), ("The <b>-s</b> and the number after it are missing. Copy the whole command from step 6.", "<b>-s</b>와 그 뒤의 숫자가 빠진 것입니다. 6단계의 명령 전체를 복사하세요.")),
-        (("No such file or directory, when installing", "설치할 때 No such file or directory라고 나와요"), (f"The watch face file isn't in the same folder as adb, or its name is different. If you downloaded it twice, the name may end in <b>(1)</b>. Rename it to <b>yc-round-watchface-{GW_VERSION}.apk</b>.", f"워치페이스 파일이 adb와 같은 폴더에 없거나 이름이 다른 것입니다. 두 번 받으면 이름 끝에 <b>(1)</b>이 붙을 수 있습니다. <b>yc-round-watchface-{GW_VERSION}.apk</b>로 바꾸세요.")),
-        (("failed to install, with no reason, or device not found", "이유 없이 failed to install이라고 나오거나 device not found라고 나와요"), ("The watch probably isn't connected anymore. Wake it, check its Wi-Fi, and repeat steps 5 and 6. The number may have changed.", "시계 연결이 끊겼을 가능성이 큽니다. 화면을 켜고 Wi-Fi를 확인한 뒤 5단계와 6단계를 다시 하세요. 숫자가 바뀌었을 수 있습니다.")),
+        (("Step 1: I can't find Developer options on the watch", "1단계: 시계에 개발자 옵션이 안 보여요"), ("On the watch, open <b>Settings → About watch → Software information</b> again and tap <b>Software version</b> quickly until a message says developer mode is on. Then go back to the first <b>Settings</b> screen and scroll to the very bottom.", "시계에서 <b>설정 → 워치 정보 → 소프트웨어 정보</b>를 다시 열고, 개발자 모드가 켜졌다는 안내가 나올 때까지 <b>소프트웨어 버전</b>을 빠르게 누르세요. 그다음 <b>설정</b> 첫 화면으로 돌아가 맨 아래까지 내리세요.")),
+        (("Step 3: the terminal says “./adb” or “.” is not recognized, or no such file or directory: ./adb", "3단계: 터미널에 “./adb” 또는 “.”을(를) 인식할 수 없다거나, no such file or directory: ./adb라고 나와요"), ("The terminal is open in the wrong folder. Close the terminal window. Open the <b>platform-tools</b> folder, check that you can see <b>adb</b> in it, and do step 3 again from there. If you get the same message on Windows, type <b>powershell</b> into the terminal, press Enter, and run <b>./adb version</b> again.", "터미널이 다른 폴더에서 열린 것입니다. 터미널 창을 닫으세요. <b>platform-tools</b> 폴더를 열어 <b>adb</b>가 보이는지 확인하고, 그 폴더에서 3단계를 다시 하세요. Windows에서 같은 메시지가 또 나오면 터미널에 <b>powershell</b>을 입력하고 Enter를 누른 뒤, <b>./adb version</b>을 다시 실행하세요.")),
+        (("Step 4: the terminal doesn't show Successfully paired", "4단계: 터미널에 Successfully paired가 안 나와요"), ("The watch shows a new 6-digit code and a new IP address and port every time you open <b>Pair new device</b>, and the old ones stop working. On the watch, open <b>Pair new device</b> again, keep that screen open, and do step 4 again with the new code and the new IP address and port. Also check that the watch and the computer are on the same Wi-Fi.", "시계에서 <b>새 기기 등록</b>을 열 때마다 6자리 코드와 IP 주소 및 포트가 새로 나오고, 예전 것은 쓸 수 없습니다. 시계에서 <b>새 기기 등록</b>을 다시 열어 그 화면을 켜 둔 채로, 새 코드와 새 IP 주소 및 포트로 4단계를 다시 하세요. 시계와 컴퓨터가 같은 Wi-Fi에 있는지도 확인하세요.")),
+        (("Step 5: the terminal doesn't show connected to", "5단계: 터미널에 connected to가 안 나와요"), ("Check three things. The IP address and port in the step 5 box are the ones on the watch's main <b>Wireless debugging</b> screen, not the ones from step 4. The watch's screen is on. The watch and the computer are on the same Wi-Fi. If the computer uses a VPN, turn it off. Guest, school, and work Wi-Fi often block this connection. If you are on one of those, connect both the watch and the computer to home Wi-Fi or to a phone's hotspot, and start again from step 4.", "세 가지를 확인하세요. 첫째, 5단계 칸에 4단계의 것이 아니라 시계의 <b>무선 디버깅</b> 첫 화면에 나오는 IP 주소 및 포트를 입력했나요? 둘째, 시계 화면이 켜져 있나요? 셋째, 시계와 컴퓨터가 같은 Wi-Fi에 있나요? 컴퓨터에서 VPN을 쓰고 있다면 끄세요. 손님용, 학교, 회사 Wi-Fi에서는 이 연결이 막혀 있는 경우가 많습니다. 그럴 때는 시계와 컴퓨터를 모두 집 Wi-Fi나 휴대폰 핫스팟에 연결하고 4단계부터 다시 하세요.")),
+        (("The watch keeps dropping Wi-Fi", "시계의 Wi-Fi가 자꾸 끊겨요"), ("The watch turns Wi-Fi off to save battery while it is connected to your phone by Bluetooth. On the watch, turn Bluetooth off before step 4, and turn it back on after step 7.", "시계는 휴대폰과 블루투스로 연결되어 있으면 배터리를 아끼려고 Wi-Fi를 끕니다. 4단계 전에 시계에서 블루투스를 끄고, 7단계가 끝나면 다시 켜세요.")),
+        (("Step 6: the terminal says more than one device/emulator", "6단계: 터미널에 more than one device/emulator라고 나와요"), ("Part of the command is missing: <b>-s</b> and the IP address and port after it. Use the <b>Copy</b> button in step 6 to copy the whole command, and run it again.", "명령에서 <b>-s</b>와 그 뒤의 IP 주소 및 포트가 빠진 것입니다. 6단계의 <b>복사</b> 버튼으로 명령 전체를 복사해 다시 실행하세요.")),
+        (("Step 6: the terminal says No such file or directory", "6단계: 터미널에 No such file or directory라고 나와요"), (f"The watch face file isn't in the <b>platform-tools</b> folder that has <b>adb</b> in it, or the file has a different name. Move the file there as in step 2 d. If you downloaded the watch face file twice, its name may end in <b>(1)</b>. In that case, rename the file to <b>yc-round-watchface-{GW_VERSION}.apk</b>. Then run the command in step 6 again.", f"워치페이스 파일이 <b>adb</b>가 있는 <b>platform-tools</b> 폴더에 없거나, 파일 이름이 다른 것입니다. 2단계 d처럼 파일을 그 폴더로 옮기세요. 워치페이스 파일을 두 번 받았다면 이름 끝에 <b>(1)</b>이 붙었을 수 있습니다. 그럴 때는 파일 이름을 <b>yc-round-watchface-{GW_VERSION}.apk</b>로 바꾸세요. 그다음 6단계의 명령을 다시 실행하세요.")),
+        (("Step 6: the terminal says failed to install with no reason, or device not found", "6단계: 터미널에 이유 없이 failed to install이라고 나오거나 device not found라고 나와요"), ("The watch probably isn't connected anymore. Tap the watch's screen to turn it on, and check that the watch is on the same Wi-Fi as the computer. Then do steps 5 and 6 again. The IP address and port on the watch may have changed, so type them into the step 5 box again.", "시계 연결이 끊겼을 가능성이 큽니다. 시계 화면을 눌러 켜고, 시계가 컴퓨터와 같은 Wi-Fi에 있는지 확인하세요. 그다음 5단계와 6단계를 다시 하세요. 시계의 IP 주소 및 포트가 바뀌었을 수 있으니 5단계 칸에 다시 입력하세요.")),
     ]
     help_html = "".join(f"<details><summary>{T(*q)}</summary><p>{T(*a_)}</p></details>" for q, a_ in helps)
     from urllib.parse import quote
@@ -966,8 +967,8 @@ def galaxy_watch():
         (6, ps + adb + ' <span class="ps">-s</span>' + mine(f" {{192.168.0.10:41567}} install yc-round-watchface-{GW_VERSION}.apk"), 'Performing Streamed Install\n<b class="ok">Success</b>'),
     ]
     term = "".join(f'<div class="tstep"><span class="tn">{T(f"Step {n}", f"{n}단계")}</span><pre><code>{c}\n{r}</code></pre></div>' for n, c, r in shots)
-    term = (f'<figure class="term"><div class="xbar"><i class="xi cmdi">&gt;_</i><b>{T("Terminal: a sample of the whole thing", "터미널 전체 예시")}</b><span class="xbtn" aria-hidden="true"><i></i><i></i><i></i></span></div>{term}'
-            f'<figcaption>{T("After steps 3 to 6, your terminal should look like this. The blue parts will be your own numbers, and <b>already connected to</b> in step 5 is fine too.", "3~6단계를 마치면 터미널이 이렇게 보입니다. 파란색 부분에는 자신의 번호가 나옵니다. 5단계에서 <b>already connected to</b>라고 나와도 괜찮습니다.")}</figcaption></figure>')
+    term = (f'<figure class="term"><div class="xbar"><i class="xi cmdi">&gt;_</i><b>{T("Example: the whole terminal after steps 3 to 6", "예시: 3~6단계를 마친 터미널 전체 모습")}</b><span class="xbtn" aria-hidden="true"><i></i><i></i><i></i></span></div>{term}'
+            f'<figcaption>{T("There is nothing to do here. This example is for comparing with your own terminal after step 6. Your terminal shows your own code and IP addresses and ports instead of the example ones. In step 5, <b>already connected to</b> is fine too.", "여기서 할 일은 없습니다. 6단계까지 마친 뒤 내 터미널과 비교해 보는 예시입니다. 내 터미널에는 예시 대신 내 코드와 IP 주소 및 포트가 나옵니다. 5단계에서 <b>already connected to</b>라고 나와도 괜찮습니다.")}</figcaption></figure>')
     # the sample sits between steps 6 and 7, without a number of its own
     step_li = [f'<li><h3>{h}</h3>{b}</li>' for h, b in steps]
     step_html = "".join(step_li[:6]) + f'<li class="between">{term}</li>' + "".join(step_li[6:])
@@ -1115,25 +1116,25 @@ def galaxy_watch():
   <h2>{T("Install guide", "설치 방법")}</h2>
   <p class="pcfirst">{T("<b>You need a computer for this, not a phone.</b> Windows, Mac, or Linux all work. If you are reading this on your phone, open this page on your computer.",
         "<b>휴대폰이 아니라 컴퓨터가 필요합니다.</b> Windows, Mac, Linux 모두 됩니다. 지금 휴대폰으로 보고 있다면 컴퓨터에서 이 페이지를 여세요.")}</p>
-  <p>{T("Never done this before? That's fine. You download two files, then copy a few short commands that send the face from your computer to your watch over Wi-Fi. Go one step at a time, and check what you see before moving on.",
-        "처음이어도 괜찮습니다. 파일 두 개를 받은 다음, 짧은 명령 몇 개를 복사해서 컴퓨터에서 시계로 Wi-Fi를 통해 워치페이스를 보내면 됩니다. 한 단계씩 하면서 화면에 나오는 내용을 확인하고 넘어가세요.")}</p>
+  <p>{T("Never done this before? That's fine. You download two files, then copy a few short commands that send the watch face from your computer to your watch over Wi-Fi. Do steps 1 to 7 in order. After each command, check that the terminal shows what this guide shows before you go on.",
+        "처음이어도 괜찮습니다. 파일 두 개를 받은 다음, 짧은 명령 몇 개를 복사해서 컴퓨터에서 시계로 Wi-Fi를 통해 워치페이스를 보내면 됩니다. 1단계부터 7단계까지 순서대로 하세요. 명령을 실행할 때마다 터미널에 이 안내와 같은 내용이 나오는지 확인하고 넘어가세요.")}</p>
   <div class="need3">
     <h3>{T("Before you start", "준비물")}</h3>
     <ul>
-      <li>{T("A <b>Galaxy Watch 4 or later</b> with One UI 8 Watch or later, charged", "One UI 8 Watch 이상이 설치된 <b>갤럭시 워치 4 이상</b> (충전해 두세요)")}</li>
+      <li>{T("A <b>Galaxy Watch 4 or later</b> with One UI 8 Watch or later, charged. To check the version on the watch, open Settings → About watch → Software information.", "One UI 8 Watch 이상이 설치된 <b>갤럭시 워치 4 이상</b>. 충전해 두세요. 버전은 시계의 설정 → 워치 정보 → 소프트웨어 정보에서 확인할 수 있습니다.")}</li>
       <li>{T("A <b>Windows, Mac, or Linux computer</b>, with this page open on it so you can copy the commands. Tapping the APK on your phone won't install it on the watch.", "<b>Windows, Mac, 또는 Linux 컴퓨터</b>. 명령을 복사할 수 있게 이 페이지도 컴퓨터에서 여세요. 휴대폰에서 APK를 눌러도 시계에는 설치되지 않습니다.")}</li>
-      <li>{T("<b>One Wi-Fi network</b> that both the watch and the computer are connected to", "시계와 컴퓨터를 함께 연결할 <b>같은 Wi-Fi</b>")}</li>
+      <li>{T("<b>The same Wi-Fi</b> for the watch and the computer. A computer connected by cable to that Wi-Fi's router works too.", "시계와 컴퓨터가 함께 쓸 <b>같은 Wi-Fi</b>. 컴퓨터는 그 Wi-Fi 공유기에 케이블로 연결되어 있어도 됩니다.")}</li>
     </ul>
   </div>
-  <p class="keynote">{T(f"<b>Numbers in {m('blue')} are only examples.</b> Use the numbers your own watch shows. Type everything in white exactly as it is.",
-        f"<b>{m('파란색')} 숫자는 예시입니다.</b> 내 시계에 나오는 숫자를 쓰세요. 흰색 부분은 그대로 입력하면 됩니다.")}</p>
+  <p class="keynote">{T(f"<b>Numbers in {m('blue')} are only examples.</b> In steps 4 and 5 you type the numbers from your own watch's screen into a box, and the commands then change to your numbers. Never change the white parts of a command.",
+        f"<b>{m('파란색')} 숫자는 예시입니다.</b> 4단계와 5단계에서 내 시계 화면에 나오는 숫자를 칸에 입력하면 명령이 내 숫자로 바뀝니다. 명령의 흰색 부분은 바꾸지 마세요.")}</p>
   <ol class="steps">{step_html}</ol>
   <h3 id="install-help">{T("If something goes wrong", "잘 안 될 때")}</h3>
-  <p>{T("Find what you see and tap it.", "지금 보이는 증상을 찾아 눌러 보세요.")}</p>
+  <p>{T("Click the line that matches your problem to see what to do.", "내 상황과 같은 줄을 누르면 해결 방법이 나옵니다.")}</p>
   <div class="helps">{help_html}</div>
   <p class="note">{T(f'Still stuck? <a href="{stuck_en}">Email me</a> with the step number and a screenshot of the terminal.', f'그래도 안 되면 몇 단계인지와 터미널 스크린샷을 <a href="{stuck_ko}">이메일로 보내 주세요.</a>')}</p>
-  <p class="note">{T("<b>To update later:</b> turn ADB debugging and Wireless debugging back on, put the new APK in the same folder as adb, and repeat steps 3, 5, and 6. Repeat step 4 only if it won't connect.",
-                     "<b>나중에 업데이트할 때:</b> ADB 디버깅과 무선 디버깅을 다시 켜고, 새 APK를 adb와 같은 폴더에 둔 다음 3, 5, 6단계를 다시 하세요. 연결이 안 될 때만 4단계를 다시 하면 됩니다.")}</p>
+  <p class="note">{T("<b>To update to a newer version later:</b> on the watch, turn ADB debugging and Wireless debugging back on. Download the new watch face file from this page and move it into the platform-tools folder that has adb in it. Then do steps 3, 5, 6, and 7 again. If step 5 doesn't connect, do step 4 and then step 5.",
+                     "<b>나중에 업데이트할 때:</b> 시계에서 ADB 디버깅과 무선 디버깅을 다시 켜세요. 이 페이지에서 새 워치페이스 파일을 받아 adb가 있는 platform-tools 폴더로 옮기세요. 그다음 3, 5, 6, 7단계를 다시 하세요. 5단계에서 연결이 안 되면 4단계를 한 다음 5단계를 하세요.")}</p>
 </section>
 
 <section>
