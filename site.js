@@ -353,3 +353,84 @@ var YC = (function () {
     })(0);
   }
 })();
+
+/* Install guide: the address typed in a box goes into the commands, and each command has a Copy button.
+   Nothing typed here leaves the page. */
+(function () {
+  var boxes = document.querySelectorAll('[data-addr]'), ok = {};
+  if (!boxes.length) return;
+  function say(el, en, ko, cls) { el.className = 'fillmsg ' + (cls || ''); el.innerHTML = en ? '<span class="en">' + en + '</span><span class="ko" lang="ko">' + ko + '</span>' : ''; }
+  function valid(v) {
+    var p = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3}):(\d{2,5})$/.exec(v);
+    return !!p && p.slice(1, 5).every(function (n) { return +n < 256; }) && +p[5] < 65536;
+  }
+  function update() {
+    var val = {};
+    boxes.forEach(function (b) { val[b.dataset.addr] = b.value.replace(/\s/g, ''); });
+    boxes.forEach(function (b) {
+      var k = b.dataset.addr, v = val[k], msg = document.querySelector('[data-msg="' + k + '"]');
+      ok[k] = valid(v);
+      if (k === 'conn' && ok[k] && v === val.pair) { ok[k] = false; say(msg, 'This is the number from step 4. Go back one screen on the watch and use the one there.', '4단계의 숫자와 같습니다. 시계에서 한 화면 뒤로 가서 거기에 있는 숫자를 입력하세요.', 'bad'); }
+      else if (ok[k]) say(msg, 'Good. The command is ready to copy.', '좋습니다. 이제 명령을 복사하세요.', 'good');
+      else if (v) say(msg, 'Not complete yet. It should look like ' + b.placeholder + ', with the colon.', '아직 완성되지 않았습니다. ' + b.placeholder + '처럼 콜론(:)까지 입력하세요.', document.activeElement === b ? '' : 'bad');
+      else say(msg, 'The Copy button turns on once this is filled in.', '입력하면 복사 버튼이 켜집니다.');
+      document.querySelectorAll('[data-fill="' + k + '"]').forEach(function (m) { m.textContent = ok[k] ? v : b.placeholder; });
+    });
+    document.querySelectorAll('.cmdrow').forEach(function (r) { var m = r.querySelector('[data-fill]'); r.querySelector('.copy').disabled = !!m && !ok[m.dataset.fill]; });
+  }
+  boxes.forEach(function (b) { b.closest('.fill').hidden = false; b.addEventListener('input', update); b.addEventListener('blur', update); });
+  document.querySelectorAll('.cmdrow').forEach(function (r) {
+    var b = r.querySelector('.copy'), code = r.querySelector('code'), was = b.innerHTML, t;
+    if (!navigator.clipboard) return;
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(code.textContent).then(function () {
+        b.innerHTML = '<span class="en">Copied</span><span class="ko" lang="ko">복사됨</span>';
+      }, function () { getSelection().selectAllChildren(code); });      // not allowed to copy: select it instead
+      clearTimeout(t); t = setTimeout(function () { b.innerHTML = was; }, 1800);
+    });
+  });
+  update();
+})();
+
+/* Side list: highlight the section being read, as on the portfolio */
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a')), bar = document.querySelector('.top'), wait = 0;
+  if (!links.length) return;
+  var secs = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
+  function mark() {
+    wait = 0;
+    var line = bar.offsetHeight + 120, cur = 0;
+    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= line) cur = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = secs.length - 1;
+    links.forEach(function (a, i) { a.classList.toggle('on', i === cur); if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  function soon() { if (!wait) wait = requestAnimationFrame(mark); }
+  addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon);
+  mark();
+})();
+
+/* Links to a section: pictures and fonts that arrive late move the page, so aim again until it is still.
+   Stops at once when the reader scrolls, taps, or types. */
+(function () {
+  var timer = 0;
+  function stop() { clearInterval(timer); timer = 0; }
+  function aim(fast) {      // fast: the page was opened at this section, so don't glide there
+    var el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    stop();
+    if (!el) return;
+    var last = -1, still = 0, from = Date.now();
+    timer = setInterval(function () {
+      var moving = Math.abs(scrollY - last) > 1, off = el.getBoundingClientRect().top - parseFloat(getComputedStyle(el).scrollMarginTop);
+      last = scrollY;
+      if (Date.now() - from > 8000) return stop();
+      if (moving && fast !== true) { still = 0; return; }
+      if (Math.abs(off) > 2 && innerHeight + scrollY < document.documentElement.scrollHeight - 2) { el.scrollIntoView({ behavior: 'instant' }); last = scrollY; still = 0; return; }
+      if (++still > 10 && document.readyState === 'complete') stop();
+    }, 80);
+  }
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { addEventListener(e, stop, { passive: true }); });
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) setTimeout(aim, 0); });
+  addEventListener('hashchange', aim);
+  aim(true);
+})();
