@@ -883,15 +883,15 @@ def galaxy_watch():
               + mock(win([DL], [r_zip("on")]), "Platform-Tools, downloaded", "다운로드한 Platform-Tools"),
               T("Unzip it. On Windows, right-click it, choose <b>Extract All</b>, then <b>Extract</b>. On a Mac, double-click it. You get a normal folder.",
                 "압축을 푸세요. Windows에서는 마우스 오른쪽 버튼으로 누르고 <b>압축 풀기</b>를 고른 다음 다시 <b>압축 풀기</b>를 누르세요. Mac에서는 두 번 클릭하면 됩니다. 그러면 일반 폴더가 생깁니다.")
-              + mock(win([DL], [r_out("on"), r_zip()]), "Unzipped: a folder next to the zip file. Some unzip programs name it just <b>platform-tools</b>.", "압축을 풀면 zip 파일 옆에 폴더가 생깁니다. 압축 프로그램에 따라 이름이 <b>platform-tools</b>일 수도 있습니다."),
+              + mock(win([DL], [r_out("on"), r_zip()]), "Unzipped: a new folder in the same place as the zip file. Some unzip programs name it just <b>platform-tools</b>.", "압축을 풀면 zip 파일이 있는 곳에 새 폴더가 생깁니다. 압축 프로그램에 따라 이름이 <b>platform-tools</b>일 수도 있습니다."),
               T(f'Download the <a href="{GW_APK}" download>YC Round Watch Face APK</a>. This is the watch face. <b>Don\'t open or unzip it</b>, even if your computer shows it as a zip file.',
                 f'<a href="{GW_APK}" download>YC Round Watch Face APK</a>를 받으세요. 이 파일이 워치페이스입니다. 압축 파일처럼 보여도 <b>열거나 압축을 풀지 마세요.</b>')
               + mock(win([DL], [r_apk("on"), r_out(), r_zip()]), "The watch face, downloaded to the same place", "같은 곳에 다운로드한 워치페이스"),
-              T("Drag the watch face onto the <b>platform-tools-latest-windows</b> folder and drop it. Open that folder, then drag the watch face onto the <b>platform-tools</b> folder inside and drop it again. It has to end up <b>next to adb</b>. If your unzipped folder is just called <b>platform-tools</b>, one drag is enough.",
+              T("Drag the watch face onto the <b>platform-tools-latest-windows</b> folder and drop it. Open that folder, then drag the watch face onto the <b>platform-tools</b> folder inside and drop it again. It has to end up <b>in the same folder as adb</b>. If your unzipped folder is just called <b>platform-tools</b>, one drag is enough.",
                 "워치페이스를 끌어서 <b>platform-tools-latest-windows</b> 폴더 위에 놓으세요. 그 폴더를 열고, 워치페이스를 다시 끌어서 안에 있는 <b>platform-tools</b> 폴더 위에 놓으세요. <b>adb와 같은 폴더</b>에 있어야 합니다. 압축을 푼 폴더 이름이 그냥 <b>platform-tools</b>라면 한 번만 옮기면 됩니다.")
               + mock(win([DL], [r_apk("gone"), drop(OUTF), r_zip()])
                      + down("Open platform-tools-latest-windows, and drag again", "platform-tools-latest-windows를 열고 한 번 더 끌기") + win([DL, OUTF], [r_apk("gone"), drop("platform-tools", hop2)])
-                     + down("Open platform-tools: the watch face is next to adb", "platform-tools를 열면 adb 옆에 워치페이스가 있습니다") + win(inside, [r_apk("on")] + tools),
+                     + down("Open platform-tools: the watch face and adb are in the same folder", "platform-tools를 열면 워치페이스와 adb가 같은 폴더에 있습니다") + win(inside, [r_apk("on")] + tools),
                      "Two drags: into the first folder, then into <b>platform-tools</b>", "두 번 끌어 옮기기: 첫 번째 폴더로, 그다음 <b>platform-tools</b>로")
               + "<p>" + T("<b>You can also cut and paste:</b> right-click the watch face and choose <b>Cut</b>, open the <b>platform-tools</b> folder that has <b>adb</b> in it, then right-click an empty spot and choose <b>Paste</b>.",
                           "<b>잘라내기와 붙여넣기도 됩니다.</b> 워치페이스를 마우스 오른쪽 버튼으로 눌러 <b>잘라내기</b>를 고르고, <b>adb</b>가 있는 <b>platform-tools</b> 폴더를 연 다음, 빈 곳을 마우스 오른쪽 버튼으로 눌러 <b>붙여넣기</b>를 고르세요.") + "</p>")),
@@ -946,7 +946,7 @@ def galaxy_watch():
         (("It can't connect, or it waits and times out", "연결이 안 되거나 시간이 초과돼요"), ("Check three things: the number is from the main <b>Wireless debugging</b> screen, the watch is awake, and the watch and computer are on the same Wi-Fi. Turn off any VPN. Guest, school, and work Wi-Fi often block this, so try home Wi-Fi or a phone hotspot with both connected to it.", "세 가지를 확인하세요. <b>무선 디버깅</b> 첫 화면의 숫자를 썼는지, 시계 화면이 켜져 있는지, 시계와 컴퓨터가 같은 Wi-Fi에 있는지 보세요. VPN은 끄세요. 손님용, 학교, 회사 Wi-Fi에서는 막혀 있는 경우가 많으니 집 Wi-Fi를 쓰거나 휴대폰 핫스팟에 둘 다 연결해 보세요.")),
         (("The watch keeps dropping Wi-Fi", "시계의 Wi-Fi가 자꾸 끊겨요"), ("Turn off Bluetooth on the watch while you install, and turn it back on afterwards.", "설치하는 동안 시계의 블루투스를 끄고, 끝나면 다시 켜세요.")),
         (("more than one device/emulator", "more than one device/emulator라고 나와요"), ("The <b>-s</b> and the number after it are missing. Copy the whole command from step 6.", "<b>-s</b>와 그 뒤의 숫자가 빠진 것입니다. 6단계의 명령 전체를 복사하세요.")),
-        (("No such file or directory, when installing", "설치할 때 No such file or directory라고 나와요"), (f"The watch face file isn't next to adb, or its name is different. If you downloaded it twice, the name may end in <b>(1)</b>. Rename it to <b>yc-round-watchface-{GW_VERSION}.apk</b>.", f"워치페이스 파일이 adb와 같은 폴더에 없거나 이름이 다른 것입니다. 두 번 받으면 이름 끝에 <b>(1)</b>이 붙을 수 있습니다. <b>yc-round-watchface-{GW_VERSION}.apk</b>로 바꾸세요.")),
+        (("No such file or directory, when installing", "설치할 때 No such file or directory라고 나와요"), (f"The watch face file isn't in the same folder as adb, or its name is different. If you downloaded it twice, the name may end in <b>(1)</b>. Rename it to <b>yc-round-watchface-{GW_VERSION}.apk</b>.", f"워치페이스 파일이 adb와 같은 폴더에 없거나 이름이 다른 것입니다. 두 번 받으면 이름 끝에 <b>(1)</b>이 붙을 수 있습니다. <b>yc-round-watchface-{GW_VERSION}.apk</b>로 바꾸세요.")),
         (("failed to install, with no reason, or device not found", "이유 없이 failed to install이라고 나오거나 device not found라고 나와요"), ("The watch probably isn't connected anymore. Wake it, check its Wi-Fi, and repeat steps 5 and 6. The number may have changed.", "시계 연결이 끊겼을 가능성이 큽니다. 화면을 켜고 Wi-Fi를 확인한 뒤 5단계와 6단계를 다시 하세요. 숫자가 바뀌었을 수 있습니다.")),
     ]
     help_html = "".join(f"<details><summary>{T(*q)}</summary><p>{T(*a_)}</p></details>" for q, a_ in helps)
@@ -1132,8 +1132,8 @@ def galaxy_watch():
   <p>{T("Find what you see and tap it.", "지금 보이는 증상을 찾아 눌러 보세요.")}</p>
   <div class="helps">{help_html}</div>
   <p class="note">{T(f'Still stuck? <a href="{stuck_en}">Email me</a> with the step number and a screenshot of the terminal.', f'그래도 안 되면 몇 단계인지와 터미널 스크린샷을 <a href="{stuck_ko}">이메일로 보내 주세요.</a>')}</p>
-  <p class="note">{T("<b>To update later:</b> turn ADB debugging and Wireless debugging back on, put the new APK next to adb, and repeat steps 3, 5, and 6. Repeat step 4 only if it won't connect.",
-                     "<b>나중에 업데이트할 때:</b> ADB 디버깅과 무선 디버깅을 다시 켜고, 새 APK를 adb 옆에 둔 다음 3, 5, 6단계를 다시 하세요. 연결이 안 될 때만 4단계를 다시 하면 됩니다.")}</p>
+  <p class="note">{T("<b>To update later:</b> turn ADB debugging and Wireless debugging back on, put the new APK in the same folder as adb, and repeat steps 3, 5, and 6. Repeat step 4 only if it won't connect.",
+                     "<b>나중에 업데이트할 때:</b> ADB 디버깅과 무선 디버깅을 다시 켜고, 새 APK를 adb와 같은 폴더에 둔 다음 3, 5, 6단계를 다시 하세요. 연결이 안 될 때만 4단계를 다시 하면 됩니다.")}</p>
 </section>
 
 <section>
