@@ -212,7 +212,9 @@ section.how p{margin-bottom:10px}
 .ask p { color: #c2c2c7; font-size: 14px; margin-bottom: 8px; }
 .ask .tagv { color: var(--accent); font-family: "Galmuri11", monospace; font-size: 12px; margin: 0; }
 .ask .tagv.no { color: var(--dim); }
-section[id] { scroll-margin-top: 60px; }
+html { scroll-padding-top: 60px; }   /* room for the top bar, for section links and for the Tab key */
+section[id] { scroll-margin-top: 0; }
+:where(main) :is(a, button, summary, input) { scroll-margin-top: 10px; }
 :where(img[style*="--ratio"]) { aspect-ratio: auto var(--ratio); }
 @media (max-width: 820px) { .asks { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .ask { grid-template-columns: 84px 1fr; gap: 14px; } .ask img { width: 84px; } }
@@ -338,7 +340,7 @@ body { overflow-x: clip; }
 .scr img:nth-child(2) { background: #000; animation: swap 6s infinite; }
 @keyframes swap { 0%, 42% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
 .stage { min-height: 74vh; display: flex; flex-direction: column; justify-content: center; transition: opacity .4s; }
-.js .stage:not(.on) { opacity: .4; }
+.js .stage:not(.on) { opacity: .78; }   /* no lower: the text must stay readable (4.5:1) */
 .stage .yr { font: 64px/1 var(--dot), "Galmuri11", monospace; color: var(--text); margin: 0 0 14px; }
 .stage h2 { margin-bottom: 10px; }
 .stage p { max-width: 46ch; }
@@ -473,7 +475,7 @@ body { overflow-x: clip; }
 ::view-transition-group(topnav) { z-index: 2; }
 .log .when { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--dim); }
 .lget .need { flex-basis: 100%; text-align: center; font-size: 14px; color: var(--dim); }
-@media (max-width: 820px) { section[id] { scroll-margin-top: 96px; } }
+@media (max-width: 820px) { html { scroll-padding-top: 96px; } }
 @media (max-width: 560px) { .log li > div { display: flex; align-items: baseline; gap: 12px; } .log .when { margin: 0; } }
 @media (max-width: 560px) { .hero.small .links { gap: 8px; } .hero.small .links .btn { padding: 9px 11px; font-size: 13.5px; } }
 
@@ -484,7 +486,25 @@ body { overflow-x: clip; }
   .toc { position: sticky; top: 88px; display: flex; flex-direction: column; gap: 2px; margin-top: 28px; padding: 12px 8px; border-radius: 16px; background: rgba(26, 26, 28, .82); max-height: calc(100vh - 128px); overflow-y: auto; scrollbar-width: none; }
   .toc small { margin: 0 0 8px 10px; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; color: var(--dim); }
   .toc a { display: flex; gap: 10px; padding: 7px 10px; border-radius: 8px; font-size: 14px; line-height: 1.35; color: var(--dim); text-decoration: none; transition: background .15s, color .15s; }
-  .toc a i { flex: none; width: 1.5em; padding-top: 1px; font-style: normal; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; opacity: .7; }
+  .toc a i { flex: none; width: 1.5em; padding-top: 1px; font-style: normal; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; opacity: .8; }
   .toc a:hover, .toc a:focus-visible { color: var(--text); background: #232326; }
   .toc a.on { color: var(--text); background: #34343a; }
 }
+
+/* Accessibility */
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* only for screen readers */
+.lang { position: relative; }
+main :is(p, li) a:not(.btn) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+main :is(p, li) a:not(.btn):hover { text-decoration-thickness: 2px; }
+/* videos: pause button */
+.vid { position: relative; }
+.vidbtn { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #85858d; border-radius: 50%; background: rgba(16, 16, 18, .85); color: #fff; cursor: pointer; }
+.vidbtn[hidden] { display: none; }
+.vidbtn:hover { background: #34343a; }
+.vidbtn i { width: 14px; height: 16px; background: linear-gradient(90deg, currentColor 5px, transparent 5px 9px, currentColor 9px); }
+.vidbtn.off i { background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); transform: translateX(2px); }
+.vidbtn .vplay, .vidbtn.off .vpause { display: none; } .vidbtn.off .vplay { display: block; }
+@media (max-width: 560px) { .vidbtn { right: 4px; bottom: 4px; width: 32px; height: 32px; } .vidbtn::after { content: ""; position: absolute; inset: -6px; } .vidbtn i { transform: scale(.75); } .vidbtn.off i { transform: translateX(1px) scale(.75); } }   /* smaller on phones, but still a 44px target */
+/* How it's made: the watch stays in view only when the window is tall enough to read the text under it (not when zoomed in) */
+@media (max-width: 820px) and (max-height: 600px) { .stagewatch { position: relative; top: 0; } .js .stage:not(.on) { opacity: 1; } .stage { min-height: 0; padding-bottom: 24px; } }
+@media (max-width: 820px) and (min-height: 601px) { .stage a { scroll-margin-top: 290px; } }

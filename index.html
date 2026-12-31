@@ -37,7 +37,7 @@ gtag('config', 'G-DQCKEGTHSQ');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQCKEGTHSQ"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>YC Watchfaces for Pebble and Galaxy Watch</title>
+<title data-en="YC Watchfaces for Pebble and Galaxy Watch" data-ko="페블과 갤럭시 워치용 YC 워치페이스">YC Watchfaces for Pebble and Galaxy Watch</title>
 <meta name="description" content="Documentation for YC Time 2 Watchface and YC Round 2 Watchface, dot-matrix Pebble watchfaces by Ye-Chan Jeoung.">
 <meta property="og:title" content="YC Watchfaces for Pebble and Galaxy Watch">
 <meta property="og:description" content="Documentation for YC Time 2 Watchface and YC Round 2 Watchface, dot-matrix Pebble watchfaces by Ye-Chan Jeoung.">
@@ -52,14 +52,14 @@ gtag('config', 'G-DQCKEGTHSQ');
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preload" href="assets/fonts/YCDot-Scanline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261230e">
-<script>try{var l=localStorage.getItem("yc-wf-lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");document.documentElement.dataset.lang=l;}catch(e){document.documentElement.dataset.lang="en";}try{document.documentElement.dataset.look=localStorage.getItem("yc-wf-look")||"";}catch(e){}</script>
+<link rel="stylesheet" href="site.css?v=20270101a">
+<script>try{var l=localStorage.getItem("yc-wf-lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");document.documentElement.dataset.lang=l;if(l==="ko")document.title=document.querySelector("title").dataset.ko;}catch(e){document.documentElement.dataset.lang="en";}try{document.documentElement.dataset.look=localStorage.getItem("yc-wf-look")||"";}catch(e){}</script>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="index.html">YC <b>Watchfaces</b></a>
   <nav><a href="index.html" class="on" aria-current="page"><i class="pill"></i><span class="en">Home</span><span class="ko" lang="ko">홈</span></a><a href="time-2.html"><span class="en">Time 2</span><span class="ko" lang="ko">Time 2</span></a><a href="round-2.html"><span class="en">Round 2</span><span class="ko" lang="ko">Round 2</span></a><a href="dot-matrix.html"><span class="en">Dot Matrix</span><span class="ko" lang="ko">도트 매트릭스</span></a><a href="galaxy-watch.html"><span class="en">Galaxy Watch</span><span class="ko" lang="ko">갤럭시 워치</span></a><a href="how-it-works.html"><span class="en">How it's made</span><span class="ko" lang="ko">제작 과정</span></a><a href="changelog.html"><span class="en">Changelog</span><span class="ko" lang="ko">변경 내역</span></a></nav>
-  <button class="lang" type="button" aria-label="Language / 언어"><span class="en">한국어</span><span class="ko" lang="ko">English</span></button>
+  <button class="lang" type="button"><span class="en"><span class="sr">Change language: </span><span lang="ko">한국어</span></span><span class="ko"><span class="sr" lang="ko">언어 바꾸기: </span><span lang="en">English</span></span></button>
 </header>
 
 <div class="dots" aria-hidden="true"><div></div></div>
@@ -72,7 +72,8 @@ gtag('config', 'G-DQCKEGTHSQ');
   <h1><span class="en">YC <span class="hl">Watchfaces</span> for <span class="hl">Pebble</span> and <span class="hl">Galaxy&nbsp;Watch</span></span><span class="ko" lang="ko"><span class="hl">페블</span>과 <span class="hl">갤럭시 워치</span>용 YC <span class="hl">워치페이스</span></span></h1>
   <p class="lead"><span class="en">Dot-matrix time with complications you choose. Three faces are free on the Pebble app store, and one is for Galaxy Watch, installed from a computer.</span><span class="ko" lang="ko">도트 매트릭스 숫자로 시간을 보여 주고, 화면에 표시할 정보는 직접 고를 수 있습니다. 페블용 세 가지는 페블 앱 스토어에서 무료로 받을 수 있고, 갤럭시 워치용은 컴퓨터로 설치합니다.</span></p>
   <div class="showcard">
-  <video class="showcase" src="assets/showcase.mp4?v=1181" poster="assets/showcase-poster.jpg?v=1181" autoplay muted loop playsinline></video>
+  <div class="vid"><video class="showcase" src="assets/showcase.mp4?v=1181" poster="assets/showcase-poster.jpg?v=1181" width="1120" height="720" muted loop playsinline preload="metadata" aria-labelledby="vid-text"></video><button class="vidbtn" type="button" hidden><i></i><span class="sr vpause"><span class="en">Pause the video</span><span class="ko" lang="ko">동영상 일시정지</span></span><span class="sr vplay"><span class="en">Play the video</span><span class="ko" lang="ko">동영상 재생</span></span></button></div>
+  <span class="sr" id="vid-text"><span class="en">Silent video, 24 hours in 60 seconds. On the left, YC Time 2 Watchface as designed, with white scanline digits on black. On the right, YC Round 2 Watchface with its own settings: a white background, a red hour, and a blue minute.</span><span class="ko" lang="ko">24시간을 60초로 보여 주는 소리 없는 동영상입니다. 왼쪽은 기본 스타일의 YC Time 2 Watchface로, 검은 배경에 흰색 스캔라인 숫자입니다. 오른쪽은 설정을 바꾼 YC Round 2 Watchface로, 흰 배경에 시는 빨간색, 분은 파란색입니다.</span></span>
   <p class="get"><a class="btn" href="https://apps.repebble.com/yc-time-2-watchface_bf26cab696034ffaa2dc831f" target="_blank" rel="noopener"><span class="en">Get it for Time 2 ↗</span><span class="ko" lang="ko">Time 2용 받기 ↗</span></a><a class="btn" href="https://apps.repebble.com/yc-round-2-watchface_e4878fd6a7d349a190c39779" target="_blank" rel="noopener"><span class="en">Get it for Round 2 ↗</span><span class="ko" lang="ko">Round 2용 받기 ↗</span></a><a class="btn ghost" href="galaxy-watch.html"><span class="en">For Galaxy Watch</span><span class="ko" lang="ko">갤럭시 워치용</span></a></p>
   </div>
 </section>
@@ -136,7 +137,7 @@ gtag('config', 'G-DQCKEGTHSQ');
 </footer>
 <script src="assets/vendor/paper-shaders-0.0.84.js"></script>
 
-<script src="site.js?v=20261230f"></script>
+<script src="site.js?v=20270101a"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4e5f0f21d9114865952fa65a0bcf9203"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

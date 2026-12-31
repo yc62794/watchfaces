@@ -37,7 +37,7 @@ gtag('config', 'G-DQCKEGTHSQ');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQCKEGTHSQ"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dot Matrix Face — YC Watchfaces</title>
+<title data-en="Dot Matrix Face — YC Watchfaces" data-ko="Dot Matrix Face — YC 워치페이스">Dot Matrix Face — YC Watchfaces</title>
 <meta name="description" content="Dot Matrix Face: the first YC Pebble watchface, where the dot-matrix font started. Features, complications, and settings.">
 <meta property="og:title" content="Dot Matrix Face — YC Watchfaces">
 <meta property="og:description" content="Dot Matrix Face: the first YC Pebble watchface, where the dot-matrix font started. Features, complications, and settings.">
@@ -52,19 +52,19 @@ gtag('config', 'G-DQCKEGTHSQ');
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preload" href="assets/fonts/YCDot-Scanline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261230e">
-<script>try{var l=localStorage.getItem("yc-wf-lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");document.documentElement.dataset.lang=l;}catch(e){document.documentElement.dataset.lang="en";}try{document.documentElement.dataset.look=localStorage.getItem("yc-wf-look")||"";}catch(e){}</script>
+<link rel="stylesheet" href="site.css?v=20270101a">
+<script>try{var l=localStorage.getItem("yc-wf-lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");document.documentElement.dataset.lang=l;if(l==="ko")document.title=document.querySelector("title").dataset.ko;}catch(e){document.documentElement.dataset.lang="en";}try{document.documentElement.dataset.look=localStorage.getItem("yc-wf-look")||"";}catch(e){}</script>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="index.html">YC <b>Watchfaces</b></a>
   <nav><a href="index.html"><span class="en">Home</span><span class="ko" lang="ko">홈</span></a><a href="time-2.html"><span class="en">Time 2</span><span class="ko" lang="ko">Time 2</span></a><a href="round-2.html"><span class="en">Round 2</span><span class="ko" lang="ko">Round 2</span></a><a href="dot-matrix.html" class="on" aria-current="page"><i class="pill"></i><span class="en">Dot Matrix</span><span class="ko" lang="ko">도트 매트릭스</span></a><a href="galaxy-watch.html"><span class="en">Galaxy Watch</span><span class="ko" lang="ko">갤럭시 워치</span></a><a href="how-it-works.html"><span class="en">How it's made</span><span class="ko" lang="ko">제작 과정</span></a><a href="changelog.html"><span class="en">Changelog</span><span class="ko" lang="ko">변경 내역</span></a></nav>
-  <button class="lang" type="button" aria-label="Language / 언어"><span class="en">한국어</span><span class="ko" lang="ko">English</span></button>
+  <button class="lang" type="button"><span class="en"><span class="sr">Change language: </span><span lang="ko">한국어</span></span><span class="ko"><span class="sr" lang="ko">언어 바꾸기: </span><span lang="en">English</span></span></button>
 </header>
 <section class="live live-dm">
   <h1><span class="hl">Dot Matrix</span> Face</h1>
   <p class="lget"><a class="btn" href="https://apps.repebble.com/dot-matrix-face_2d85bc1e6d8b4e2fbb55435d" target="_blank" rel="noopener"><span class="en">Get it on the Pebble app store ↗</span><span class="ko" lang="ko">페블 앱 스토어에서 받기 ↗</span></a></p>
-  <div class="lring"><canvas class="edge" aria-hidden="true"></canvas><div class="lface"><canvas class="screen-live" data-face="dm" aria-hidden="true"></canvas></div></div>
+  <div class="lring" role="img" aria-labelledby="live-text"><span class="sr" id="live-text"><span class="en">Live preview of the watch face, showing your current time. The look and clock buttons below change it.</span><span class="ko" lang="ko">현재 시각을 보여 주는 워치페이스 미리보기입니다. 아래의 스타일과 시간제 버튼으로 모습을 바꿀 수 있습니다.</span></span><canvas class="edge" aria-hidden="true"></canvas><div class="lface"><canvas class="screen-live" data-face="dm" aria-hidden="true"></canvas></div></div>
   <div class="looks" role="group" aria-label="Look / 스타일"><button type="button" data-look="dots"><b style="font-family:'YC Dot Dots'" aria-hidden="true">10</b><span class="en">Dots</span><span class="ko" lang="ko">도트</span></button><button type="button" data-look="scan"><b style="font-family:'YC Dot Scanline'" aria-hidden="true">10</b><span class="en">Scanline</span><span class="ko" lang="ko">스캔라인</span></button><button type="button" data-look="bold"><b style="font-family:'YC Dot Bold'" aria-hidden="true">10</b><span class="en">Bold</span><span class="ko" lang="ko">볼드</span></button></div>
   <div class="modes"><div role="group" aria-label="Clock / 시간제"><button type="button" data-clock="24"><span class="en">24h</span><span class="ko" lang="ko">24시간</span></button><button type="button" data-clock="12"><span class="en">12h</span><span class="ko" lang="ko">12시간</span></button></div></div>
 </section>
@@ -175,7 +175,7 @@ gtag('config', 'G-DQCKEGTHSQ');
 </footer>
 <script src="assets/vendor/paper-shaders-0.0.84.js"></script>
 
-<script src="site.js?v=20261230f"></script>
+<script src="site.js?v=20270101a"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4e5f0f21d9114865952fa65a0bcf9203"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

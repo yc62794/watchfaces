@@ -120,7 +120,7 @@ def sized(text):
     return re.sub(r"<img([^>]*)>", one, text)
 
 
-def page(fname, title, body, desc, top=""):
+def page(fname, title, title_ko, body, desc, top=""):
     body, toc = side_list(body)
     og = OG.get(fname, "home")
     ow, oh = (1120, 720) if og == "home" else (1440, 640)
@@ -132,7 +132,7 @@ def page(fname, title, body, desc, top=""):
 <meta charset="utf-8">
 {GOOGLE_TAG}
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)}</title>
+<title data-en="{esc(title)}" data-ko="{esc(title_ko)}">{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -147,14 +147,14 @@ def page(fname, title, body, desc, top=""):
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preload" href="assets/fonts/YCDot-Scanline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261230e">
-<script>try{{var l=localStorage.getItem("yc-wf-lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");document.documentElement.dataset.lang=l;}}catch(e){{document.documentElement.dataset.lang="en";}}try{{document.documentElement.dataset.look=localStorage.getItem("yc-wf-look")||"";}}catch(e){{}}</script>
+<link rel="stylesheet" href="site.css?v=20270101a">
+<script>try{{var l=localStorage.getItem("yc-wf-lang")||((navigator.language||"").slice(0,2)==="ko"?"ko":"en");document.documentElement.dataset.lang=l;if(l==="ko")document.title=document.querySelector("title").dataset.ko;}}catch(e){{document.documentElement.dataset.lang="en";}}try{{document.documentElement.dataset.look=localStorage.getItem("yc-wf-look")||"";}}catch(e){{}}</script>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="index.html">YC <b>Watchfaces</b></a>
   <nav>{nav}</nav>
-  <button class="lang" type="button" aria-label="Language / 언어"><span class="en">한국어</span><span class="ko" lang="ko">English</span></button>
+  <button class="lang" type="button"><span class="en"><span class="sr">Change language: </span><span lang="ko">한국어</span></span><span class="ko"><span class="sr" lang="ko">언어 바꾸기: </span><span lang="en">English</span></span></button>
 </header>
 {top}
 <div class="dots" aria-hidden="true"><div></div></div>
@@ -178,11 +178,17 @@ def page(fname, title, body, desc, top=""):
 </footer>
 <script src="assets/vendor/paper-shaders-0.0.84.js"></script>
 {'<script src="assets/live/gw.js?v=20261226"></script>' if fname == "galaxy-watch.html" else ""}
-<script src="site.js?v=20261230f"></script>
+<script src="site.js?v=20270101a"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "4e5f0f21d9114865952fa65a0bcf9203"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 '''
+
+
+def video(attrs, label):
+    """A silent, looping video. site.js plays it (not when the visitor asks for reduced motion) and works the pause button."""
+    return (f'<div class="vid"><video {attrs} muted loop playsinline preload="metadata" aria-labelledby="{label}"></video>'
+            f'<button class="vidbtn" type="button" hidden><i></i><span class="sr vpause">{T("Pause the video", "동영상 일시정지")}</span><span class="sr vplay">{T("Play the video", "동영상 재생")}</span></button></div>')
 
 
 def shot(src, cap, cls="shot"):
@@ -222,7 +228,9 @@ def home():
   <p class="lead">{T("Dot-matrix time with complications you choose. Three faces are free on the Pebble app store, and one is for Galaxy Watch, installed from a computer.",
                     "도트 매트릭스 숫자로 시간을 보여 주고, 화면에 표시할 정보는 직접 고를 수 있습니다. 페블용 세 가지는 페블 앱 스토어에서 무료로 받을 수 있고, 갤럭시 워치용은 컴퓨터로 설치합니다.")}</p>
   <div class="showcard">
-  <video class="showcase" src="assets/showcase.mp4?v=1181" poster="assets/showcase-poster.jpg?v=1181" autoplay muted loop playsinline></video>
+  {video('class="showcase" src="assets/showcase.mp4?v=1181" poster="assets/showcase-poster.jpg?v=1181" width="1120" height="720"', "vid-text")}
+  <span class="sr" id="vid-text">{T("Silent video, 24 hours in 60 seconds. On the left, YC Time 2 Watchface as designed, with white scanline digits on black. On the right, YC Round 2 Watchface with its own settings: a white background, a red hour, and a blue minute.",
+                                   "24시간을 60초로 보여 주는 소리 없는 동영상입니다. 왼쪽은 기본 스타일의 YC Time 2 Watchface로, 검은 배경에 흰색 스캔라인 숫자입니다. 오른쪽은 설정을 바꾼 YC Round 2 Watchface로, 흰 배경에 시는 빨간색, 분은 파란색입니다.")}</span>
   <p class="get"><a class="btn" href="{STORE_T2}" target="_blank" rel="noopener">{T("Get it for Time 2 ↗", "Time 2용 받기 ↗")}</a><a class="btn" href="{STORE_R2}" target="_blank" rel="noopener">{T("Get it for Round 2 ↗", "Round 2용 받기 ↗")}</a><a class="btn ghost" href="galaxy-watch.html">{T("For Galaxy Watch", "갤럭시 워치용")}</a></p>
   </div>
 </section>
@@ -277,7 +285,7 @@ def home():
   </a>
 </section>
 '''
-    return page("index.html", "YC Watchfaces for Pebble and Galaxy Watch", body,
+    return page("index.html", "YC Watchfaces for Pebble and Galaxy Watch", "페블과 갤럭시 워치용 YC 워치페이스", body,
                 "Documentation for YC Time 2 Watchface and YC Round 2 Watchface, dot-matrix Pebble watchfaces by Ye-Chan Jeoung.")
 
 
@@ -340,10 +348,12 @@ def looks(face):
 # The live clock at the top of a face page. The middle is drawn by the face's own code (site.js, assets/live).
 def live(face, h1, get):
     pick, note = looks(face)
+    say = (T("Live preview of the watch face, showing your current time. The look and clock buttons below change it.", "현재 시각을 보여 주는 워치페이스 미리보기입니다. 아래의 스타일과 시간제 버튼으로 모습을 바꿀 수 있습니다.") if face == "dm" else
+           T("Live preview of the watch face, showing your current time. The look, ring, and clock buttons below change it.", "현재 시각을 보여 주는 워치페이스 미리보기입니다. 아래의 스타일, 링, 시간제 버튼으로 모습을 바꿀 수 있습니다."))
     return f'''<section class="live live-{face}">
   {h1}
   <p class="lget">{get}</p>
-  <div class="lring"><canvas class="edge" aria-hidden="true"></canvas><div class="lface"><canvas class="screen-live" data-face="{face}" aria-hidden="true"></canvas></div></div>
+  <div class="lring" role="img" aria-labelledby="live-text"><span class="sr" id="live-text">{say}</span><canvas class="edge" aria-hidden="true"></canvas><div class="lface"><canvas class="screen-live" data-face="{face}" aria-hidden="true"></canvas></div></div>
   {pick}
 </section>
 {note}'''
@@ -570,7 +580,7 @@ def face_page(key):
 </section>
 '''
     fname = "time-2.html" if t2 else "round-2.html"
-    return page(fname, f"{name} — YC Watchfaces", body, f"{name}: features, complications, and settings.", live(key, "<h1>" + name.replace("Time 2", '<span class="hl">Time 2</span>').replace("Round 2", '<span class="hl">Round 2</span>') + "</h1>", f'<a class="btn" href="{store}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a>'))
+    return page(fname, f"{name} — YC Watchfaces", f"{name} — YC 워치페이스", body, f"{name}: features, complications, and settings.", live(key, "<h1>" + name.replace("Time 2", '<span class="hl">Time 2</span>').replace("Round 2", '<span class="hl">Round 2</span>') + "</h1>", f'<a class="btn" href="{store}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a>'))
 
 
 # ---------------------------------------------------------------------------------------------
@@ -693,7 +703,7 @@ def dot_matrix():
         "같은 도트 글꼴이 <a href=\"round-2.html\">YC Round 2 Watchface</a>와 <a href=\"time-2.html\">YC Time 2 Watchface</a>로 이어졌고, 여기에서 스캔라인과 볼드 스타일이 추가되었습니다.")}</p>
 </section>
 '''
-    return page("dot-matrix.html", "Dot Matrix Face — YC Watchfaces", body, "Dot Matrix Face: the first YC Pebble watchface, where the dot-matrix font started. Features, complications, and settings.", live("dm", '<h1><span class="hl">Dot Matrix</span> Face</h1>', f'<a class="btn" href="{STORE_DM}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a>'))
+    return page("dot-matrix.html", "Dot Matrix Face — YC Watchfaces", "Dot Matrix Face — YC 워치페이스", body, "Dot Matrix Face: the first YC Pebble watchface, where the dot-matrix font started. Features, complications, and settings.", live("dm", '<h1><span class="hl">Dot Matrix</span> Face</h1>', f'<a class="btn" href="{STORE_DM}" target="_blank" rel="noopener">{T("Get it on the Pebble app store ↗", "페블 앱 스토어에서 받기 ↗")}</a>'))
 
 
 # ---------------------------------------------------------------------------------------------
@@ -821,7 +831,7 @@ def how():
   <div class="asks">{ask_html}</div>
 </section>
 '''
-    return page("how-it-works.html", "How it's made — YC Watchfaces", body, "How the YC watchfaces for Pebble and Galaxy Watch are made.")
+    return page("how-it-works.html", "How it's made — YC Watchfaces", "제작 과정 — YC 워치페이스", body, "How the YC watchfaces for Pebble and Galaxy Watch are made.")
 
 
 # ---------------------------------------------------------------------------------------------
@@ -838,8 +848,8 @@ def galaxy_watch():
     sees = lambda out: f'<div class="sees"><span>{T("When it works, the terminal shows", "잘 되면 터미널에 이렇게 나옵니다")}</span><pre><code>{out}</code></pre></div>'
     # an address box: whatever is typed here goes into the commands below it
     fill = lambda key, eg, en, ko: (f'<label class="fill" hidden><span>{T(en, ko)}</span>'
-                                    f'<input type="text" data-addr="{key}" placeholder="{eg}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24"></label>'
-                                    f'<p class="fillmsg" data-msg="{key}" role="status"></p>')
+                                    f'<input type="text" data-addr="{key}" placeholder="{eg}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24" aria-describedby="msg-{key}"></label>'
+                                    f'<p class="fillmsg" id="msg-{key}" data-msg="{key}" role="status"></p>')
     # simplified drawings of the two watch screens, to show which number is which
     screen = lambda rows, en, ko: (f'<figure class="wscreen"><div>{"".join(rows)}</div><figcaption>{T(en, ko)}</figcaption></figure>')
     # drawn Windows folder windows (no real screenshots: those show someone's own files)
@@ -991,8 +1001,8 @@ def galaxy_watch():
 
 <section class="showsec">
   <div class="showcard">
-  <video class="showcase gwvideo" src="{a}showcase.mp4?v=1182" poster="{a}showcase-poster.jpg?v=1182" width="1200" height="720" autoplay muted loop playsinline aria-label="YC Round Watchface: 24 hours in 60 seconds"></video>
-  <p class="note gwcap">{T("24 hours in 60 seconds: the default look on the left, and one with its own settings on the right.", "60초로 보는 24시간. 왼쪽은 기본 스타일, 오른쪽은 설정을 바꾼 모습입니다.")}</p>
+  {video(f'class="showcase gwvideo" src="{a}showcase.mp4?v=1182" poster="{a}showcase-poster.jpg?v=1182" width="1200" height="720"', "vid-text")}
+  <p class="note gwcap" id="vid-text">{T("24 hours in 60 seconds: the default look on the left, and one with its own settings on the right.", "60초로 보는 24시간. 왼쪽은 기본 스타일, 오른쪽은 설정을 바꾼 모습입니다.")}</p>
   </div>
 </section>
 
@@ -1184,7 +1194,7 @@ def galaxy_watch():
   </div>
 </section>
 '''
-    return page("galaxy-watch.html", "YC Round Watchface for Galaxy Watch — YC Watchfaces", body, "YC Round Watchface for the Galaxy Watch 4 and later, tested on a Galaxy Watch 8: download, install guide, and settings.", live("gw", "<h1>YC <span class=\"hl\">Round Watchface</span> <span>for <span class=\"hl\">Galaxy&nbsp;Watch</span></span></h1>", f'<a class="btn" href="{GW_APK}" download>{T("Download APK (3.4 MB)", "APK 받기 (3.4 MB)")}</a><a class="btn ghost" href="#install">{T("How to install", "설치 방법")}</a><span class="need">{T("Galaxy Watch 4 or later, with One UI 8 Watch or later", "갤럭시 워치 4 이상, One UI 8 Watch 이상")}</span>'))
+    return page("galaxy-watch.html", "YC Round Watchface for Galaxy Watch — YC Watchfaces", "갤럭시 워치용 YC Round Watchface — YC 워치페이스", body, "YC Round Watchface for the Galaxy Watch 4 and later, tested on a Galaxy Watch 8: download, install guide, and settings.", live("gw", "<h1>YC <span class=\"hl\">Round Watchface</span> <span>for <span class=\"hl\">Galaxy&nbsp;Watch</span></span></h1>", f'<a class="btn" href="{GW_APK}" download>{T("Download APK (3.4 MB)", "APK 받기 (3.4 MB)")}</a><a class="btn ghost" href="#install">{T("How to install", "설치 방법")}</a><span class="need">{T("Galaxy Watch 4 or later, with One UI 8 Watch or later", "갤럭시 워치 4 이상, One UI 8 Watch 이상")}</span>'))
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1257,7 +1267,7 @@ def changelog():
 <section id="dm"><h2>Dot Matrix Face</h2><ol class="log"><li><div><span class="ver">1.4.2</span>{when("dm", "1.4.2")}</div><p>{T("The Dots style is sharper: every dot is now a clean square with a small gap around it, instead of a small dot with a soft glow. The clock, the complications, and the meter are brighter and easier to read.", "도트 스타일이 더 선명해졌습니다. 은은하게 번지던 작은 점을 간격이 있는 깔끔한 정사각형으로 바꿨습니다. 시계 숫자, 컴플리케이션, 게이지가 더 밝고 읽기 쉬워졌습니다.")}</p></li><li><div><span class="ver">1.4.1</span>{when("dm", "1.4.1")}</div><p>{T("Heart rate now shows a number most of the time: a reading every 10 minutes while shown, the latest one from the past hour in between, updated as soon as a new reading arrives. Daylight meter in the new colors: cobalt blue night, pink sunrise.", "심박수가 비어 보이는 일이 줄었습니다. 표시하는 동안 10분마다 측정하고, 그 사이에는 지난 1시간 안에 잰 가장 최근 값을 보여 줍니다. 일광 게이지의 색도 바꿨습니다. 밤은 코발트 블루, 일출은 분홍색입니다.")}</p></li><li><div><span class="ver">1.4.0</span>{when("dm", "1.4.0")}</div><p>{T("Dots, Scanline or Bold for the clock digits, the complications, and the meter, each on its own. New complications: sunrise / sunset, time to sunrise / sunset, high, low, moon phase, tide, and a second clock. All complication text short and even, centered; 2 or 3 complications with even spacing. Daylight meter as an option.", "시계 숫자, 컴플리케이션, 게이지의 스타일을 각각 도트, 스캔라인, 볼드 중에서 고를 수 있습니다. 일출·일몰, 일출·일몰까지 남은 시간, 최고·최저 기온, 달의 위상, 조석, 세계 시계 컴플리케이션을 추가했습니다. 컴플리케이션은 2개나 3개를 고를 수 있고, 글자 높이와 간격을 고르게 맞췄습니다. 일광 게이지도 선택할 수 있습니다.")}</p></li><li><div><span class="ver">1.3.0</span>{when("dm", "1.3.0")}</div><p>{T("Up to three complications (date, steps, heart rate, battery, temperature, weather with icon, sleep), change animation (scroll or dissolve), black or white panels, 12 / 24 hour.",
   "컴플리케이션을 세 개까지 넣을 수 있습니다(날짜, 걸음 수, 심박수, 배터리, 기온, 아이콘이 있는 날씨, 수면). 바뀔 때 애니메이션(스크롤 또는 디졸브), 검은색과 흰색 패널, 12 / 24시간 설정도 추가했습니다.")}</p></li><li><div><span class="ver">1.0 – 1.2</span>{when("dm", "1.0 – 1.2")}</div><p>{T("The first releases. 1.2.1 added weather icons next to the temperature.", "초기 버전들입니다. 1.2.1에서 기온 옆에 날씨 아이콘을 추가했습니다.")}</p></li></ol></section>
 '''
-    return page("changelog.html", "Changelog — YC Watchfaces", body, "What changed in each version of the YC Pebble watchfaces.")
+    return page("changelog.html", "Changelog — YC Watchfaces", "변경 내역 — YC 워치페이스", body, "What changed in each version of the YC Pebble watchfaces.")
 
 
 if __name__ == "__main__":

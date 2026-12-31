@@ -6,6 +6,7 @@
     var l = document.documentElement.dataset.lang === 'ko' ? 'en' : 'ko';
     document.documentElement.dataset.lang = l;
     document.documentElement.lang = l;
+    document.title = document.querySelector('title').dataset[l];
     try { localStorage.setItem('yc-wf-lang', l); } catch (e) {}
   });
   document.documentElement.lang = document.documentElement.dataset.lang || 'en';
@@ -83,6 +84,18 @@ var YC = (function () {
     });
   } catch (e) {}
 })();
+
+// Videos: play while they are on screen, unless the visitor pressed pause or asks for reduced motion.
+document.querySelectorAll('.vid').forEach(function (box) {
+  var v = box.querySelector('video'), b = box.querySelector('button'), seen = !window.IntersectionObserver;
+  var want = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go() { if (want && seen) { var p = v.play(); if (p) p.catch(function () { if (v.paused && seen) { want = false; show(); } }); } else v.pause(); show(); }
+  function show() { b.classList.toggle('off', !want); }
+  b.addEventListener('click', function () { want = !want; go(); });
+  b.hidden = false;
+  if (!seen) new IntersectionObserver(function (x) { seen = x[x.length - 1].isIntersecting; go(); }).observe(v);
+  go();
+});
 
 // How it's made: the screen follows the stage in the middle of the window.
 (function () {
@@ -359,7 +372,12 @@ var YC = (function () {
 (function () {
   var boxes = document.querySelectorAll('[data-addr]'), ok = {};
   if (!boxes.length) return;
-  function say(el, en, ko, cls) { el.className = 'fillmsg ' + (cls || ''); el.innerHTML = en ? '<span class="en">' + en + '</span><span class="ko" lang="ko">' + ko + '</span>' : ''; }
+  // written only when it changes, so a screen reader doesn't repeat it at every key
+  function say(el, en, ko, cls) {
+    document.querySelector('[data-addr="' + el.dataset.msg + '"]').setAttribute('aria-invalid', cls === 'bad');
+    if (el.said === en + cls) return;
+    el.said = en + cls; el.className = 'fillmsg ' + (cls || ''); el.innerHTML = en ? '<span class="en">' + en + '</span><span class="ko" lang="ko">' + ko + '</span>' : '';
+  }
   function valid(v) {
     var p = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3}):(\d{2,5})$/.exec(v);
     return !!p && p.slice(1, 5).every(function (n) { return +n < 256; }) && +p[5] < 65536;
@@ -379,6 +397,7 @@ var YC = (function () {
     document.querySelectorAll('.cmdrow').forEach(function (r) { var m = r.querySelector('[data-fill]'); r.querySelector('.copy').disabled = !!m && !ok[m.dataset.fill]; });
   }
   boxes.forEach(function (b) { b.closest('.fill').hidden = false; b.addEventListener('input', update); b.addEventListener('blur', update); });
+  var heard = document.body.appendChild(document.createElement('div')); heard.className = 'sr'; heard.setAttribute('role', 'status');   // says "Copied" to screen readers
   document.querySelectorAll('.cmdrow').forEach(function (r) {
     var b = r.querySelector('.copy'), code = r.querySelector('code'), was = b.innerHTML, t;
     if (!navigator.clipboard) return;
@@ -386,8 +405,9 @@ var YC = (function () {
     b.addEventListener('click', function () {
       navigator.clipboard.writeText(code.textContent).then(function () {
         b.innerHTML = '<span class="en">Copied</span><span class="ko" lang="ko">복사됨</span>';
+        heard.textContent = document.documentElement.lang === 'ko' ? '복사됨' : 'Copied';
       }, function () { getSelection().selectAllChildren(code); });      // not allowed to copy: select it instead
-      clearTimeout(t); t = setTimeout(function () { b.innerHTML = was; }, 1800);
+      clearTimeout(t); t = setTimeout(function () { b.innerHTML = was; heard.textContent = ''; }, 1800);
     });
   });
   update();
@@ -421,7 +441,7 @@ var YC = (function () {
     if (!el) return;
     var last = -1, still = 0, from = Date.now();
     timer = setInterval(function () {
-      var moving = Math.abs(scrollY - last) > 1, off = el.getBoundingClientRect().top - parseFloat(getComputedStyle(el).scrollMarginTop);
+      var moving = Math.abs(scrollY - last) > 1, off = el.getBoundingClientRect().top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
       last = scrollY;
       if (Date.now() - from > 8000) return stop();
       if (moving && fast !== true) { still = 0; return; }
