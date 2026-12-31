@@ -178,7 +178,7 @@ def page(fname, title, title_ko, body, desc, top=""):
 </footer>
 <script src="assets/vendor/paper-shaders-0.0.84.js"></script>
 {'<script src="assets/live/gw.js?v=20261226"></script>' if fname == "galaxy-watch.html" else ""}
-<script src="site.js?v=20270101a"></script>
+<script src="site.js?v=20270101b"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "4e5f0f21d9114865952fa65a0bcf9203"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -332,15 +332,16 @@ def looks(face):
     bs = "".join(f'<button type="button" data-look="{k}"><b style="font-family:{f}" aria-hidden="true">10</b>{T(en, ko)}</button>' for k, en, ko, f in names if k != "round" or face != "dm")
     heart = {"t2": 1, "gw": 1}.get(face)
     mode = lambda k, v, en, ko: f'<button type="button" data-{k}="{v}">{T(en, ko)}</button>'
-    ring = "" if face == "dm" else f'<div role="group" aria-label="Ring / 링">{mode("ring", "day", "Daylight ring", "일광 링")}{mode("ring", "batt", "Battery ring", "배터리 링")}</div>'
+    what, wko = ("meter", "게이지") if face == "dm" else ("ring", "링")
+    ring = f'<div role="group" aria-label="{what.capitalize()} / {wko}">{mode("ring", "day", "Daylight " + what, "일광 " + wko)}{mode("ring", "batt", "Battery " + what, "배터리 " + wko)}</div>'
     clock = f'<div role="group" aria-label="Clock / 시간제">{mode("clock", "24", "24h", "24시간")}{mode("clock", "12", "12h", "12시간")}</div>'
     # which values are real, and which are only there to show the face
     en = ("<b>Real:</b> your time, " + ("the daylight where you are, " if face == "dm" else "") + "and the weather in your time zone's main city. <b>Just for show:</b> "
-          + {"t2": "calendar events, steps, heart rate, and battery.", "r2": "calendar events, steps, and battery.", "gw": "steps, heart rate, and battery.", "dm": "steps."}[face]
-          + (" Scroll the page or move the mouse to change the steps" + (", heart rate, and battery." if heart else "." if face == "dm" else " and battery.")))
+          + {"t2": "calendar events, steps, heart rate, and battery.", "r2": "calendar events, steps, and battery.", "gw": "steps, heart rate, and battery.", "dm": "steps and the battery meter."}[face]
+          + (" Scroll the page or move the mouse to change the steps" + (", heart rate, and battery." if heart else " and the battery meter." if face == "dm" else " and battery.")))
     ko = ("<b>실제 값:</b> 지금 시각" + (", 낮과 밤의 길이" if face == "dm" else "") + ", 해당 시간대의 대표 도시 날씨. <b>예시:</b> "
-          + ("일정, " if face in ("t2", "r2") else "") + "걸음 수" + (", 심박수" if heart else "") + ("" if face == "dm" else ", 배터리") + ". 화면을 스크롤하거나 마우스를 움직이면 "
-          + ("걸음 수와 심박수가 올라가고 배터리가 줄어듭니다." if heart else "걸음 수가 올라갑니다." if face == "dm" else "걸음 수가 올라가고 배터리가 줄어듭니다."))
+          + ("일정, " if face in ("t2", "r2") else "") + "걸음 수" + (", 심박수" if heart else "") + (", 배터리 게이지" if face == "dm" else ", 배터리") + ". 화면을 스크롤하거나 마우스를 움직이면 "
+          + ("걸음 수와 심박수가 올라가고 배터리가 줄어듭니다." if heart else "걸음 수가 올라가고 배터리 게이지가 줄어듭니다." if face == "dm" else "걸음 수가 올라가고 배터리가 줄어듭니다."))
     note = T(en, ko)
     return f'<div class="looks" role="group" aria-label="Look / 스타일">{bs}</div>\n  <div class="modes">{ring}{clock}</div>', f'<p class="livenote">{note}</p>'
 
@@ -348,7 +349,7 @@ def looks(face):
 # The live clock at the top of a face page. The middle is drawn by the face's own code (site.js, assets/live).
 def live(face, h1, get):
     pick, note = looks(face)
-    say = (T("Live preview of the watch face, showing your current time. The look and clock buttons below change it.", "현재 시각을 보여 주는 워치페이스 미리보기입니다. 아래의 스타일과 시간제 버튼으로 모습을 바꿀 수 있습니다.") if face == "dm" else
+    say = (T("Live preview of the watch face, showing your current time. The look, meter, and clock buttons below change it.", "현재 시각을 보여 주는 워치페이스 미리보기입니다. 아래의 스타일, 게이지, 시간제 버튼으로 모습을 바꿀 수 있습니다.") if face == "dm" else
            T("Live preview of the watch face, showing your current time. The look, ring, and clock buttons below change it.", "현재 시각을 보여 주는 워치페이스 미리보기입니다. 아래의 스타일, 링, 시간제 버튼으로 모습을 바꿀 수 있습니다."))
     return f'''<section class="live live-{face}">
   {h1}

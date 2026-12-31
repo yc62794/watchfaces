@@ -177,15 +177,16 @@ document.querySelectorAll('.vid').forEach(function (box) {
   show();
 
   // --- the modes: which ring, and 12 or 24-hour digits. The daylight ring is a 24-hour dial and the battery ring a 12-hour one,
-  // so picking a ring also picks the digits that go with it; the digits can still be changed after that.
-  var ring = 'day', h12 = false, modes = document.querySelectorAll('.modes button'), hkey = dm ? 'yc-wf-clock-dm' : 'yc-wf-clock';
-  if (dm) try { h12 = /h1[12]/.test(new Intl.DateTimeFormat(navigator.language, { hour: 'numeric' }).resolvedOptions().hourCycle); } catch (e) {}   // no ring: as the visitor's device has it
-  try { if (!dm && localStorage.getItem('yc-wf-ring') === 'batt') { ring = 'batt'; h12 = true; } var hs = localStorage.getItem(hkey); if (hs) h12 = hs === '12'; } catch (e) {}
+  // so picking a ring also picks the digits that go with it; the digits can still be changed after that. On Dot Matrix it is the
+  // meter beside the time instead, which has nothing to do with the digits.
+  var ring = 'day', h12 = false, modes = document.querySelectorAll('.modes button'), hkey = dm ? 'yc-wf-clock-dm' : 'yc-wf-clock', rkey = dm ? 'yc-wf-meter' : 'yc-wf-ring';
+  if (dm) try { h12 = /h1[12]/.test(new Intl.DateTimeFormat(navigator.language, { hour: 'numeric' }).resolvedOptions().hourCycle); } catch (e) {}   // as the visitor's device has it
+  try { if (localStorage.getItem(rkey) === 'batt') { ring = 'batt'; if (!dm) h12 = true; } var hs = localStorage.getItem(hkey); if (hs) h12 = hs === '12'; } catch (e) {}
   function showModes() { modes.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.ring ? b.dataset.ring === ring : (b.dataset.clock === '12') === h12); }); }
   modes.forEach(function (b) { b.addEventListener('click', function () {
-    if (b.dataset.ring) { ring = b.dataset.ring; h12 = ring === 'batt'; } else h12 = b.dataset.clock === '12';
+    if (b.dataset.ring) { ring = b.dataset.ring; if (!dm) h12 = ring === 'batt'; } else h12 = b.dataset.clock === '12';
     showModes(); draw(); edge();
-    try { if (!dm) localStorage.setItem('yc-wf-ring', ring); localStorage.setItem(hkey, h12 ? '12' : '24'); } catch (e) {}
+    try { localStorage.setItem(rkey, ring); localStorage.setItem(hkey, h12 ? '12' : '24'); } catch (e) {}
   }); });
   showModes();
 
@@ -266,7 +267,7 @@ document.querySelectorAll('.vid').forEach(function (box) {
     }).catch(function () {});
   } else {
     var none = new Proxy({}, { get: function () { return function () { return 0; }; } });
-    fetch('assets/live/' + face + '.wasm?v=4').then(function (r) { return r.arrayBuffer(); }).then(function (b) { return WebAssembly.instantiate(b, { wasi_snapshot_preview1: none }); }).then(function (r) {
+    fetch('assets/live/' + face + '.wasm?v=5').then(function (r) { return r.arrayBuffer(); }).then(function (b) { return WebAssembly.instantiate(b, { wasi_snapshot_preview1: none }); }).then(function (r) {
       var x = r.instance.exports, off = document.createElement('canvas'), o, px, enc = new TextEncoder();
       off.width = NW; off.height = NH; o = off.getContext('2d'); px = o.createImageData(NW, NH); if (x._initialize) x._initialize();
       g.imageSmoothingEnabled = false;
@@ -279,7 +280,7 @@ document.querySelectorAll('.vid').forEach(function (box) {
         [s.hh, two(s.m), stepText(steps), '' + s.bpm, zone === 'Asia/Seoul' ? 'SEL' : 'NYC', z[0], z[1], '' + s.temp, s.w[1], s.mon, s.wd, '' + s.d.getDate(),
           [s.d.getMonth(), s.d.getDay(), s.d.getDate(), Math.floor(steps), wx ? Math.round(wx.t) : 0, us ? 1 : 0].join(' '), nx < 0 ? '' : two(h12 ? nx % 12 || 12 : nx) + ':30', nx + (root.dataset.lang === 'ko' ? ' 1' : ' 0'), old].forEach(function (t, i) { m.fill(0, at + i * 24, at + i * 24 + 24); m.set(enc.encode(t).subarray(0, 23), at + i * 24); });
         // (Time 2: its own sun and minute dot go to the bottom, where they are cut off; the top is cut less, a Korean event starts high up)
-        x.draw(LOOKS.indexOf(look), face === 't2' ? 6 : s.h, face === 't2' ? 30 : s.m, s.ampm, batt, -1, s.sky, Math.round(s.moon * 65536), wx ? s.w[0] : 1, Math.round(YC.rise * 60), Math.round(YC.set * 60), prog);
+        x.draw(LOOKS.indexOf(look), face === 't2' ? 6 : s.h, face === 't2' ? 30 : s.m, s.ampm, batt, -1, s.sky, Math.round(s.moon * 65536), wx ? s.w[0] : 1, dm && ring === 'batt' ? -1 : Math.round(YC.rise * 60), Math.round(YC.set * 60), prog);
         var f = new Uint8Array(x.memory.buffer, x.frame(), NW * NH), p = px.data;
         for (var i = 0, k = 0; i < f.length; i++, k += 4) { var v = f[i]; p[k] = (v >> 4 & 3) * 85; p[k + 1] = (v >> 2 & 3) * 85; p[k + 2] = (v & 3) * 85; var x2 = i % NW, y2 = i / NW | 0, r2 = (x2 - 129.5) * (x2 - 129.5) + (y2 - 129.5) * (y2 - 129.5);
           p[k + 3] = v !== 192 && (face === 'r2' ? r2 < 12544 : x2 >= X0 && y2 >= Y0 && x2 < NW - X0 && y2 < NH - X0) ? 255 : 0; }
@@ -319,7 +320,8 @@ document.querySelectorAll('.vid').forEach(function (box) {
     return 'rgb(' + a.map(function (c, i) { c = c + (b[i] - c) * t; return gw ? Math.round(c) : Math.floor(c / 64) * 85; }) + ')';
   }
   function edge() {
-    if (dm) return;
+    shown = still ? power : shown + (power - shown) * .08; batt = Math.round(shown);
+    if (dm) return;                                     // no ring: its meter is part of the face
     var s = state(), m = s.m + s.ms / 6e4, h = s.h + m / 60, p, i;
     function minute() {                                   // on the ring, with a dark edge, on top of the sun (Pebble); outside the ring (Galaxy Watch)
       p = at(m / 60, IN.dot);
@@ -327,7 +329,6 @@ document.querySelectorAll('.vid').forEach(function (box) {
       e.fillStyle = '#fff'; e.beginPath(); e.arc(p[0], p[1], (gw ? 6 : 7) * Z, 0, 7); e.fill();
     }
     e.clearRect(0, 0, W, H); e.lineWidth = 6 * Z; e.lineJoin = 'round';
-    shown = still ? power : shown + (power - shown) * .08; batt = Math.round(shown);
     if (ring === 'batt') {                               // the used part stays as a gray ring: the faces' Background ring option
       span(0, 1, gw ? 'rgba(255,255,255,.17)' : '#555'); span(0, shown / 100, charge(batt)); } else {
     arc(YC.set, YC.rise + 24, '#0055aa'); arc(YC.rise, YC.set, '#ffaa00'); arc(YC.rise - .5, YC.rise + .5, '#ffaaff'); arc(YC.set - .5, YC.set + .5, '#ff5500'); }
